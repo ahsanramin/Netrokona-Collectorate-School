@@ -1,12 +1,12 @@
 /**
- * Shared frontend API client for Oasis BIAM Laboratory School.
+ * Shared frontend API client for Netrokona Collectorate School.
  * 
  * Successful `{ success: true, data: ... }` responses are unwrapped so callers
  * receive the actual payload. Failed requests return `{ success: false, message }`.
  */
 
 export const API_URL = (
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"
+  process.env.NEXT_PUBLIC_API_URL || (process.env.NODE_ENV === "production" ? "https://ncs-collectorate-server.vercel.app" : "http://localhost:5000")
 ).replace(/\/+$/, "");
 
 /** Standard response envelope returned by the Express backend. */

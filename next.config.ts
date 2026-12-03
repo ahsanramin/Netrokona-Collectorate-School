@@ -15,7 +15,7 @@ const nextConfig: NextConfig = {
   },
   // 🔧 Proxy: uses env var so it works both locally and in production
   async rewrites() {
-    const backendUrl = process.env.BACKEND_URL || "http://localhost:5000";
+    const backendUrl = process.env.BACKEND_URL || (process.env.VERCEL ? "https://ncs-collectorate-server.vercel.app" : "http://localhost:5000");
     return [
       {
         source: "/api/:path*",

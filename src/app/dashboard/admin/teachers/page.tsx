@@ -22,7 +22,7 @@ import {
   Layers, SlidersHorizontal, ChevronDown, ChevronUp,
   Briefcase, Hash, Clock, MessageCircle, ArrowRight,
   BookOpen, TrendingUp, CircleCheck, UserCheck,
-  ArrowUpCircle, ArrowDownCircle, BarChart3, User,
+  ArrowUpCircle, ArrowDownCircle, BarChart3, User, Zap,
 } from "lucide-react";
 
 /* ==========================================================================

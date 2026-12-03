@@ -43,7 +43,7 @@ export function VicePrincipal({ data }: { data: any }) {
           <div className="flex flex-wrap items-center gap-2.5 mb-6">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[var(--card)]/70 backdrop-blur-md border border-[var(--border)]">
               <Sparkles className="h-3.5 w-3.5 text-blue-500" strokeWidth={2.5} />
-              <span className="text-[10px] font-black uppercase tracking-[0.18em] text-[var(--fg)]">Vice Principal, Oasis BIAM</span>
+              <span className="text-[10px] font-black uppercase tracking-[0.18em] text-[var(--fg)]">Vice Principal, Netrokona Collectorate</span>
             </div>
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20">
               <BadgeCheck className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" strokeWidth={2.5} />

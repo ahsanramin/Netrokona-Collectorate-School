@@ -50,7 +50,7 @@ export type AdmissionForPDF = {
   updatedAt?: string;
 };
 
-const LOGO_URL = "https://i.ibb.co.com/7NzsPGvc/logo.jpg";
+const LOGO_URL = "https://i.ibb.co.com/DBVgsGm/LOGO-2.jpg";
 
 const A4_WIDTH_MM = 210;
 const A4_HEIGHT_MM = 297;
@@ -99,7 +99,7 @@ async function urlToBase64(
   if (!url) return null;
 
   const apiBase = (
-    process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"
+    process.env.NEXT_PUBLIC_API_URL || (process.env.NODE_ENV === "production" ? "https://ncs-collectorate-server.vercel.app" : "http://localhost:5000")
   ).replace(/\/+$/, "");
 
   const proxyUrl = `${apiBase}/api/proxy/image?url=${encodeURIComponent(url)}`;
@@ -391,7 +391,7 @@ function addPageFooters(
     doc.setFontSize(8);
     doc.setTextColor(150, 150, 150);
     doc.text(
-      `© ${new Date().getFullYear()} Oasis BIAM Laboratory School`,
+      `© ${new Date().getFullYear()} Netrokona Collectorate School`,
       margin,
       pageHeight - 7
     );
@@ -482,7 +482,7 @@ export async function generateAdmissionPDF(
   doc.setFont("helvetica", "bold");
   doc.setFontSize(18);
   doc.setTextColor(16, 185, 129);
-  doc.text("OASIS BIAM", headerTextX, y + 7);
+  doc.text("NETROKONA COLLECTORATE", headerTextX, y + 7);
 
   doc.setFont("helvetica", "normal");
   doc.setFontSize(10);

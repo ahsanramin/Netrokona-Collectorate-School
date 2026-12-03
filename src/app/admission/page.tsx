@@ -261,7 +261,7 @@ function SectionHeader({
  * FieldError
  * ============================================================ */
 
-function FieldError({ message }: { message?: string }) {
+function FieldError({ message }: { message?: string | false }) {
   return (
     <AnimatePresence>
       {message && (
@@ -803,7 +803,7 @@ export default function AdmissionPage() {
       fd.append("image", file);
 
       const API_BASE = (
-        process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"
+        process.env.NEXT_PUBLIC_API_URL || (process.env.NODE_ENV === "production" ? "https://ncs-collectorate-server.vercel.app" : "http://localhost:5000")
       ).replace(/\/+$/, "");
 
       const response = await fetch(`${API_BASE}/api/upload/public`, {

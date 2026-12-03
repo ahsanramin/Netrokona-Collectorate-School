@@ -575,14 +575,14 @@ export default function NoticeDetailPage() {
 
               {/* Content prose */}
               <div
-                className="relative z-10 prose prose-lg dark:prose-invert max-w-none 
+                className={`relative z-10 prose prose-lg dark:prose-invert max-w-none 
                   prose-headings:font-display prose-headings:font-bold prose-headings:text-[var(--fg)] prose-headings:tracking-tight
                   prose-p:text-[var(--fg-muted)] prose-p:leading-[2] prose-p:mb-8
                   prose-strong:text-[var(--fg)] prose-strong:font-bold
                   prose-blockquote:border-l-4 prose-blockquote:border-[var(--primary)] prose-blockquote:bg-[var(--bg-soft)] prose-blockquote:py-4 prose-blockquote:px-8 prose-blockquote:rounded-r-2xl prose-blockquote:not-italic prose-blockquote:text-[var(--fg)] prose-blockquote:font-medium prose-blockquote:text-lg
                   prose-a:text-[var(--primary)] prose-a:no-underline prose-a:font-semibold hover:prose-a:underline prose-a:decoration-2 prose-a:underline-offset-4
                   prose-ul:space-y-3 prose-ol:space-y-3 prose-li:text-[var(--fg-muted)] prose-li:leading-relaxed
-                  whitespace-pre-wrap break-words"
+                  whitespace-pre-wrap break-words`}
                 style={{ fontSize: `${FONT_STEPS[fontStep]}rem` }}
               >
                 {notice.content}

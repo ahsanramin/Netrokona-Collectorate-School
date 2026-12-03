@@ -610,9 +610,10 @@ export default function AdminContacts() {
   const stats = useMemo(() => {
     const total = items.length;
     const newCount = items.filter((i) => !i.status || i.status === "new").length;
+    const read = items.filter((i) => i.status === "read").length;
     const replied = items.filter((i) => i.status === "replied").length;
     const archived = items.filter((i) => i.status === "archived").length;
-    return { total, new: newCount, replied, archived };
+    return { total, new: newCount, read, replied, archived };
   }, [items]);
 
   /* ----- Filtered + sorted ----- */

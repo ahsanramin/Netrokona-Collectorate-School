@@ -531,36 +531,6 @@ export default function AdminGallery() {
 
   useEffect(() => { void load(); }, [load]);
 
-  /* ----- Keyboard shortcuts ----- */
-  useEffect(() => {
-    const handler = (e: KeyboardEvent) => {
-      if ((e.ctrlKey || e.metaKey) && e.key === "k") {
-        e.preventDefault();
-        searchRef.current?.focus();
-      }
-      if (e.key === "Escape") {
-        setDeleteTarget(null);
-        setPreviewIndex(null);
-        setZoom(1);
-      }
-      if (previewIndex !== null && filtered.length > 0) {
-        if (e.key === "ArrowRight") {
-          setPreviewIndex((i) => (i === null ? null : (i + 1) % filtered.length));
-          setZoom(1);
-        }
-        if (e.key === "ArrowLeft") {
-          setPreviewIndex((i) => (i === null ? null : (i - 1 + filtered.length) % filtered.length));
-          setZoom(1);
-        }
-        if (e.key === "+" || e.key === "=") setZoom((z) => Math.min(3, z + 0.25));
-        if (e.key === "-") setZoom((z) => Math.max(0.5, z - 0.25));
-        if (e.key === "0") setZoom(1);
-      }
-    };
-    window.addEventListener("keydown", handler);
-    return () => window.removeEventListener("keydown", handler);
-  }, [previewIndex, filtered.length]);
-
   /* ----- Stats ----- */
   const stats = useMemo(() => {
     const total = images.length;
@@ -620,6 +590,36 @@ export default function AdminGallery() {
 
     return list;
   }, [images, categoryFilter, search, sortKey]);
+
+  /* ----- Keyboard shortcuts ----- */
+  useEffect(() => {
+    const handler = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === "k") {
+        e.preventDefault();
+        searchRef.current?.focus();
+      }
+      if (e.key === "Escape") {
+        setDeleteTarget(null);
+        setPreviewIndex(null);
+        setZoom(1);
+      }
+      if (previewIndex !== null && filtered.length > 0) {
+        if (e.key === "ArrowRight") {
+          setPreviewIndex((i) => (i === null ? null : (i + 1) % filtered.length));
+          setZoom(1);
+        }
+        if (e.key === "ArrowLeft") {
+          setPreviewIndex((i) => (i === null ? null : (i - 1 + filtered.length) % filtered.length));
+          setZoom(1);
+        }
+        if (e.key === "+" || e.key === "=") setZoom((z) => Math.min(3, z + 0.25));
+        if (e.key === "-") setZoom((z) => Math.max(0.5, z - 0.25));
+        if (e.key === "0") setZoom(1);
+      }
+    };
+    window.addEventListener("keydown", handler);
+    return () => window.removeEventListener("keydown", handler);
+  }, [previewIndex, filtered.length]);
 
   const activeFilterCount =
     (categoryFilter !== "All" ? 1 : 0) + (search ? 1 : 0);

@@ -55,7 +55,7 @@ const SORT_OPTIONS: { key: SortKey; label: string }[] = [
 ];
 
 const EASE = [0.22, 1, 0.36, 1] as const;
-const FALLBACK_COVER = "https://i.ibb.co.com/7NzsPGvc/logo.jpg";
+const FALLBACK_COVER = "https://i.ibb.co.com/DBVgsGm/LOGO-2.jpg";
 const MAX_TITLE = 150;
 const MAX_DESC = 800;
 
@@ -1447,7 +1447,7 @@ export default function AdminEvents() {
               {formStatus && (
                 <div className="flex items-center gap-2 mt-1.5 ml-1">
                   <span className={`inline-flex items-center gap-1.5 px-2 py-1 rounded-md text-[9px] font-black uppercase tracking-[0.14em] border ${STATUS_STYLES[formStatus].chip}`}>
-                    <STATUS_STYLES[formStatus].icon className="h-2.5 w-2.5" strokeWidth={2.5} />
+                    {(() => { const StatusIcon = STATUS_STYLES[formStatus].icon; return <StatusIcon className="h-2.5 w-2.5" strokeWidth={2.5} />; })()}
                     {formStatus === "upcoming" ? formCountdown || "Upcoming" : formStatus === "today" ? "Today" : "Past"}
                   </span>
                   <span className="text-[10px] font-medium text-[var(--fg-muted)]">

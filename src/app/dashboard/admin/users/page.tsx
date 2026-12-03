@@ -883,7 +883,7 @@ export default function AdminUsers() {
                 <UserCard
                   user={u}
                   index={i}
-                  isMe={isMe(u)}
+                  isMe={Boolean(isMe(u))}
                   selected={selectedIds.has(u._id)}
                   selectionMode={selectionMode}
                   updating={updatingId === u._id}
@@ -904,7 +904,7 @@ export default function AdminUsers() {
           {filtered.map((u, i) => {
             const isAdmin = u.role === "admin";
             const selected = selectedIds.has(u._id);
-            const meUser = isMe(u);
+            const meUser = Boolean(isMe(u));
             return (
               <motion.div
                 key={u._id}
@@ -1064,7 +1064,7 @@ export default function AdminUsers() {
               <tbody>
                 {filtered.map((u, i) => {
                   const isAdmin = u.role === "admin";
-                  const meUser = isMe(u);
+                  const meUser = Boolean(isMe(u));
                   const selected = selectedIds.has(u._id);
                   return (
                     <motion.tr
@@ -1431,7 +1431,7 @@ export default function AdminUsers() {
         {drawerUser && (
           <UserDrawer
             user={drawerUser}
-            isMe={isMe(drawerUser)}
+            isMe={Boolean(isMe(drawerUser))}
             updating={updatingId === drawerUser._id}
             deleting={deletingId === drawerUser._id}
             onClose={() => setDrawerId(null)}

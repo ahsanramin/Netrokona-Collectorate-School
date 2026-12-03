@@ -66,33 +66,36 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
   variant?: Variant;
   size?: Size;
   loading?: boolean;
+  asChild?: boolean;
 }
 
 // =========================================
 // 4. MAIN COMPONENT
 // =========================================
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant = "primary", size = "md", loading, children, disabled, ...props }, ref) => {
+  ({ className, variant = "primary", size = "md", loading, asChild, children, disabled, ...props }, ref) => {
+    const classes = cn(
+      "group relative inline-flex items-center justify-center font-bold",
+      "transition-all duration-300 ease-out",
+      "active:scale-95 active:translate-y-0",
+      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]",
+      "disabled:opacity-50 disabled:pointer-events-none disabled:shadow-none",
+      VARIANTS[variant],
+      SIZES[size],
+      !loading && "hover:-translate-y-0.5",
+      className
+    );
+    if (asChild && React.isValidElement(children)) {
+      const child = children as React.ReactElement<{ className?: string }>;
+      return React.cloneElement(child, {
+        className: cn(classes, child.props.className),
+      });
+    }
     return (
       <button
         ref={ref}
         disabled={disabled || loading}
-        className={cn(
-          // Base styles
-          "group relative inline-flex items-center justify-center font-bold",
-          "transition-all duration-300 ease-out",
-          "active:scale-95 active:translate-y-0",
-          // Focus ring (accessible and premium looking)
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]",
-          // Disabled state
-          "disabled:opacity-50 disabled:pointer-events-none disabled:shadow-none",
-          // Apply variant and size
-          VARIANTS[variant],
-          SIZES[size],
-          // Subtle lift on hover (unless it's a loading or icon-only state)
-          !loading && "hover:-translate-y-0.5",
-          className
-        )}
+        className={classes}
         {...props}
       >
         {/* Loading Spinner */}

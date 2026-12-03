@@ -56,7 +56,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ||
-  "https://netrokonacollectorateschool.edu.bd";
+  "https://netrokona-collectorate-school.vercel.app";
 const SITE_NAME = "Netrokona Collectorate School";
 const SITE_SHORT = "Netrokona Collectorate";
 const SITE_TAGLINE =
@@ -65,8 +65,8 @@ const SITE_MOTTO = "Knowledge · Discipline · Service";
 const SITE_EIIN = "138346";
 const SITE_ESTABLISHED = "2016";
 const SITE_LOGO = "https://i.ibb.co.com/DBVgsGm/LOGO-2.jpg";
-const SITE_HERO_1 = "https://i.ibb.co.com/j9p9vNfJ/images-1.jpg";
-const SITE_HERO_2 = "https://i.ibb.co.com/67z0dmbS/images.jpg";
+const SITE_HERO_1 = "https://i.ibb.co.com/HLwjJ48L/netrakona-collectorate-school.jpg";
+const SITE_HERO_2 = "https://i.ibb.co.com/HpqZbmx7/Whats-App-Image-2026-12-03-at-21-18-09.jpg";
 
 const SITE_PHONE = "+880 1793-716822";
 const SITE_PHONE_TEL = "+8801793716822";

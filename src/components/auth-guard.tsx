@@ -7,7 +7,7 @@ import { motion } from "framer-motion";
 import { Loader2, ShieldCheck } from "lucide-react";
 import Image from "next/image";
 
-const LOGO = "https://i.ibb.co.com/7NzsPGvc/logo.jpg";
+const LOGO = "https://i.ibb.co.com/DBVgsGm/LOGO-2.jpg";
 
 // =========================================
 // 1. PREMIUM LOADING SCREEN
@@ -37,7 +37,7 @@ function PremiumLoader({ message = "Verifying access..." }: { message?: string }
             className="absolute inset-0 gradient-brand rounded-2xl blur-xl"
           />
           <div className="relative w-20 h-20 rounded-2xl overflow-hidden border-2 border-white/20 shadow-lg bg-white">
-            <Image src={LOGO} alt="Oasis BIAM" fill className="object-cover" unoptimized />
+            <Image src={LOGO} alt="Netrokona Collectorate" fill className="object-cover" unoptimized />
           </div>
           {/* Shield Badge Overlay */}
           <div className="absolute -bottom-2 -right-2 w-8 h-8 rounded-full bg-[var(--primary)] text-white grid place-items-center border-2 border-[var(--bg)] shadow-lg">
@@ -46,7 +46,7 @@ function PremiumLoader({ message = "Verifying access..." }: { message?: string }
         </div>
 
         {/* Text */}
-        <h2 className="text-xl font-black text-[var(--fg)] mb-2 tracking-tight">Oasis BIAM</h2>
+        <h2 className="text-xl font-black text-[var(--fg)] mb-2 tracking-tight">Netrokona Collectorate</h2>
         <p className="text-sm font-medium text-[var(--fg-muted)] mb-6 text-center">{message}</p>
 
         {/* Premium Progress Bar */}

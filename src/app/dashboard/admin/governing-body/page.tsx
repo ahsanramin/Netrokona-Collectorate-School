@@ -48,7 +48,7 @@ const SORT_OPTIONS: { key: SortKey; label: string }[] = [
 ];
 
 const EASE = [0.22, 1, 0.36, 1] as const;
-const FALLBACK_AVATAR = "https://i.ibb.co.com/7NzsPGvc/logo.jpg";
+const FALLBACK_AVATAR = "https://i.ibb.co.com/DBVgsGm/LOGO-2.jpg";
 const MAX_NAME = 100;
 const MAX_POSITION = 100;
 const MAX_MESSAGE = 1500;

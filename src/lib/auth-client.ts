@@ -20,7 +20,7 @@ const getAuthBaseURL = () => {
   }
 
   // 3. Fallback for local development
-  return "http://localhost:5000";
+  return process.env.NODE_ENV === "production" ? "https://ncs-collectorate-server.vercel.app" : "http://localhost:5000";
 };
 
 export const authClient = createAuthClient({

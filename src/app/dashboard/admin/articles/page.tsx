@@ -59,7 +59,7 @@ const SORT_OPTIONS: { key: SortKey; label: string }[] = [
 const EASE = [0.22, 1, 0.36, 1] as const;
 const MAX_TITLE_LENGTH = 150;
 const MAX_CONTENT_LENGTH = 50_000;
-const FALLBACK_COVER = "https://i.ibb.co.com/7NzsPGvc/logo.jpg";
+const FALLBACK_COVER = "https://i.ibb.co.com/DBVgsGm/LOGO-2.jpg";
 
 const CATEGORY_STYLES: Record<string, { chip: string; dot: string; gradient: string }> = {
   Education:    { chip: "bg-blue-500/10 text-blue-600 border-blue-500/20",       dot: "bg-blue-500",    gradient: "from-blue-500/20 to-blue-500/5" },

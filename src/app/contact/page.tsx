@@ -299,7 +299,7 @@ function FaqRow({
  * FIELD ERROR
  * ============================================================ */
 
-function FieldError({ message }: { message?: string }) {
+function FieldError({ message }: { message?: string | false }) {
   return (
     <AnimatePresence>
       {message && (
