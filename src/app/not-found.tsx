@@ -902,7 +902,7 @@ export default function NotFound() {
             <span className="w-1 h-1 rounded-full bg-[var(--fg-muted)] opacity-40" />
             <span className="inline-flex items-center gap-1">
               <Star className="h-2.5 w-2.5 text-amber-500" strokeWidth={2.5} />
-              Aurum Prime Edition
+              Aurum Prime X Edition
             </span>
           </p>
         </motion.div>
