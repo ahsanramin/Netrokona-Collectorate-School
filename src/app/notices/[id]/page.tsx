@@ -152,6 +152,17 @@ export default function NoticeDetailPage() {
             (n) => n._id !== data._id && n.category !== data.category
           );
           setRelated([...sameCat, ...others].slice(0, 3));
+        } else {
+          const listRes = await api.get<any>("/api/notices?limit=50");
+          const real = extractArray<any>(listRes);
+          if (real.length === 0) {
+            const demo = demoNotices.find((n) => n._id === id);
+            if (demo) {
+              setNotice(demo);
+              setAllNotices(demoNotices);
+              setRelated(demoNotices.filter((n) => n._id !== demo._id).slice(0, 3));
+            }
+          }
         }
       } catch (err) {
         try {

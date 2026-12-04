@@ -252,7 +252,16 @@ export default function BlogDetailPage() {
       const data: Article = r?.data || r;
 
       if (!data || !data.title) {
-        setArticle(null);
+        const allRes = await api.get<any>("/api/articles");
+        const real = extractArray<Article>(allRes);
+        const demo = real.length === 0 ? demoArticles.find((a) => a.slug === slug) : undefined;
+        if (demo) {
+          setArticle(demo as Article);
+          setRelated(demoArticles.filter((a) => a.slug !== slug).slice(0, 3) as Article[]);
+          setError(null);
+        } else {
+          setArticle(null);
+        }
         return;
       }
       setArticle(data);
