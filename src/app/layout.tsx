@@ -207,30 +207,9 @@ export const metadata: Metadata = {
     images: [
       {
         url: SITE_LOGO,
-        width: 1200,
-        height: 630,
+        width: 716,
+        height: 712,
         alt: `${SITE_NAME} — Official Logo`,
-        type: "image/jpeg",
-      },
-      {
-        url: SITE_HERO_1,
-        width: 1200,
-        height: 630,
-        alt: `${SITE_NAME} — Campus`,
-        type: "image/jpeg",
-      },
-      {
-        url: SITE_HERO_2,
-        width: 1200,
-        height: 630,
-        alt: `${SITE_NAME} — Students`,
-        type: "image/jpeg",
-      },
-      {
-        url: SITE_HERO_3,
-        width: 1200,
-        height: 630,
-        alt: `${SITE_NAME} — Classroom Life`,
         type: "image/jpeg",
       },
     ],
@@ -238,7 +217,7 @@ export const metadata: Metadata = {
 
   /* ---------- Twitter / X ---------- */
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     title: `${SITE_NAME} | EIIN ${SITE_EIIN}`,
     description:
       "The only secondary school run by the Netrokona District Administration. Classes 6–10 · Established 2016 · 600+ students.",
