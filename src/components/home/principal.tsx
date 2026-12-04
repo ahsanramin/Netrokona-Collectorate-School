@@ -249,7 +249,7 @@ export function Principal({
   profileHref,
   teachersHref = "/teachers",
   contactHref = "/contact",
-  showFallback = true,
+  showFallback = false,
   showValues = true,
   showSchoolStats = true,
 }: PrincipalProps) {
@@ -317,7 +317,7 @@ export function Principal({
     }
   };
 
-  if (!principal && !showFallback) return null;
+  if ((!principal || !cleanText(principal.name)) && !showFallback) return null;
 
   return (
     <section

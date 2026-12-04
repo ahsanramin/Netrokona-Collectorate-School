@@ -774,7 +774,7 @@ export default function HomePage() {
            *  SECTION 5: PRINCIPAL
            *  ============================================================ */}
           <SectionBoundary name="Principal">
-            <Principal data={data?.principal} />
+            <Principal data={data?.principal} showFallback={false} />
           </SectionBoundary>
 
           {/* ============================================================
