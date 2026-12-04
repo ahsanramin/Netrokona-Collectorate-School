@@ -1,7 +1,9 @@
 "use client";
 
+/* Aurum Prime X dashboard layer — premium navy, emerald, gold and cream design. */
+
 /* ==========================================================================
- *  NETROKONA COLLECTORATE SCHOOL — DASHBOARD LAYOUT (AURUM PRIME EDITION)
+ *  NETROKONA COLLECTORATE SCHOOL — DASHBOARD LAYOUT (AURUM PRIME X EDITION)
  *  ==========================================================================
  *  File: src/app/dashboard/layout.tsx
  *  Institution: Netrokona Collectorate School (EIIN 138346 · est. 2016)
@@ -65,8 +67,8 @@ import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 const LOGO = "https://i.ibb.co.com/DBVgsGm/LOGO-2.jpg";
-const VERSION = "v7.0.0";
-const EDITION = "Aurum Prime";
+const VERSION = "v8.0.1";
+const EDITION = "Aurum Prime X";
 
 const SCHOOL = {
   name: "Netrokona Collectorate School",
@@ -200,7 +202,7 @@ const MEMBER_SECTIONS: NavSection[] = [
     icon: Globe,
     items: [
       { href: "/notices", label: "School Notices", icon: Bell },
-      { href: "/articles", label: "Articles", icon: FileText },
+      { href: "/blog", label: "Articles", icon: FileText },
       { href: "/events", label: "Events", icon: Calendar },
       { href: "/teachers", label: "Faculty", icon: Users },
       { href: "/gallery", label: "Gallery", icon: ImageIcon },
@@ -353,7 +355,6 @@ export default function DashboardLayout({
       await authClient.signOut();
       router.push("/");
     } catch (err) {
-      console.error("Sign out failed:", err);
     }
   };
 

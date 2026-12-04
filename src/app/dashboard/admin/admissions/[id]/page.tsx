@@ -1,5 +1,7 @@
 "use client";
 
+/* Aurum Prime X dashboard layer — premium navy, emerald, gold and cream design. */
+
 import { useEffect, useState, useCallback, useMemo, useRef } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";

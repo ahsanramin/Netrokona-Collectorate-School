@@ -1,5 +1,7 @@
 "use client";
 
+/* Aurum Prime X dashboard layer — premium navy, emerald, gold and cream design. */
+
 import { useEffect, useState, useMemo, useCallback } from "react";
 import { api } from "@/lib/api";
 import { formatDate } from "@/lib/utils";
@@ -582,7 +584,7 @@ export default function AdminAnalytics() {
    * ============================================================ */
   if (loading) {
     return (
-      <div className="relative max-w-7xl mx-auto space-y-6 pb-20 overflow-hidden">
+      <div className="premium-page-shell relative max-w-7xl mx-auto space-y-6 pb-20 overflow-hidden">
         <div className="absolute inset-0 -z-10 pointer-events-none">
           <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-500/[0.04] rounded-full blur-[120px] animate-pulse" style={{ animationDuration: "6s" }} />
         </div>
@@ -611,7 +613,7 @@ export default function AdminAnalytics() {
    * MAIN RENDER
    * ============================================================ */
   return (
-    <div className="relative max-w-7xl mx-auto space-y-6 pb-24 overflow-hidden">
+    <div className="premium-page-shell relative max-w-7xl mx-auto space-y-6 pb-24 overflow-hidden">
 
       {/* ================= AMBIENT BACKGROUND ================= */}
       <div className="absolute inset-0 -z-10 pointer-events-none overflow-hidden">

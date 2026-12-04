@@ -1,5 +1,7 @@
 "use client";
 
+/* Aurum Prime X dashboard layer — premium navy, emerald, gold and cream design. */
+
 /* ==========================================================================
  *  NETROKONA COLLECTORATE SCHOOL — MEMBER DASHBOARD (AURUM PRIME · FINAL)
  *  ==========================================================================
@@ -132,7 +134,7 @@ const QUICK_ACTIONS = [
     tone: "amber",
   },
   {
-    href: "/articles",
+    href: "/blog",
     label: "Articles",
     description: "News & stories",
     icon: FileText,
@@ -438,7 +440,7 @@ export default function MemberDashboard() {
    *  RENDER
    *  ========================================================================== */
   return (
-    <div className="relative max-w-7xl mx-auto space-y-6 pb-20 overflow-hidden">
+    <div className="premium-page-shell relative max-w-7xl mx-auto space-y-6 pb-20 overflow-hidden">
 
       {/* ==================================================================
        *  AMBIENT BACKGROUND
@@ -1579,7 +1581,7 @@ export default function MemberDashboard() {
             className="h-2.5 w-2.5 text-amber-500"
             strokeWidth={2.5}
           />
-          Aurum Prime Edition
+          Aurum Prime X Edition
         </span>
       </motion.div>
     </div>

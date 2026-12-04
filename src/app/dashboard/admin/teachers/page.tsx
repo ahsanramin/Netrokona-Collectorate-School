@@ -1,5 +1,7 @@
 "use client";
 
+/* Aurum Prime X dashboard layer — premium navy, emerald, gold and cream design. */
+
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { api, extractArray } from "@/lib/api";

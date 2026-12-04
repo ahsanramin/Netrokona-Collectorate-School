@@ -1,5 +1,7 @@
 "use client";
 
+/* Aurum Prime X dashboard layer — premium navy, emerald, gold and cream design. */
+
 /* ==========================================================================
  *  NETROKONA COLLECTORATE SCHOOL — ADMIN DASHBOARD (AURUM PRIME · FINAL)
  *  ==========================================================================
@@ -267,7 +269,6 @@ export default function AdminDashboard() {
       if (silent) toast.success("Stats refreshed", { duration: 1500 });
     } catch (err: any) {
       const msg = err?.message || "Failed to load stats";
-      console.error("Failed to load stats:", err);
       setError(msg);
       if (!silent) toast.error("Could not load dashboard stats");
     } finally {
@@ -415,7 +416,7 @@ export default function AdminDashboard() {
    *  RENDER
    *  ========================================================================== */
   return (
-    <div className="relative max-w-7xl mx-auto space-y-6 pb-20 overflow-hidden">
+    <div className="premium-page-shell relative max-w-7xl mx-auto space-y-6 pb-20 overflow-hidden">
 
       {/* ==================================================================
        *  AMBIENT BACKGROUND
@@ -1139,7 +1140,7 @@ export default function AdminDashboard() {
                 className="h-2.5 w-2.5 text-amber-500"
                 strokeWidth={2.5}
               />
-              Aurum Prime Edition
+              Aurum Prime X Edition
             </span>
           </div>
         </div>

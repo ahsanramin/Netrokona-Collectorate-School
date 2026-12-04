@@ -1,5 +1,7 @@
 "use client";
 
+/* Aurum Prime X dashboard layer — premium navy, emerald, gold and cream design. */
+
 import {
   useCallback,
   useEffect,
@@ -661,7 +663,7 @@ export default function AdminSettings() {
 
   if (loading) {
     return (
-      <div className="relative max-w-7xl mx-auto space-y-8 pb-20 overflow-hidden">
+      <div className="premium-page-shell relative max-w-7xl mx-auto space-y-8 pb-20 overflow-hidden">
         <div className="absolute inset-0 -z-10 pointer-events-none">
           <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-500/[0.05] rounded-full blur-[140px]" />
           <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-amber-500/[0.05] rounded-full blur-[140px]" />
@@ -722,7 +724,7 @@ export default function AdminSettings() {
    * ========================================================================== */
 
   return (
-    <div className="relative max-w-7xl mx-auto space-y-8 pb-32 overflow-visible">
+    <div className="premium-page-shell relative max-w-7xl mx-auto space-y-8 pb-32 overflow-visible">
       {/* Ambient Background */}
       <div className="fixed inset-0 -z-10 pointer-events-none">
         <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-brand-500/[0.05] rounded-full blur-[140px]" />

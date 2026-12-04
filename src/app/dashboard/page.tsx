@@ -1,7 +1,9 @@
 "use client";
 
+/* Aurum Prime X dashboard layer — premium navy, emerald, gold and cream design. */
+
 /* ==========================================================================
- *  NETROKONA COLLECTORATE SCHOOL — DASHBOARD INDEX (AURUM PRIME EDITION)
+ *  NETROKONA COLLECTORATE SCHOOL — DASHBOARD INDEX (AURUM PRIME X EDITION)
  *  ==========================================================================
  *  File: src/app/dashboard/page.tsx
  *  Institution: Netrokona Collectorate School (EIIN 138346 · est. 2016)
@@ -68,8 +70,8 @@ const STATUS_MESSAGES = [
   "Almost there…",
 ];
 
-const VERSION = "v7.0.0";
-const EDITION = "Aurum Prime";
+const VERSION = "v8.0.1";
+const EDITION = "Aurum Prime X";
 
 /* ==========================================================================
  *  SECTION 2: MAIN COMPONENT

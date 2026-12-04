@@ -1,5 +1,7 @@
 "use client";
 
+/* Aurum Prime X dashboard layer — premium navy, emerald, gold and cream design. */
+
 import { useEffect, useState, useRef, useMemo, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { api, extractArray } from "@/lib/api";
@@ -491,6 +493,7 @@ export default function AdminGallery() {
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState(emptyForm);
   const [uploading, setUploading] = useState(false);
+  const uploadTokenRef = useRef(0);
   const [saving, setSaving] = useState(false);
   const [uploadedFileSize, setUploadedFileSize] = useState<number | null>(null);
 
@@ -632,7 +635,9 @@ export default function AdminGallery() {
   }
 
   function closeDialog() {
-    if (saving || uploading) return;
+    if (saving) return;
+    uploadTokenRef.current += 1;
+    setUploading(false);
     setOpen(false);
   }
 
@@ -650,10 +655,12 @@ export default function AdminGallery() {
     const prevImage = form.image;
     setForm((f) => ({ ...f, image: tempUrl }));
     setUploadedFileSize(file.size);
+    const uploadToken = ++uploadTokenRef.current;
     setUploading(true);
 
     try {
       const r = await api.upload(file);
+      if (uploadToken !== uploadTokenRef.current) return;
       const url = (r as any)?.url || (r as any)?.data?.url || (r as any)?.data;
       if (url) {
         setForm((f) => ({ ...f, image: url }));
@@ -663,10 +670,11 @@ export default function AdminGallery() {
         toast.error("Upload failed: no URL returned");
       }
     } catch (e: any) {
+      if (uploadToken !== uploadTokenRef.current) return;
       setForm((f) => ({ ...f, image: prevImage }));
       toast.error(e?.message || "Upload failed");
     } finally {
-      setUploading(false);
+      if (uploadToken === uploadTokenRef.current) setUploading(false);
     }
   }
 
@@ -790,7 +798,7 @@ export default function AdminGallery() {
    * RENDER
    * ============================================================ */
   return (
-    <div className="relative max-w-7xl mx-auto space-y-6 pb-28 overflow-hidden">
+    <div className="premium-page-shell relative max-w-7xl mx-auto space-y-6 pb-28 overflow-hidden">
 
       {/* ================= AMBIENT ================= */}
       <div className="absolute inset-0 -z-10 pointer-events-none overflow-hidden">
@@ -1227,7 +1235,7 @@ export default function AdminGallery() {
                     <div className="absolute inset-0 bg-black/60 grid place-items-center backdrop-blur-md">
                       <div className="text-center">
                         <Loader2 className="h-8 w-8 animate-spin text-white mx-auto mb-2" />
-                        <p className="text-xs font-bold text-white/80">Uploading…</p>
+                        <p className="text-xs font-bold text-white/80">Uploading… This can take up to 50 seconds. You can close this dialog.</p>
                       </div>
                     </div>
                   )}

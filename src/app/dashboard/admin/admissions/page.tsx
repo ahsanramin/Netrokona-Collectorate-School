@@ -1,5 +1,7 @@
 "use client";
 
+/* Aurum Prime X dashboard layer — premium navy, emerald, gold and cream design. */
+
 import { useEffect, useState, useMemo, useCallback, useRef } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
@@ -780,7 +782,7 @@ export default function AdminAdmissions() {
    * RENDER
    * ============================================================ */
   return (
-    <div className="relative max-w-7xl mx-auto space-y-6 pb-28 overflow-hidden">
+    <div className="premium-page-shell relative max-w-7xl mx-auto space-y-6 pb-28 overflow-hidden">
 
       {/* ================= AMBIENT BACKGROUND ================= */}
       <div className="absolute inset-0 -z-10 pointer-events-none overflow-hidden">

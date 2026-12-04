@@ -1,5 +1,7 @@
 "use client";
 
+/* Aurum Prime X dashboard layer — premium navy, emerald, gold and cream design. */
+
 import { useEffect, useState, useRef, useMemo, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { api, extractArray } from "@/lib/api";
@@ -379,7 +381,6 @@ export default function AdminAchievementsPage() {
       setAchievements(data);
       if (silent) toast.success("Achievements refreshed");
     } catch (e) {
-      console.error(e);
       if (!silent) setAchievements([]);
       if (silent) toast.error("Refresh failed");
     } finally {
@@ -546,7 +547,7 @@ export default function AdminAchievementsPage() {
    *  RENDER
    * ============================================================ */
   return (
-    <div className="relative max-w-7xl mx-auto space-y-6 pb-24 overflow-hidden">
+    <div className="premium-page-shell relative max-w-7xl mx-auto space-y-6 pb-24 overflow-hidden">
 
       {/* ================= AMBIENT BACKGROUND ================= */}
       <div className="absolute inset-0 -z-10 pointer-events-none overflow-hidden">
