@@ -1,5 +1,5 @@
 /* ==========================================================================
- *  NETROKONA COLLECTORATE SCHOOL — ROOT LAYOUT (AURUM PRIME EDITION)
+ *  NETROKONA COLLECTORATE SCHOOL — ROOT LAYOUT (AURUM PRIME X EDITION)
  *  ==========================================================================
  *  File: src/app/layout.tsx
  *  Institution: Netrokona Collectorate School (EIIN 138346 · est. 2016)
@@ -194,7 +194,6 @@ export const metadata: Metadata = {
   },
 
   /* ---------- Manifest ---------- */
-  manifest: "/manifest.webmanifest",
 
   /* ---------- Open Graph ---------- */
   openGraph: {
@@ -240,8 +239,6 @@ export const metadata: Metadata = {
   /* ---------- Twitter / X ---------- */
   twitter: {
     card: "summary_large_image",
-    site: "@ncs_netrokona",
-    creator: "@ncs_netrokona",
     title: `${SITE_NAME} | EIIN ${SITE_EIIN}`,
     description:
       "The only secondary school run by the Netrokona District Administration. Classes 6–10 · Established 2016 · 600+ students.",
@@ -313,7 +310,7 @@ export default function RootLayout({
         "@type": "EducationalOrganization",
         "@id": `${SITE_URL}/#organization`,
         name: SITE_NAME,
-        alternateName: [SITE_SHORT, "NCS", "নেত্রকোণা কালেক্টরেট স্কুল"],
+        alternateName: [SITE_SHORT, "NCS"],
         url: SITE_URL,
         logo: {
           "@type": "ImageObject",
@@ -356,7 +353,7 @@ export default function RootLayout({
             contactType: "general",
             email: SITE_EMAIL,
             areaServed: "BD",
-            availableLanguage: ["English", "Bengali"],
+            availableLanguage: ["English"],
           },
           {
             "@type": "ContactPoint",
@@ -364,7 +361,7 @@ export default function RootLayout({
             contactType: "admissions",
             email: SITE_EMAIL,
             areaServed: "BD",
-            availableLanguage: ["English", "Bengali"],
+            availableLanguage: ["English"],
           },
         ],
         sameAs: [SITE_FACEBOOK],
@@ -428,7 +425,7 @@ export default function RootLayout({
           "@type": "SearchAction",
           target: {
             "@type": "EntryPoint",
-            urlTemplate: `${SITE_URL}/search?q={search_term_string}`,
+            urlTemplate: `${SITE_URL}/blog?q={search_term_string}`,
           },
           "query-input": "required name=search_term_string",
         },
@@ -439,7 +436,7 @@ export default function RootLayout({
         "@type": "GovernmentOrganization",
         "@id": `${SITE_URL}/#district-administration`,
         name: "Netrokona District Administration",
-        alternateName: "নেত্রকোণা জেলা প্রশাসন",
+        alternateName: "Netrokona District Administration",
         url: "https://netrokona.gov.bd",
         address: {
           "@type": "PostalAddress",
@@ -558,7 +555,6 @@ export default function RootLayout({
         <meta name="apple-mobile-web-app-title" content={SITE_SHORT} />
         <meta name="application-name" content={SITE_SHORT} />
         <meta name="msapplication-TileColor" content="#0E7C66" />
-        <meta name="msapplication-config" content="/browserconfig.xml" />
         <meta name="theme-color" content="#0A1628" />
 
         {/* ============================================================
@@ -580,7 +576,7 @@ export default function RootLayout({
 
       <body
         className="
-          min-h-screen flex flex-col antialiased
+          premium-page-shell min-h-dvh flex flex-col antialiased
           bg-[var(--bg)] text-[var(--fg)]
           selection:bg-[var(--primary)] selection:text-white
           font-sans
@@ -590,7 +586,7 @@ export default function RootLayout({
         {/* Skip to content — accessibility */}
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[9999] focus:px-5 focus:py-3 focus:rounded-xl focus:bg-[var(--primary)] focus:text-white focus:font-bold focus:shadow-2xl"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[9999] focus:px-5 focus:py-3 focus:rounded-xl focus:bg-[var(--primary)] focus:text-white focus:font-bold focus:shadow-2xl premium-focus"
         >
           Skip to main content
         </a>
@@ -607,7 +603,7 @@ export default function RootLayout({
            *  MAIN CONTENT WRAPPER
            * ============================================================ */}
           <SiteChrome>
-            <main id="main-content" className="flex-1">
+            <main id="main-content" className="relative flex-1 outline-none" tabIndex={-1}>
               {children}
             </main>
           </SiteChrome>

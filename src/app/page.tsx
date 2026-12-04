@@ -1,7 +1,7 @@
 "use client";
 
 /* ==========================================================================
- *  NETROKONA COLLECTORATE SCHOOL — HOME PAGE (AURUM PRIME EDITION)
+ *  NETROKONA COLLECTORATE SCHOOL — HOME PAGE (AURUM PRIME X EDITION)
  *  ==========================================================================
  *  File: src/app/page.tsx
  *  Institution: Netrokona Collectorate School (EIIN 138346 · est. 2016)
@@ -217,11 +217,8 @@ class SectionBoundary extends Component<
   }
 
   componentDidCatch(error: Error, errorInfo: ErrorInfo) {
-    console.error(
-      `❌ Section "${this.props.name}" crashed:`,
-      error,
-      errorInfo
-    );
+    void error;
+    void errorInfo;
   }
 
   render() {
@@ -253,7 +250,7 @@ class SectionBoundary extends Component<
 
 function HomeSkeleton() {
   return (
-    <div className="relative max-w-7xl mx-auto px-4 py-8 space-y-12 overflow-hidden">
+    <div className="premium-page-shell relative max-w-7xl mx-auto px-4 py-8 space-y-12 overflow-hidden" role="status" aria-label="Loading homepage">
       {/* Ambient background */}
       <div className="absolute inset-0 -z-20 pointer-events-none">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[600px] bg-brand-500/[0.06] rounded-full blur-[120px]" />
@@ -364,7 +361,7 @@ function ErrorState({
   const prefersReducedMotion = useReducedMotion() ?? false;
 
   return (
-    <div className="relative min-h-[80vh] flex items-center justify-center px-4 py-16 overflow-hidden bg-[var(--bg)]">
+    <div className="premium-page-shell relative min-h-[80dvh] flex items-center justify-center px-4 py-16 overflow-x-clip bg-[var(--bg)]" role="alert">
       {/* Ambient background */}
       <div className="absolute inset-0 -z-10 pointer-events-none">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[560px] bg-red-500/[0.08] rounded-full blur-[120px]" />
@@ -375,7 +372,7 @@ function ErrorState({
         initial={{ opacity: 0, scale: 0.94, y: 24 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.7, ease: EASE }}
-        className="relative z-10 max-w-lg w-full p-8 sm:p-10 rounded-[2.5rem] bg-[var(--card)]/70 backdrop-blur-2xl border border-[var(--border)] shadow-2xl text-center overflow-hidden"
+        className="premium-glass-panel relative z-10 max-w-lg w-full p-8 sm:p-10 rounded-[2.5rem] text-center overflow-hidden"
       >
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-red-500/60 to-transparent pointer-events-none" />
         <div className="absolute -top-24 -right-24 w-64 h-64 bg-red-500/[0.06] rounded-full blur-3xl pointer-events-none" />
@@ -521,7 +518,7 @@ function StaleBanner({ isRefreshing, onRefresh }: StaleBannerProps) {
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: -10 }}
-        className="relative flex items-center gap-3 px-4 py-2.5 rounded-xl bg-amber-500/[0.08] backdrop-blur-md border border-amber-500/25 shadow-md"
+        className="premium-glass-panel relative flex items-center gap-3 px-4 py-2.5 rounded-2xl shadow-md" role="status" aria-live="polite"
       >
         <AlertCircle
           className="h-4 w-4 text-amber-500 shrink-0"
@@ -603,10 +600,7 @@ export default function HomePage() {
           "teachers" in unwrapped;
 
         if (!hasRequiredFields) {
-          console.warn(
-            "⚠️ /api/home returned object but expected fields are missing:",
-            Object.keys(unwrapped)
-          );
+          throw new Error("Homepage data is incomplete. Please try again.");
         }
 
         writeCache(unwrapped);
@@ -624,7 +618,6 @@ export default function HomePage() {
         const msg =
           err?.message ||
           "Unknown error while contacting the school server";
-        console.error("❌ Failed to load homepage data:", err);
 
         dispatch({ type: "FETCH_ERROR", error: msg });
         dispatch({ type: "FETCH_RETRY" });
@@ -633,9 +626,6 @@ export default function HomePage() {
         const attemptNumber = state.attempt + 1;
         if (attemptNumber < MAX_RETRIES && isOnline) {
           const delay = Math.min(1000 * 2 ** attemptNumber, 8000);
-          console.log(
-            `🔄 Retrying in ${delay}ms (attempt ${attemptNumber + 1})`
-          );
           retryTimeoutRef.current = setTimeout(() => {
             void fetchHomeData(silent);
           }, delay);
@@ -877,7 +867,7 @@ export default function HomePage() {
             transition={{ delay: 1.5, duration: 0.4, ease: EASE }}
             onClick={handleManualRefresh}
             disabled={state.isRefreshing}
-            className="fixed bottom-8 left-8 z-40 group w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500 to-amber-600 hover:from-amber-500 hover:to-amber-600 text-white grid place-items-center shadow-2xl shadow-amber-500/30 hover:shadow-amber-500/50 hover:-translate-y-1 transition-all duration-300 disabled:opacity-60"
+            className="premium-focus fixed bottom-5 left-5 sm:bottom-8 sm:left-8 z-40 group w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500 to-amber-600 hover:from-amber-500 hover:to-amber-600 text-white grid place-items-center shadow-2xl shadow-amber-500/30 hover:shadow-amber-500/50 hover:-translate-y-1 transition-all duration-300 disabled:opacity-60"
             aria-label="Refresh homepage data"
             title="Refresh homepage data"
           >
@@ -920,7 +910,7 @@ export default function HomePage() {
                   className="h-3 w-3 text-brand-500"
                   strokeWidth={2.5}
                 />
-                Aurum Prime Edition
+                Aurum Prime X Edition
               </span>
             </div>
           </div>

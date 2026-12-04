@@ -1,5 +1,5 @@
 /* ==========================================================================
- *  NETROKONA COLLECTORATE SCHOOL — GLOBALS.CSS (AURUM PRIME EDITION)
+ *  NETROKONA COLLECTORATE SCHOOL — GLOBALS.CSS (AURUM PRIME X EDITION)
  *  ==========================================================================
  *  Framework: Tailwind CSS v4
  *  Aesthetic: Navy · Emerald · Gold · Cream
@@ -7,7 +7,6 @@
  *  File: src/app/globals.css
  *  ========================================================================== */
 
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap");
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -17,9 +16,9 @@
 
 @theme {
     /* ---------- Typography ---------- */
-    --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-display: "Fraunces", ui-serif, Georgia, "Times New Roman", serif;
-    --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --font-sans: var(--font-manrope), "Manrope", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-display: var(--font-fraunces), "Fraunces", ui-serif, Georgia, "Times New Roman", serif;
+    --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
     /* ---------- Brand Scale (Emerald) ---------- */
     --color-brand-50: #ecfdf5;
     --color-brand-100: #d1fae5;
@@ -1348,5 +1347,105 @@
     }
     to {
         transform: rotate(360deg) translateX(30px) rotate(-360deg);
+    }
+}
+
+/* ==========================================================================
+ *  SECTION 8: AURUM PRIME X PREMIUM EXPERIENCE LAYER
+ *  ========================================================================== */
+
+@layer base {
+    body {
+        background-image:
+            radial-gradient(circle at 12% -10%, color-mix(in srgb, var(--primary) 9%, transparent), transparent 34rem),
+            radial-gradient(circle at 92% 0%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 30rem),
+            linear-gradient(180deg, color-mix(in srgb, var(--bg) 96%, white), var(--bg));
+        background-attachment: fixed;
+        overflow-x: clip;
+    }
+    .dark body {
+        background-image:
+            radial-gradient(circle at 10% -10%, rgba(31, 188, 155, 0.13), transparent 34rem),
+            radial-gradient(circle at 94% 0%, rgba(221, 184, 74, 0.10), transparent 30rem),
+            linear-gradient(180deg, #07111f, var(--bg));
+    }
+    :where(h1, h2, h3, h4) { text-wrap: balance; }
+    :where(p, li) { text-wrap: pretty; }
+    :where(img, video, canvas, svg) { max-width: 100%; }
+    :where(button, a, input, textarea, select) { -webkit-tap-highlight-color: transparent; }
+    :where(button, a) { touch-action: manipulation; }
+    @media (max-width: 640px) {
+        html { scroll-padding-top: 5rem; }
+        body { letter-spacing: 0; }
+    }
+    @media (prefers-reduced-transparency: reduce) {
+        *, *::before, *::after {
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+        }
+    }
+    @media (forced-colors: active) {
+        *, *::before, *::after {
+            box-shadow: none !important;
+            text-shadow: none !important;
+        }
+    }
+}
+
+@layer components {
+    .premium-page-shell {
+        position: relative;
+        isolation: isolate;
+        overflow-x: clip;
+        background:
+            radial-gradient(circle at 8% 4%, color-mix(in srgb, var(--primary) 7%, transparent), transparent 28rem),
+            radial-gradient(circle at 94% 12%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 26rem);
+    }
+    .premium-glass-panel {
+        position: relative;
+        border: 1px solid color-mix(in srgb, var(--accent) 24%, var(--border));
+        background:
+            linear-gradient(145deg, color-mix(in srgb, var(--card) 88%, transparent), color-mix(in srgb, var(--card) 62%, transparent));
+        box-shadow:
+            inset 0 1px 0 color-mix(in srgb, white 42%, transparent),
+            0 28px 70px -34px rgba(10, 22, 40, 0.42),
+            0 0 0 6px color-mix(in srgb, var(--accent) 5%, transparent);
+        backdrop-filter: blur(24px) saturate(170%);
+        -webkit-backdrop-filter: blur(24px) saturate(170%);
+    }
+    .dark .premium-glass-panel {
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.12),
+            0 30px 80px -36px rgba(0, 0, 0, 0.86),
+            0 0 0 6px rgba(31, 188, 155, 0.05);
+    }
+    .premium-gradient-text {
+        background: linear-gradient(100deg, var(--accent), var(--primary), var(--accent));
+        background-size: 220% 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: gradient-shift 7s ease infinite;
+    }
+    .premium-hairline {
+        height: 1px;
+        background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 72%, transparent), color-mix(in srgb, var(--primary) 62%, transparent), transparent);
+    }
+    .premium-focus:focus-visible {
+        outline: 3px solid color-mix(in srgb, var(--accent) 78%, white);
+        outline-offset: 4px;
+    }
+    .premium-lift {
+        transition: transform 0.45s var(--ease-premium), box-shadow 0.45s var(--ease-premium), border-color 0.35s ease;
+    }
+    @media (hover: hover) {
+        .premium-lift:hover {
+            transform: translateY(-4px);
+            border-color: color-mix(in srgb, var(--accent) 48%, var(--border));
+            box-shadow: 0 26px 60px -30px rgba(10, 22, 40, 0.45), var(--shadow-gold);
+        }
+    }
+    @media (max-width: 480px) {
+        .premium-glass-panel { border-radius: 1.5rem; }
     }
 }

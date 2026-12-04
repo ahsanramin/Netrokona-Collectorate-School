@@ -1,7 +1,7 @@
 "use client";
 
 /* ==========================================================================
- *  NETROKONA COLLECTORATE SCHOOL — 404 NOT FOUND (AURUM PRIME EDITION)
+ *  NETROKONA COLLECTORATE SCHOOL — 404 NOT FOUND (AURUM PRIME X EDITION)
  *  ==========================================================================
  *  File: src/app/not-found.tsx
  *  Institution: Netrokona Collectorate School (EIIN 138346 · est. 2016)
@@ -114,7 +114,7 @@ const QUICK_LINKS = [
     tone: "blue",
   },
   {
-    href: "/articles",
+    href: "/blog",
     icon: FileText,
     label: "Articles",
     description: "News & stories",
@@ -210,7 +210,7 @@ export default function NotFound() {
       toast.error("Please enter a search term");
       return;
     }
-    router.push(`/search?q=${encodeURIComponent(q)}`);
+    router.push(`/blog?q=${encodeURIComponent(q)}`);
   };
 
   const handleGoBack = () => {
@@ -236,7 +236,7 @@ export default function NotFound() {
    *  RENDER
    * ========================================================================== */
   return (
-    <div className="relative min-h-[85vh] flex items-center justify-center px-4 py-16 overflow-hidden bg-[var(--bg)]">
+    <div className="premium-page-shell relative min-h-[85dvh] flex items-center justify-center px-4 py-12 sm:py-16 overflow-x-clip bg-[var(--bg)]">
 
       {/* ==================================================================
        *  BACKGROUND EFFECTS

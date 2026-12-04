@@ -1,7 +1,7 @@
 "use client";
 
 /* ==========================================================================
- *  NETROKONA COLLECTORATE SCHOOL — LOADING SCREEN (AURUM PRIME EDITION)
+ *  NETROKONA COLLECTORATE SCHOOL — LOADING SCREEN (AURUM PRIME X EDITION)
  *  ==========================================================================
  *  File: src/app/loading.tsx
  *  Institution: Netrokona Collectorate School (EIIN 138346 · est. 2016)
@@ -128,7 +128,7 @@ export default function Loading() {
    * ========================================================================== */
   return (
     <div
-      className="fixed inset-0 z-[99999] bg-[var(--bg)] flex flex-col items-center justify-center overflow-hidden"
+      className="premium-page-shell fixed inset-0 z-[99999] bg-[var(--bg)] flex flex-col items-center justify-center overflow-y-auto overflow-x-hidden py-8"
       role="status"
       aria-live="polite"
       aria-label={`Loading ${SCHOOL.name}. ${STATUS_MESSAGES[statusIndex]}.`}
@@ -177,7 +177,7 @@ export default function Loading() {
         initial={{ opacity: 0, scale: 0.95, y: 10 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.7, ease: EASE }}
-        className="relative z-10 flex flex-col items-center px-6 max-w-lg mx-auto text-center"
+        className="premium-glass-panel relative z-10 flex flex-col items-center px-6 py-8 sm:px-10 max-w-lg w-[calc(100%-2rem)] mx-auto text-center rounded-[2.5rem]"
       >
         {/* ---------------------------------------------------------------
          *  LOGO WITH ORBIT RINGS
@@ -345,7 +345,7 @@ export default function Loading() {
         {/* ---------------------------------------------------------------
          *  PREMIUM PROGRESS BAR
          * --------------------------------------------------------------- */}
-        <div className="relative w-72 sm:w-80 mt-4">
+        <div className="relative w-full max-w-80 mt-4" role="progressbar" aria-label="Loading progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress)}>
           {/* Track */}
           <div className="relative h-1.5 bg-[var(--border)]/50 rounded-full overflow-hidden">
             {/* Filled progress */}
@@ -452,7 +452,7 @@ export default function Loading() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, delay: 0.5, ease: EASE }}
-        className="absolute bottom-8 left-0 right-0 z-10 px-6"
+        className="relative z-10 mt-6 w-full px-6 sm:absolute sm:bottom-8 sm:left-0 sm:right-0 sm:mt-0"
       >
         <div className="mx-auto max-w-3xl grid grid-cols-2 sm:grid-cols-4 gap-2">
           {[
@@ -518,7 +518,7 @@ export default function Loading() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.6, delay: 0.8, ease: EASE }}
-        className="absolute bottom-2 left-0 right-0 z-10 flex items-center justify-center gap-3 text-[9px] uppercase tracking-[0.2em] font-black text-[var(--fg-muted)] opacity-50"
+        className="relative z-10 mt-4 flex flex-wrap items-center justify-center gap-3 px-4 text-center sm:absolute sm:bottom-2 sm:left-0 sm:right-0 sm:mt-0 text-[9px] uppercase tracking-[0.2em] font-black text-[var(--fg-muted)] opacity-50"
       >
         <span className="flex items-center gap-1">
           <Building2 className="h-2.5 w-2.5" strokeWidth={2.5} />
