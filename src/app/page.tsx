@@ -816,7 +816,7 @@ export default function HomePage() {
            *  SECTION 11: GALLERY
            *  ============================================================ */}
           <SectionBoundary name="Gallery">
-            <GalleryPreview />
+            <GalleryPreview notices={data?.latestNotices || []} />
           </SectionBoundary>
 
           {/* ============================================================
