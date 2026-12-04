@@ -50,7 +50,7 @@ export function useAuth(): AuthState {
     if (!raw) return null;
     return {
       ...raw,
-      role: (raw.role as AuthRole) || ROLES.MEMBER,
+      role: raw.role === ROLES.ADMIN ? ROLES.ADMIN : ROLES.MEMBER,
     };
   }, [data?.user]);
 
@@ -72,7 +72,7 @@ export function useAuth(): AuthState {
   );
 
   const requireAuth = useCallback((): boolean => {
-    if (typeof window === "undefined") return false;
+    if (typeof window === "undefined" || isPending) return false;
     if (!user) {
       const redirect = encodeURIComponent(
         window.location.pathname + window.location.search
@@ -81,7 +81,7 @@ export function useAuth(): AuthState {
       return false;
     }
     return true;
-  }, [user]);
+  }, [isPending, user]);
 
   return useMemo<AuthState>(
     () => ({
@@ -120,9 +120,9 @@ export function useIsAdmin(): boolean {
 
 export function useHasRole(role: AuthRole | AuthRole[]): boolean {
   const { data } = useSession();
-  const userRole = (data?.user as { role?: string } | undefined)?.role as
-    | AuthRole
-    | undefined;
+  const rawRole = (data?.user as { role?: string } | undefined)?.role;
+  const userRole: AuthRole | undefined =
+    rawRole === ROLES.ADMIN || rawRole === ROLES.MEMBER ? rawRole : undefined;
   if (!userRole) return false;
   const roles = Array.isArray(role) ? role : [role];
   return roles.includes(userRole);

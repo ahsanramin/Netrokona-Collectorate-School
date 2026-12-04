@@ -21,13 +21,9 @@ const getAuthBaseURL = () => {
     return window.location.origin;
   }
 
-  if (process.env.NEXT_PUBLIC_BETTER_AUTH_URL) {
-    return process.env.NEXT_PUBLIC_BETTER_AUTH_URL;
-  }
-
-  if (process.env.NEXT_PUBLIC_API_URL) {
-    return process.env.NEXT_PUBLIC_API_URL;
-  }
+  const configuredUrl =
+    process.env.NEXT_PUBLIC_BETTER_AUTH_URL || process.env.NEXT_PUBLIC_API_URL;
+  if (configuredUrl) return configuredUrl.replace(/\/+$/, "");
 
   return process.env.NODE_ENV === "production"
     ? "https://netrokona-collectorate-school.vercel.app"

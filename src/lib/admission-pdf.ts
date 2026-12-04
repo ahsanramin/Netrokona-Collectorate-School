@@ -230,13 +230,11 @@ async function urlToBase64(
     });
 
     if (!response.ok) {
-      console.error(`Image proxy failed (${response.status}) for document URL:`, url);
       return null;
     }
 
     const blob = await response.blob();
     if (!blob.type.startsWith("image/")) {
-      console.error("Image proxy returned a non-image response:", blob.type);
       return null;
     }
 
@@ -251,7 +249,6 @@ async function urlToBase64(
       reader.readAsDataURL(blob);
     });
   } catch (error) {
-    console.error("Image download failed:", error);
     return null;
   } finally {
     clearTimeout(timer);
@@ -387,7 +384,6 @@ async function optimizeImageForPDF(
       try {
         applyAdaptiveUnsharpMask(ctx, canvasWidth, canvasHeight, upscaleRatio);
       } catch (error) {
-        console.warn("Unsharp mask failed; continuing without sharpening:", error);
       }
 
       const format = getOriginalFormat(base64);
@@ -541,7 +537,6 @@ export async function generateAdmissionPDF(
       );
       headerTextX = margin + 38;
     } catch (error) {
-      console.warn("School logo could not be added to the PDF:", error);
     }
   }
 
@@ -1028,8 +1023,6 @@ export async function generateAdmissionPDF(
         "NONE"
       );
     } catch (error) {
-      console.error(`Could not render ${item.label}:`, error);
-      doc.setFont("helvetica", "normal");
       doc.setFontSize(12);
       setColor("text", COLORS.faint);
       doc.text(

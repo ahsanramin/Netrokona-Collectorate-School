@@ -62,7 +62,15 @@ async function request<T>(
   timeoutMs = 15_000
 ): Promise<ApiResult<T>> {
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+  let timedOut = false;
+  const timeoutId = setTimeout(() => {
+    timedOut = true;
+    controller.abort();
+  }, timeoutMs);
+  const externalSignal = init.signal;
+  const abortFromCaller = () => controller.abort();
+  if (externalSignal?.aborted) controller.abort();
+  externalSignal?.addEventListener("abort", abortFromCaller, { once: true });
 
   const headers = new Headers(init.headers);
   const isFormData =
@@ -74,13 +82,13 @@ async function request<T>(
   }
 
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
-  const url = `${API_URL}${normalizedPath}`;
+  const url = `${getApiUrl()}${normalizedPath}`;
 
   try {
     const response = await fetch(url, {
       ...init,
       headers,
-      credentials: "include", // Cross-origin requests এ Cookie পাঠানোর জন্য
+      credentials: "include",
       signal: controller.signal,
     });
 
@@ -120,17 +128,20 @@ async function request<T>(
 
     return result as ApiResult<T>;
   } catch (error: unknown) {
-    if (controller.signal.aborted) {
+    if (timedOut) {
       return {
         success: false,
-        message: "Request timed out. Please try again.",
+        message: `Request timed out after ${Math.round(timeoutMs / 1000)} seconds. Please try again.`,
       };
+    }
+    if (externalSignal?.aborted) {
+      return { success: false, message: "Request cancelled." };
     }
 
     if (error instanceof TypeError) {
       return {
         success: false,
-        message: `Cannot connect to the backend at ${API_URL}. Check whether the backend server is running.`,
+        message: "Cannot connect to the school server. Please check your connection and try again.",
       };
     }
 
@@ -141,6 +152,7 @@ async function request<T>(
     };
   } finally {
     clearTimeout(timeoutId);
+    externalSignal?.removeEventListener("abort", abortFromCaller);
   }
 }
 
@@ -197,7 +209,7 @@ export function extractArray<T = unknown>(response: unknown): T[] {
 }
 
 export const api = {
-  get: <T>(path: string) => request<T>(path),
+  get: <T>(path: string, init: RequestInit = {}) => request<T>(path, init),
 
   post: <T>(path: string, body?: unknown) =>
     request<T>(path, {
@@ -232,18 +244,43 @@ export const api = {
       method: "DELETE",
     }),
 
-  upload: (file: File) => {
+  upload: async (file: File) => {
+    const allowedTypes = new Set(["image/jpeg", "image/png", "image/webp"]);
+    if (!allowedTypes.has(file.type)) {
+      throw new Error("Please choose a JPG, PNG, or WebP image.");
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      throw new Error("Image must be 5 MB or smaller.");
+    }
+
     const formData = new FormData();
     formData.append("image", file, file.name);
 
     // Backend ImgBB timeout is 45 seconds; keep a small client-side margin.
-    return request<{ url: string; displayUrl?: string; deleteUrl?: string | null }>(
+    const result = await request<{
+      url: string;
+      displayUrl?: string;
+      deleteUrl?: string | null;
+    }>(
       "/api/upload",
       {
         method: "POST",
         body: formData,
       },
-      50_000 // 50 seconds timeout
+      50_000
     );
+
+    if (
+      result &&
+      typeof result === "object" &&
+      "success" in result &&
+      result.success === false
+    ) {
+      throw new Error(result.message || "Image upload failed. Please try again.");
+    }
+    if (!result || typeof result !== "object" || !("url" in result) || !result.url) {
+      throw new Error("Image upload failed: no image URL was returned.");
+    }
+    return result;
   },
 };

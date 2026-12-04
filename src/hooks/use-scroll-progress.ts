@@ -24,6 +24,7 @@ class ScrollTracker {
     if (!this.initialized) this.init();
     return () => {
       this.listeners.delete(listener);
+      if (this.listeners.size === 0) this.destroy();
     };
   }
 
@@ -72,6 +73,17 @@ class ScrollTracker {
     }
   };
 
+  private destroy() {
+    if (typeof window === "undefined" || !this.initialized) return;
+    window.removeEventListener("scroll", this.update);
+    window.removeEventListener("resize", this.update);
+    this.resizeObserver?.disconnect();
+    this.resizeObserver = null;
+    if (this.rafId !== null) cancelAnimationFrame(this.rafId);
+    this.rafId = null;
+    this.initialized = false;
+  }
+
   private init() {
     if (typeof window === "undefined" || this.initialized) return;
     this.initialized = true;
@@ -89,6 +101,13 @@ class ScrollTracker {
 }
 
 const tracker = new ScrollTracker();
+const SERVER_SCROLL_SNAPSHOT = {
+  progress: 0,
+  scrollY: 0,
+  direction: "up" as const,
+  isAtTop: true,
+  isAtBottom: false,
+};
 
 // =========================================
 // 2. MAIN HOOK — SCROLL PROGRESS
@@ -120,13 +139,7 @@ export function useScrollPosition() {
   return useSyncExternalStore(
     (cb) => tracker.subscribe(cb),
     () => tracker.getSnapshot(),
-    () => ({
-      progress: 0,
-      scrollY: 0,
-      direction: "up" as const,
-      isAtTop: true,
-      isAtBottom: false,
-    })
+    () => SERVER_SCROLL_SNAPSHOT
   );
 }
 
@@ -134,11 +147,7 @@ export function useScrollPosition() {
 // 5. COMPANION — SCROLLED PAST THRESHOLD
 // =========================================
 export function useScrolledPast(threshold: number = 100): boolean {
-  const subscribe = useCallback((cb: () => void) => {
-    const handler = () => cb();
-    window.addEventListener("scroll", handler, { passive: true });
-    return () => window.removeEventListener("scroll", handler);
-  }, []);
+  const subscribe = useCallback((cb: () => void) => tracker.subscribe(cb), []);
 
   const getSnapshot = useCallback(() => {
     if (typeof window === "undefined") return false;

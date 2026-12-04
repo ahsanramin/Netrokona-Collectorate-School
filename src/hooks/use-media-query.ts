@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore, useCallback } from "react";
+import { useSyncExternalStore, useCallback, useMemo } from "react";
 
 // =========================================
 // 1. TYPE DEFINITIONS
@@ -204,13 +204,21 @@ export function usePrefersHighContrast() {
 export function useMediaQueries<T extends Record<string, string>>(
   queries: T
 ): Record<keyof T, boolean> {
-  const keys = Object.keys(queries) as (keyof T)[];
+  const serializedQueries = JSON.stringify(queries);
+  const stableQueries = useMemo(
+    () => JSON.parse(serializedQueries) as T,
+    [serializedQueries]
+  );
+  const keys = useMemo(
+    () => Object.keys(stableQueries) as (keyof T)[],
+    [stableQueries]
+  );
 
   const subscribe = useCallback(
     (callback: () => void) => {
-      if (typeof window === "undefined") return () => {};
+      if (typeof window === "undefined" || !window.matchMedia) return () => {};
       const cleanups = keys.map((key) => {
-        const mql = window.matchMedia(queries[key]);
+        const mql = window.matchMedia(stableQueries[key]);
         if (typeof mql.addEventListener === "function") {
           mql.addEventListener("change", callback);
           return () => mql.removeEventListener("change", callback);
@@ -218,27 +226,49 @@ export function useMediaQueries<T extends Record<string, string>>(
         mql.addListener(callback);
         return () => mql.removeListener(callback);
       });
-      return () => cleanups.forEach((c) => c());
+      return () => cleanups.forEach((cleanup) => cleanup());
     },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [JSON.stringify(queries)]
+    [keys, stableQueries]
   );
 
   const getSnapshot = useCallback(() => {
-    if (typeof window === "undefined") {
+    if (typeof window === "undefined" || !window.matchMedia) {
       return JSON.stringify(keys.map(() => false));
     }
     return JSON.stringify(
-      keys.map((key) => window.matchMedia(queries[key]).matches)
+      keys.map((key) => window.matchMedia(stableQueries[key]).matches)
     );
-  }, [keys, queries]);
+  }, [keys, stableQueries]);
 
-  const cacheString = useSyncExternalStore(subscribe, getSnapshot, () => getSnapshot());
+  const getServerSnapshot = useCallback(
+    () => JSON.stringify(keys.map(() => false)),
+    [keys]
+  );
 
+  const cacheString = useSyncExternalStore(
+    subscribe,
+    getSnapshot,
+    getServerSnapshot
+  );
   const cache = JSON.parse(cacheString) as boolean[];
 
   return keys.reduce(
-    (acc, key, i) => ({ ...acc, [key]: cache[i] }),
+    (acc, key, index) => ({ ...acc, [key]: cache[index] ?? false }),
     {} as Record<keyof T, boolean>
   );
+}
+
+/** True for coarse pointers such as touchscreens. */
+export function useIsTouchDevice() {
+  return useMediaQuery("(pointer: coarse)");
+}
+
+/** True when the browser is in print media. */
+export function useIsPrint() {
+  return useMediaQuery("print");
+}
+
+/** True when reduced transparency is requested. */
+export function usePrefersReducedTransparency() {
+  return useMediaQuery("(prefers-reduced-transparency: reduce)");
 }
