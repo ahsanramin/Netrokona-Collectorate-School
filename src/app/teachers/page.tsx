@@ -25,7 +25,7 @@ import {
   CheckCircle2, X, LayoutGrid, List as ListIcon, Hash,
   TrendingUp, ChevronDown, ChevronRight, Eye, Share2,
   Quote, BadgeCheck, Clock, Calendar, MapPin,
-  Shield, ShieldCheck, Zap, Bookmark, Rss, RefreshCw,
+  Shield, ShieldCheck, Zap, Bookmark, Rss, RefreshCw, Facebook,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
@@ -57,6 +57,14 @@ function getInitials(name: string) {
     .join("")
     .substring(0, 2)
     .toUpperCase();
+}
+
+function facebookUrl(value?: string) {
+  const text = (value || "").trim();
+  if (!text) return "";
+  if (/^https?:\/\//i.test(text)) return text;
+  if (/^(www\.)?facebook\.com\//i.test(text)) return `https://${text}`;
+  return `https://www.facebook.com/${text.replace(/^@/, "")}`;
 }
 
 function slugify(text: string) {
@@ -251,7 +259,10 @@ export default function TeachersPage() {
         t.subject?.toLowerCase().includes(q) ||
         t.designation?.toLowerCase().includes(q) ||
         t.bio?.toLowerCase().includes(q) ||
-        t.qualification?.toLowerCase().includes(q);
+        t.qualification?.toLowerCase().includes(q) ||
+        t.email?.toLowerCase().includes(q) ||
+        t.facebook?.toLowerCase().includes(q) ||
+        t.address?.toLowerCase().includes(q);
       return matchesRole && matchesSearch && matchesSubject;
     });
   }, [teachers, filter, search, subjectFilter]);
@@ -696,6 +707,13 @@ export default function TeachersPage() {
                             )}
                           </div>
 
+                          {(leader.email || leader.address) && (
+                            <div className="space-y-1.5 text-sm font-semibold text-[var(--fg-muted)]">
+                              {leader.email && <p className="flex items-center gap-2 truncate"><Mail className="h-4 w-4 shrink-0" />{leader.email}</p>}
+                              {leader.address && <p className="flex items-start gap-2"><MapPin className="mt-0.5 h-4 w-4 shrink-0" /><span>{leader.address}</span></p>}
+                            </div>
+                          )}
+
                           {/* Quote */}
                           {quote && (
                             <div className="relative pl-4 border-l-2 border-[var(--primary)]/40">
@@ -735,6 +753,11 @@ export default function TeachersPage() {
                                   strokeWidth={2.5}
                                 />
                                 Call
+                              </a>
+                            )}
+                            {leader.facebook && (
+                              <a href={facebookUrl(leader.facebook)} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[var(--bg-soft)] border border-[var(--border)] hover:border-blue-500/40 text-[var(--fg-muted)] hover:text-blue-600 text-[10px] font-black uppercase tracking-[0.14em] transition-all duration-300">
+                                <Facebook className="h-3 w-3" strokeWidth={2.5} /> Facebook
                               </a>
                             )}
                             <span
@@ -1217,6 +1240,11 @@ export default function TeachersPage() {
                                     />
                                   </a>
                                 )}
+                                {t.facebook && (
+                                  <a href={facebookUrl(t.facebook)} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} className="p-2.5 rounded-full bg-white/20 backdrop-blur-md text-white hover:bg-blue-600 hover:scale-110 transition-all shadow-lg border border-white/20" aria-label="Facebook profile">
+                                    <Facebook className="h-4 w-4" strokeWidth={2.5} />
+                                  </a>
+                                )}
                                 <button
                                   onClick={(e) => handleShare(t, e)}
                                   className="p-2.5 rounded-full bg-white/20 backdrop-blur-md text-white hover:bg-blue-500 hover:scale-110 transition-all shadow-lg border border-white/20"
@@ -1289,7 +1317,20 @@ export default function TeachersPage() {
                                 {t.experience}
                               </Badge>
                             )}
+                            {t.qualification && (
+                              <Badge variant="outline" className="px-3 py-1 bg-[var(--bg-soft)] text-[var(--fg-muted)] text-[10px] font-black uppercase tracking-[0.14em] rounded-lg border-[var(--border)]">
+                                <GraduationCap className="h-3 w-3 mr-1.5" strokeWidth={2.5} />
+                                {t.qualification}
+                              </Badge>
+                            )}
                           </div>
+
+                          {(t.email || t.address) && (
+                            <div className={cn("mt-4 space-y-1.5 text-xs font-semibold text-[var(--fg-muted)]", viewMode === "grid" ? "text-center" : "text-left")}>
+                              {t.email && <p className={cn("flex items-center gap-1.5 truncate", viewMode === "grid" && "justify-center")}><Mail className="h-3.5 w-3.5 shrink-0" /><span className="truncate">{t.email}</span></p>}
+                              {t.address && <p className={cn("flex items-start gap-1.5", viewMode === "grid" && "justify-center")}><MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0" /><span className="line-clamp-2">{t.address}</span></p>}
+                            </div>
+                          )}
 
                           {/* List-view actions */}
                           {viewMode === "list" && (
@@ -1318,6 +1359,11 @@ export default function TeachersPage() {
                                     strokeWidth={2.5}
                                   />
                                   Call
+                                </a>
+                              )}
+                              {t.facebook && (
+                                <a href={facebookUrl(t.facebook)} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[var(--bg-soft)] border border-[var(--border)] hover:border-blue-500/40 text-[var(--fg-muted)] hover:text-blue-600 text-[10px] font-black uppercase tracking-[0.14em] transition-all">
+                                  <Facebook className="h-3 w-3" strokeWidth={2.5} /> Facebook
                                 </a>
                               )}
                               <button

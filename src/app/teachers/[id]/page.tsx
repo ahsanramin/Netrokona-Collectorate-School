@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import {
   ArrowLeft, Mail, Phone, BookOpen, Award, User, Briefcase, 
   Sparkles, UserX, Star, Share2, CheckCircle2, MessageSquare, 
-  MapPin, Clock, ShieldCheck, Copy, Download, Calendar, Users
+  MapPin, Clock, ShieldCheck, Copy, Download, Calendar, Users, Facebook, GraduationCap
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
@@ -23,6 +23,14 @@ function getInitials(name: string) {
 }
 
 // 🎯 Slugify
+function facebookUrl(value?: string) {
+  const text = (value || "").trim();
+  if (!text) return "";
+  if (/^https?:\/\//i.test(text)) return text;
+  if (/^(www\.)?facebook\.com\//i.test(text)) return `https://${text}`;
+  return `https://www.facebook.com/${text.replace(/^@/, "")}`;
+}
+
 function slugify(text: string) {
   return text.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
 }
@@ -237,6 +245,30 @@ export default function TeacherDetailPage() {
               )}
             </div>
 
+            {teacher.facebook && (
+              <a href={facebookUrl(teacher.facebook)} target="_blank" rel="noreferrer" className="relative flex items-center gap-5 p-5 rounded-2xl bg-[var(--card)]/80 backdrop-blur-xl border border-[var(--border)] hover:border-blue-500/50 hover:bg-[var(--card)] hover:shadow-2xl transition-all duration-500 group overflow-hidden">
+                <div className="relative w-14 h-14 rounded-xl bg-blue-500/10 ring-1 ring-blue-500/20 text-blue-600 grid place-items-center shrink-0 group-hover:scale-110 transition-all duration-500">
+                  <Facebook className="h-6 w-6" strokeWidth={2} />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[var(--fg-muted)] mb-1">Facebook</p>
+                  <p className="text-sm font-bold text-[var(--fg)] truncate group-hover:text-blue-600 transition-colors">View Facebook Profile</p>
+                </div>
+              </a>
+            )}
+
+            {teacher.address && (
+              <div className="relative flex items-center gap-5 p-5 rounded-2xl bg-[var(--card)]/80 backdrop-blur-xl border border-[var(--border)] transition-all duration-500 overflow-hidden">
+                <div className="relative w-14 h-14 rounded-xl bg-rose-500/10 ring-1 ring-rose-500/20 text-rose-500 grid place-items-center shrink-0">
+                  <MapPin className="h-6 w-6" strokeWidth={2} />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[var(--fg-muted)] mb-1">Address</p>
+                  <p className="text-sm font-bold text-[var(--fg)] leading-relaxed">{teacher.address}</p>
+                </div>
+              </div>
+            )}
+
             {/* Office Hours / Availability Card */}
             <div className="p-6 rounded-2xl bg-gradient-to-br from-[var(--card)]/60 to-[var(--bg-soft)]/40 border border-[var(--border)] backdrop-blur-md">
               <h3 className="text-sm font-bold flex items-center gap-2 mb-4 text-[var(--fg)]"><Clock className="h-4 w-4 text-brand-500" /> Availability</h3>
@@ -294,7 +326,7 @@ export default function TeacherDetailPage() {
                   <div className="relative w-14 h-14 rounded-2xl bg-amber-500/10 ring-1 ring-inset ring-amber-500/20 text-amber-500 grid place-items-center mb-5 group-hover:scale-110 group-hover:-rotate-3 transition-transform duration-500">
                     <Award className="h-6 w-6" strokeWidth={2.5} />
                   </div>
-                  <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[var(--fg-muted)] mb-2">Highest Degree</p>
+                  <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[var(--fg-muted)] mb-2">Qualification</p>
                   <p className="text-xl font-bold text-[var(--fg)] tracking-tight">{teacher.qualification}</p>
                 </div>
               )}
@@ -360,6 +392,9 @@ export default function TeacherDetailPage() {
                         </div>
                         <h4 className="font-bold text-sm tracking-tight group-hover:text-brand-500 transition-colors line-clamp-1">{rt.name}</h4>
                         <p className="text-[10px] font-black uppercase tracking-wider text-[var(--fg-muted)] mt-1">{rt.designation || "Faculty"}</p>
+                        {rt.qualification && <p className="mt-2 flex items-center gap-1.5 text-xs font-semibold text-[var(--fg-muted)]"><GraduationCap className="h-3.5 w-3.5 shrink-0" />{rt.qualification}</p>}
+                        {rt.email && <p className="mt-1.5 flex max-w-full items-center gap-1.5 text-xs font-semibold text-[var(--fg-muted)]"><Mail className="h-3.5 w-3.5 shrink-0" /><span className="truncate">{rt.email}</span></p>}
+                        {rt.address && <p className="mt-1.5 flex items-start gap-1.5 text-xs font-semibold text-[var(--fg-muted)]"><MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0" /><span className="line-clamp-2">{rt.address}</span></p>}
                       </div>
                     </Link>
                   ))}

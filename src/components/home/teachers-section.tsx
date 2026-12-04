@@ -30,12 +30,14 @@ import {
   Copy,
   Crown,
   Eye,
+  Facebook,
   GraduationCap,
   Grid2X2,
   HeartHandshake,
   Landmark,
   LayoutList,
   Mail,
+  MapPin,
   Phone,
   RotateCcw,
   Search,
@@ -71,6 +73,8 @@ export interface Teacher {
   phone?: string;
   qualification?: string;
   experience?: string;
+  facebook?: string;
+  address?: string;
   order?: number;
   [key: string]: unknown;
 }
@@ -190,6 +194,14 @@ const CARD_THEMES = [
 /* ============================================================================
  * HELPERS
  * ========================================================================== */
+
+function facebookUrl(value?: string | null): string {
+  const text = (value || "").trim();
+  if (!text) return "";
+  if (/^https?:\/\//i.test(text)) return text;
+  if (/^(www\.)?facebook\.com\//i.test(text)) return `https://${text}`;
+  return `https://www.facebook.com/${text.replace(/^@/, "")}`;
+}
 
 function cleanText(value?: string | null): string {
   if (!value) return "";
@@ -333,6 +345,9 @@ export function TeachersSection({
         teacher.subject,
         teacher.qualification,
         teacher.experience,
+        teacher.email,
+        teacher.facebook,
+        teacher.address,
         teacher.bio,
         roleLabel(teacher.role),
       ]
@@ -386,7 +401,7 @@ export function TeachersSection({
       teacher.role === "principal" || teacher.role === "vice-principal",
   ).length;
   const contactableCount = allTeachers.filter(
-    (teacher) => cleanText(teacher.email) || cleanText(teacher.phone),
+    (teacher) => cleanText(teacher.email) || cleanText(teacher.phone) || cleanText(teacher.facebook),
   ).length;
 
   const resetFilters = () => {
@@ -636,7 +651,7 @@ export function TeachersSection({
                         : Number.POSITIVE_INFINITY,
                     );
                   }}
-                  placeholder="Search by name, subject, designation or qualification…"
+                  placeholder="Search by name, subject, qualification, email or address…"
                   className="h-14 w-full rounded-2xl border border-[var(--border)] bg-[var(--bg)]/80 pl-14 pr-12 text-sm font-semibold text-[var(--fg)] shadow-inner outline-none transition placeholder:text-[var(--fg-muted)]/75 focus:border-[#0E7C66]/55 focus:ring-4 focus:ring-[#0E7C66]/10"
                 />
                 {query ? (
@@ -873,6 +888,8 @@ export function TeachersSection({
                   const bio = cleanText(teacher.bio || teacher.message);
                   const email = cleanText(teacher.email);
                   const phone = cleanText(teacher.phone);
+                  const facebook = facebookUrl(teacher.facebook);
+                  const address = cleanText(teacher.address);
                   const profileHref = teacherProfileHref(
                     teacher,
                     teachersHref,
@@ -1009,7 +1026,7 @@ export function TeachersSection({
                               </p>
                             ) : null}
 
-                            {(qualification || experience) && (
+                            {(qualification || experience || email || address) && (
                               <div className="mt-5 grid gap-2.5">
                                 {qualification ? (
                                   <p className="flex items-start gap-2.5 rounded-xl border border-[var(--border)] bg-[var(--bg)]/65 px-3.5 py-3 text-sm font-semibold leading-relaxed text-[var(--fg-muted)]">
@@ -1035,6 +1052,13 @@ export function TeachersSection({
                               </div>
                             )}
                           </div>
+
+                          {(email || address) && (
+                            <div className="mt-3 grid gap-2 text-sm font-semibold text-[var(--fg-muted)]">
+                              {email ? <a href={`mailto:${email}`} className="flex items-center gap-2.5 truncate hover:text-[#0E7C66]"><Mail className="h-4 w-4 shrink-0" /><span className="truncate">{email}</span></a> : null}
+                              {address ? <p className="flex items-start gap-2.5"><MapPin className="mt-0.5 h-4 w-4 shrink-0" /><span className="line-clamp-2">{address}</span></p> : null}
+                            </div>
+                          )}
 
                           {/* Actions */}
                           <div className="relative mt-auto pt-6">
@@ -1080,6 +1104,11 @@ export function TeachersSection({
                                   className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--bg)]/80 text-[var(--fg-muted)] transition duration-300 hover:-translate-y-0.5 hover:border-emerald-500/50 hover:text-emerald-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 sm:flex"
                                 >
                                   <Phone className="h-5 w-5" />
+                                </a>
+                              ) : null}
+                              {facebook ? (
+                                <a href={facebook} target="_blank" rel="noreferrer" aria-label={`${name} on Facebook`} title="Facebook profile" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--bg)]/80 text-[var(--fg-muted)] transition duration-300 hover:-translate-y-0.5 hover:border-blue-500/50 hover:text-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
+                                  <Facebook className="h-5 w-5" />
                                 </a>
                               ) : null}
                             </div>
@@ -1415,6 +1444,14 @@ export function TeachersSection({
                         </div>
                       ) : null}
 
+                      {cleanText(selectedTeacher.address) ? (
+                        <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg)]/70 p-5">
+                          <MapPin className="mb-3 h-6 w-6 text-rose-500" />
+                          <p className="text-[10px] font-black uppercase tracking-[0.16em] text-[var(--fg-muted)]">Address</p>
+                          <p className="mt-1.5 font-black leading-relaxed text-[var(--fg)]">{cleanText(selectedTeacher.address)}</p>
+                        </div>
+                      ) : null}
+
                       <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg)]/70 p-5">
                         <ShieldCheck className="mb-3 h-6 w-6 text-violet-500" />
                         <p className="text-[10px] font-black uppercase tracking-[0.16em] text-[var(--fg-muted)]">
@@ -1443,7 +1480,8 @@ export function TeachersSection({
                     ) : null}
 
                     {(cleanText(selectedTeacher.email) ||
-                      cleanText(selectedTeacher.phone)) && (
+                      cleanText(selectedTeacher.phone) ||
+                      cleanText(selectedTeacher.facebook)) && (
                       <div className="mt-6 flex flex-wrap gap-3">
                         {cleanText(selectedTeacher.email) ? (
                           <a
@@ -1464,6 +1502,12 @@ export function TeachersSection({
                           >
                             <Phone className="h-4 w-4 shrink-0 text-[#C9A227]" />
                             {cleanText(selectedTeacher.phone)}
+                          </a>
+                        ) : null}
+                        {cleanText(selectedTeacher.facebook) ? (
+                          <a href={facebookUrl(selectedTeacher.facebook)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2.5 rounded-xl border border-[var(--border)] bg-[var(--bg)]/75 px-4 py-3 text-sm font-bold text-[var(--fg-muted)] transition hover:-translate-y-0.5 hover:border-blue-500/55 hover:text-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
+                            <Facebook className="h-4 w-4 shrink-0 text-blue-600" />
+                            Facebook Profile
                           </a>
                         ) : null}
                       </div>

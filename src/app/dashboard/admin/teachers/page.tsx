@@ -20,7 +20,7 @@ import {
   CircleAlert, RotateCcw, Sparkles, Share2, Clipboard,
   CheckSquare, Square, Minus, Info, AlertTriangle,
   Layers, SlidersHorizontal, ChevronDown, ChevronUp,
-  Briefcase, Hash, Clock, MessageCircle, ArrowRight,
+  Briefcase, Hash, Clock, MessageCircle, ArrowRight, Facebook, MapPin,
   BookOpen, TrendingUp, CircleCheck, UserCheck,
   ArrowUpCircle, ArrowDownCircle, BarChart3, User, Zap,
 } from "lucide-react";
@@ -48,6 +48,8 @@ type Teacher = {
   phone?: string;
   qualification?: string;
   experience?: string;
+  facebook?: string;
+  address?: string;
   order?: number;
   createdAt?: string;
   updatedAt?: string;
@@ -118,6 +120,8 @@ const emptyForm = {
   phone: "",
   qualification: "",
   experience: "",
+  facebook: "",
+  address: "",
   order: 999,
 };
 
@@ -144,6 +148,14 @@ function slugify(text: string) {
     .replace(/(^-|-$)+/g, "");
 }
 
+function facebookUrl(value?: string) {
+  const text = (value || "").trim();
+  if (!text) return "";
+  if (/^https?:\/\//i.test(text)) return text;
+  if (/^(www\.)?facebook\.com\//i.test(text)) return `https://${text}`;
+  return `https://www.facebook.com/${text.replace(/^@/, "")}`;
+}
+
 function completeness(t: Teacher): number {
   const fields = [
     t.name,
@@ -156,6 +168,8 @@ function completeness(t: Teacher): number {
     t.phone,
     t.qualification,
     t.experience,
+    t.facebook,
+    t.address,
   ];
   const filled = fields.filter(
     (f) => f !== undefined && f !== null && String(f).trim().length > 0
@@ -293,7 +307,7 @@ export default function AdminTeachers() {
     let list = items.filter((t) => {
       const matchesSearch =
         !q ||
-        [t.name, t.email, t.subject, t.designation, t.role, t.qualification]
+        [t.name, t.email, t.subject, t.designation, t.role, t.qualification, t.facebook, t.address]
           .filter(Boolean)
           .some((v) => String(v).toLowerCase().includes(q));
       const matchesRole = roleFilter === "all" || t.role === roleFilter;
@@ -598,6 +612,8 @@ export default function AdminTeachers() {
       t.designation ? `TITLE:${t.designation}` : "",
       t.email ? `EMAIL:${t.email}` : "",
       t.phone ? `TEL:${t.phone}` : "",
+      t.facebook ? `URL:${facebookUrl(t.facebook)}` : "",
+      t.address ? `ADR:;;${t.address};;;;` : "",
       `ORG:Netrokona Collectorate School`,
       "END:VCARD",
     ]
@@ -636,6 +652,8 @@ export default function AdminTeachers() {
       "phone",
       "qualification",
       "experience",
+      "facebook",
+      "address",
       "order",
       "image",
     ];
@@ -883,7 +901,7 @@ export default function AdminTeachers() {
                 ref={searchRef}
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search name, email, subject, qualification…"
+                placeholder="Search name, email, subject, qualification, Facebook, address…"
                 className="w-full pl-10 pr-10 h-11 rounded-xl border border-[var(--border)] bg-[var(--card)]/80 backdrop-blur-md text-sm font-medium outline-none hover:border-[var(--primary)]/30 focus:border-[var(--primary)]/50 focus:ring-2 focus:ring-brand-500/10 transition-all duration-300"
               />
               {search && (
@@ -1476,6 +1494,27 @@ export default function AdminTeachers() {
               className="h-12 bg-[var(--bg-soft)]/70 border-[var(--border)] focus:ring-2 focus:ring-brand-500/10 transition-all rounded-xl font-medium"
             />
           </FormField>
+
+          {/* Facebook + Address */}
+          <div className="grid sm:grid-cols-2 gap-6">
+            <FormField label="Facebook Profile" hint="Full URL or username">
+              <Input
+                type="url"
+                value={form.facebook || ""}
+                onChange={(e) => setForm({ ...form, facebook: e.target.value })}
+                placeholder="https://www.facebook.com/username"
+                className="h-12 bg-[var(--bg-soft)]/70 border-[var(--border)] focus:ring-2 focus:ring-brand-500/10 transition-all rounded-xl font-medium"
+              />
+            </FormField>
+            <FormField label="Address">
+              <Input
+                value={form.address || ""}
+                onChange={(e) => setForm({ ...form, address: e.target.value })}
+                placeholder="Village / Area, Upazila, District"
+                className="h-12 bg-[var(--bg-soft)]/70 border-[var(--border)] focus:ring-2 focus:ring-brand-500/10 transition-all rounded-xl font-medium"
+              />
+            </FormField>
+          </div>
 
           {/* Bio */}
           <FormField
@@ -2236,6 +2275,11 @@ function TableView({
                           <Phone className="h-3 w-3" strokeWidth={2.5} />
                         </a>
                       )}
+                      {t.facebook && (
+                        <a href={facebookUrl(t.facebook)} target="_blank" rel="noreferrer" className="p-1.5 rounded-md text-[var(--fg-muted)] hover:text-blue-600 hover:bg-blue-500/10 transition-colors" title="Facebook profile">
+                          <Facebook className="h-3 w-3" strokeWidth={2.5} />
+                        </a>
+                      )}
                     </div>
                   </td>
                   <td className="px-3 py-3">
@@ -2425,7 +2469,7 @@ function TeacherCard({
           {t.designation || "—"}
         </p>
 
-        {t.subject && (
+        {(t.subject || t.qualification) && (
           <div className="mt-3 flex flex-wrap gap-1.5">
             <span className="inline-block px-2.5 py-1 rounded-md bg-[var(--primary)]/10 text-[var(--primary)] text-[10px] font-black uppercase tracking-wider ring-1 ring-inset ring-[var(--primary)]/20">
               {t.subject}
@@ -2437,6 +2481,11 @@ function TeacherCard({
             )}
           </div>
         )}
+
+        <div className="mt-3 space-y-1.5 text-[11px] font-semibold text-[var(--fg-muted)]">
+          {t.email && <p className="flex items-center gap-1.5 truncate"><Mail className="h-3.5 w-3.5 shrink-0" />{t.email}</p>}
+          {t.address && <p className="flex items-start gap-1.5"><MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0" /><span className="line-clamp-2">{t.address}</span></p>}
+        </div>
 
         {/* Order controls */}
         <div className="flex items-center gap-1 mt-3">
@@ -2474,6 +2523,11 @@ function TeacherCard({
                 onClick={(e) => e.stopPropagation()}
               >
                 <Phone className="h-3.5 w-3.5" strokeWidth={2.5} />
+              </a>
+            )}
+            {t.facebook && (
+              <a href={facebookUrl(t.facebook)} target="_blank" rel="noreferrer" className="p-1 rounded text-[var(--fg-muted)]/70 hover:text-blue-600 transition-colors" title="Facebook profile" onClick={(e) => e.stopPropagation()}>
+                <Facebook className="h-3.5 w-3.5" strokeWidth={2.5} />
               </a>
             )}
           </div>
@@ -2660,6 +2714,14 @@ function DetailDrawer({
             )}
           </div>
 
+          {t.facebook && (
+            <a href={facebookUrl(t.facebook)} target="_blank" rel="noreferrer" className="flex items-center gap-3 p-3 rounded-xl border border-[var(--border)] hover:border-blue-500/40 hover:bg-blue-500/[0.03] transition-all group">
+              <Facebook className="h-4 w-4 text-blue-600" strokeWidth={2.5} />
+              <span className="text-sm font-semibold truncate flex-1">Facebook Profile</span>
+              <ArrowRight className="h-3.5 w-3.5 text-[var(--fg-muted)] group-hover:text-blue-600 group-hover:translate-x-0.5 transition-all" />
+            </a>
+          )}
+          {t.address && <InfoRow icon={MapPin} label="Address" value={t.address} />}
           {t.qualification && (
             <InfoRow icon={GraduationCap} label="Qualification" value={t.qualification} />
           )}
