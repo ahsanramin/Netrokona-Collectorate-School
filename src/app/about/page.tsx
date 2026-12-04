@@ -1172,7 +1172,7 @@ export default function AboutPage() {
 
           <p className="text-lg text-[var(--fg-muted)] font-medium leading-relaxed max-w-2xl mx-auto mb-10">
             Whether you're a prospective student, a parent, an alumnus, or a
-            partner in our mission — there's a place for you at Netrakona
+            partner in our mission — there's a place for you at Netrokona
             Collectorate School.
           </p>
 

@@ -37,7 +37,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 const SCHOOL = {
   name: "Netrokona Collectorate School",
   short: "Netrokona Collectorate",
-  tagline: "The Only Secondary School Run by Netrakona District Administration",
+  tagline: "The Only Secondary School Run by Netrokona District Administration",
   motto: "Knowledge · Discipline · Service",
   eiin: "138346",
   established: "2016",
@@ -45,7 +45,7 @@ const SCHOOL = {
   phone: "+880 1793-716822",
   email: "netrakonacollectorate2016@gmail.com",
   address: "Old Collectorate Premises, Moktarpur, Netrokona Sadar (Ward 07), Netrokona 2400, Mymensingh Division",
-  managedBy: "Netrakona District Administration",
+  managedBy: "Netrokona District Administration",
   stats: {
     students: 600,
     teachers: 19,

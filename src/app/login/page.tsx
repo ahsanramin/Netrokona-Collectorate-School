@@ -35,7 +35,7 @@ import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 const SCHOOL = {
   name: "Netrokona Collectorate School",
   shortName: "NCS",
-  tagline: "The Only Secondary School Run by Netrakona District Administration",
+  tagline: "The Only Secondary School Run by Netrokona District Administration",
   motto: "Knowledge · Discipline · Service",
   established: 2016,
   eiin: "138346",
@@ -80,7 +80,7 @@ const LIVE_STATS = [
 const TRUST_BADGES = [
   { icon: Landmark, label: "Govt. Operated", sub: "District Administration", color: "text-blue-500", bg: "bg-blue-500/10", ring: "ring-blue-500/20" },
   { icon: ShieldCheck, label: `EIIN ${SCHOOL.eiin}`, sub: "Registered Institution", color: "text-emerald-500", bg: "bg-emerald-500/10", ring: "ring-emerald-500/20" },
-  { icon: Calendar, label: `Est. ${SCHOOL.established}`, sub: "Serving Netrakona", color: "text-amber-500", bg: "bg-amber-500/10", ring: "ring-amber-500/20" },
+  { icon: Calendar, label: `Est. ${SCHOOL.established}`, sub: "Serving Netrokona", color: "text-amber-500", bg: "bg-amber-500/10", ring: "ring-amber-500/20" },
   { icon: Accessibility, label: "Inclusive", sub: "Wheelchair accessible", color: "text-rose-500", bg: "bg-rose-500/10", ring: "ring-rose-500/20" },
 ] as const;
 
@@ -499,7 +499,7 @@ export default function LoginPage() {
                 <div className="relative group">
                   <div className="absolute inset-0 -m-0.5 rounded-xl bg-gradient-to-r from-brand-500/20 via-transparent to-amber-500/20 opacity-0 group-focus-within:opacity-100 blur-md transition-opacity duration-500 pointer-events-none" />
                   <Mail className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-[var(--fg-muted)] group-focus-within:text-[var(--primary)] transition-colors duration-300 z-10" strokeWidth={2.5} />
-                  <Input ref={emailInputRef} type="email" placeholder="you@netrakona-collectorate.edu.bd" className="relative pl-12 pr-12 h-13 bg-[var(--bg-soft)]/70 backdrop-blur-md border border-[var(--border)] hover:border-[var(--primary)]/30 focus:border-[var(--primary)]/50 focus:bg-[var(--bg)] focus:ring-2 focus:ring-brand-500/10 transition-all duration-300 text-[15px] rounded-xl font-medium" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" inputMode="email" required />
+                  <Input ref={emailInputRef} type="email" placeholder="you@netrokona-collectorate.edu.bd" className="relative pl-12 pr-12 h-13 bg-[var(--bg-soft)]/70 backdrop-blur-md border border-[var(--border)] hover:border-[var(--primary)]/30 focus:border-[var(--primary)]/50 focus:bg-[var(--bg)] focus:ring-2 focus:ring-brand-500/10 transition-all duration-300 text-[15px] rounded-xl font-medium" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" inputMode="email" required />
                   <AnimatePresence>
                     {email.length > 0 && (
                       <motion.span initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.8 }} transition={{ duration: 0.2 }} className="absolute right-3 top-1/2 -translate-y-1/2 z-10">

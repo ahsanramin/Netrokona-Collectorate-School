@@ -397,7 +397,7 @@ export function BlogPreview({ articles }: { articles: any[] }) {
             </h2>
 
             <p className="mt-4 text-base lg:text-lg text-[var(--fg-muted)] font-medium leading-relaxed">
-              Stay updated with notices, events, and stories from Netrakona
+              Stay updated with notices, events, and stories from Netrokona
               Collectorate School — the only secondary school run by the
               Netrokona District Administration.
             </p>
