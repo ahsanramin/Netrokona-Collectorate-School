@@ -1,10 +1,12 @@
 "use client";
 
+/* Aurum Prime X page layer — premium navy, emerald, gold and cream design. */
+
 /* ==========================================================================
- *  NETRAKONA COLLECTORATE SCHOOL — REGISTER PAGE (AURUM PRIME EDITION)
+ *  NETROKONA COLLECTORATE SCHOOL — REGISTER PAGE (AURUM PRIME X EDITION)
  *  ==========================================================================
  *  File: app/register/page.tsx
- *  Institution: Netrakona Collectorate School (EIIN 138346 · est. 2016)
+ *  Institution: Netrokona Collectorate School (EIIN 138346 · est. 2016)
  *  Language: 100% English
  *  Aesthetic: Navy · Emerald · Gold · Cream
  *  ========================================================================== */
@@ -33,8 +35,8 @@ const LOGO = "https://i.ibb.co.com/DBVgsGm/LOGO-2.jpg";
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 const SCHOOL = {
-  name: "Netrakona Collectorate School",
-  short: "Netrakona Collectorate",
+  name: "Netrokona Collectorate School",
+  short: "Netrokona Collectorate",
   tagline: "The Only Secondary School Run by Netrakona District Administration",
   motto: "Knowledge · Discipline · Service",
   eiin: "138346",
@@ -119,7 +121,7 @@ export default function RegisterPage() {
         toast.success("Admin account created! Welcome aboard.");
         router.push("/dashboard/admin");
       } else {
-        toast.success("Account created! Welcome to Netrakona Collectorate.");
+        toast.success("Account created! Welcome to Netrokona Collectorate.");
         router.push("/dashboard");
       }
       router.refresh();

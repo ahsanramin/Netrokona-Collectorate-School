@@ -1,5 +1,7 @@
 "use client";
 
+/* Aurum Prime X page layer — premium navy, emerald, gold and cream design. */
+
 import { useRef, useEffect, useState } from "react";
 import Link from "next/link";
 import {
@@ -64,7 +66,7 @@ import {
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 const SCHOOL = {
-  name: "Netrakona Collectorate School",
+  name: "Netrokona Collectorate School",
   shortName: "NCS",
   eiin: "138346",
   established: 2016,
@@ -216,7 +218,7 @@ export default function AboutPage() {
       icon: Flag,
       title: "A Vision Takes Root",
       desc:
-        "Netrakona Collectorate School is founded under the District Administration — the only secondary school of its kind in the region, built on the historic old Collectorate grounds.",
+        "Netrokona Collectorate School is founded under the District Administration — the only secondary school of its kind in the region, built on the historic old Collectorate grounds.",
       tint: "text-blue-500",
       ring: "ring-blue-500/30",
       bg: "bg-blue-500/10",
@@ -364,7 +366,7 @@ export default function AboutPage() {
       {/* ================================================================== */}
       <section
         ref={heroRef}
-        className="relative max-w-7xl mx-auto px-4 lg:px-8 pt-20 lg:pt-32 pb-24 lg:pb-40 overflow-hidden"
+        className="premium-page-shell relative max-w-7xl mx-auto px-4 lg:px-8 pt-20 lg:pt-32 pb-24 lg:pb-40 overflow-hidden"
       >
         {/* Ambient background layers */}
         <div className="absolute inset-0 -z-20 pointer-events-none">
@@ -411,7 +413,7 @@ export default function AboutPage() {
               <div className="space-y-6 text-[var(--fg-muted)] text-lg leading-relaxed font-medium">
                 <p>
                   <strong className="text-[var(--fg)] font-bold">
-                    Netrakona Collectorate School
+                    Netrokona Collectorate School
                   </strong>{" "}
                   was established in{" "}
                   <strong className="text-[var(--fg)] font-bold">2016</strong>{" "}
@@ -532,7 +534,7 @@ export default function AboutPage() {
       {/* ================================================================== */}
       {/* ANIMATED STATS                                                     */}
       {/* ================================================================== */}
-      <section className="relative max-w-7xl mx-auto px-4 lg:px-8 pb-24 lg:pb-32">
+      <section className="premium-page-shell relative max-w-7xl mx-auto px-4 lg:px-8 pb-24 lg:pb-32">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -586,7 +588,7 @@ export default function AboutPage() {
       {/* ================================================================== */}
       {/* QUOTE                                                              */}
       {/* ================================================================== */}
-      <section className="relative max-w-7xl mx-auto px-4 lg:px-8 pb-24 lg:pb-32">
+      <section className="premium-page-shell relative max-w-7xl mx-auto px-4 lg:px-8 pb-24 lg:pb-32">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -617,7 +619,7 @@ export default function AboutPage() {
       {/* ================================================================== */}
       {/* TIMELINE / JOURNEY                                                 */}
       {/* ================================================================== */}
-      <section className="relative max-w-7xl mx-auto px-4 lg:px-8 pb-24 lg:pb-32">
+      <section className="premium-page-shell relative max-w-7xl mx-auto px-4 lg:px-8 pb-24 lg:pb-32">
         <div className="text-center mb-16">
           <Badge
             variant="brand"
@@ -694,7 +696,7 @@ export default function AboutPage() {
       {/* ================================================================== */}
       {/* MISSION / VISION / VALUES                                          */}
       {/* ================================================================== */}
-      <section className="relative max-w-7xl mx-auto px-4 lg:px-8 pb-24 lg:pb-32">
+      <section className="premium-page-shell relative max-w-7xl mx-auto px-4 lg:px-8 pb-24 lg:pb-32">
         <div className="text-center mb-16">
           <Badge
             variant="brand"
@@ -807,7 +809,7 @@ export default function AboutPage() {
       {/* ================================================================== */}
       {/* CAMPUS & FACILITIES                                                */}
       {/* ================================================================== */}
-      <section className="relative max-w-7xl mx-auto px-4 lg:px-8 pb-24 lg:pb-32">
+      <section className="premium-page-shell relative max-w-7xl mx-auto px-4 lg:px-8 pb-24 lg:pb-32">
         <div className="text-center mb-16">
           <Badge
             variant="brand"
@@ -868,7 +870,7 @@ export default function AboutPage() {
       {/* ================================================================== */}
       {/* STUDENT LIFE                                                       */}
       {/* ================================================================== */}
-      <section className="relative max-w-7xl mx-auto px-4 lg:px-8 pb-24 lg:pb-32">
+      <section className="premium-page-shell relative max-w-7xl mx-auto px-4 lg:px-8 pb-24 lg:pb-32">
         <div className="absolute inset-0 -z-20 pointer-events-none">
           <div className="absolute top-1/3 -left-24 w-[500px] h-[500px] bg-emerald-500/[0.05] rounded-full blur-3xl" />
           <div className="absolute bottom-0 -right-24 w-[500px] h-[500px] bg-amber-500/[0.04] rounded-full blur-3xl" />
@@ -931,7 +933,7 @@ export default function AboutPage() {
       {/* ================================================================== */}
       {/* ACCESSIBILITY BANNER                                               */}
       {/* ================================================================== */}
-      <section className="relative max-w-7xl mx-auto px-4 lg:px-8 pb-24 lg:pb-32">
+      <section className="premium-page-shell relative max-w-7xl mx-auto px-4 lg:px-8 pb-24 lg:pb-32">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -991,7 +993,7 @@ export default function AboutPage() {
       {/* ================================================================== */}
       {/* GOVERNANCE + CONTACT                                               */}
       {/* ================================================================== */}
-      <section className="relative max-w-7xl mx-auto px-4 lg:px-8 pb-24 lg:pb-32">
+      <section className="premium-page-shell relative max-w-7xl mx-auto px-4 lg:px-8 pb-24 lg:pb-32">
         <div className="grid lg:grid-cols-[1.2fr_1fr] gap-6">
           {/* Governance */}
           <motion.div
@@ -1011,7 +1013,7 @@ export default function AboutPage() {
               Governed by the District Administration
             </h3>
             <p className="text-[var(--fg-muted)] text-lg leading-relaxed font-medium mb-6 max-w-2xl">
-              Netrakona Collectorate School is a public institution operated
+              Netrokona Collectorate School is a public institution operated
               directly by the District Administration of Netrokona. This
               ensures transparency, accountability, and a commitment to
               serving the community — not a profit margin.
@@ -1141,7 +1143,7 @@ export default function AboutPage() {
       {/* ================================================================== */}
       {/* FINAL CTA                                                          */}
       {/* ================================================================== */}
-      <section className="relative max-w-7xl mx-auto px-4 lg:px-8 pb-24 lg:pb-32">
+      <section className="premium-page-shell relative max-w-7xl mx-auto px-4 lg:px-8 pb-24 lg:pb-32">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}

@@ -1,5 +1,7 @@
 "use client";
 
+/* Aurum Prime X page layer — premium navy, emerald, gold and cream design. */
+
 /* ==========================================================================
  *  NETROKONA COLLECTORATE SCHOOL — LOADING SCREEN (AURUM PRIME X EDITION)
  *  ==========================================================================

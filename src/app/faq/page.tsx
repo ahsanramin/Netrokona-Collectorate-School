@@ -1,5 +1,7 @@
 "use client";
 
+/* Aurum Prime X page layer — premium navy, emerald, gold and cream design. */
+
 import {
   useEffect,
   useState,
@@ -61,7 +63,7 @@ import { toast } from "sonner";
  * ============================================================ */
 
 const SCHOOL = {
-  name: "Netrakona Collectorate School",
+  name: "Netrokona Collectorate School",
   shortName: "NCS",
   established: 2016,
   eiin: "138346",
@@ -79,7 +81,7 @@ type FeedbackType = "helpful" | "not-helpful";
 type FeedbackMap = Record<string, FeedbackType>;
 
 /* ============================================================
- * DEFAULT FAQS — updated for Netrakona Collectorate School
+ * DEFAULT FAQS — updated for Netrokona Collectorate School
  * (Class VI – X, secondary, since 2016, EIIN 138346)
  * ============================================================ */
 
@@ -97,7 +99,7 @@ const DEFAULT_FAQS = [
     category: "Admission",
     question: "Which classes does the school offer?",
     answer:
-      "Netrakona Collectorate School is a secondary school offering classes from Class VI (6) through Class X (10). We do not currently offer primary classes (below Class VI) or higher-secondary / HSC classes.",
+      "Netrokona Collectorate School is a secondary school offering classes from Class VI (6) through Class X (10). We do not currently offer primary classes (below Class VI) or higher-secondary / HSC classes.",
   },
   {
     _id: "f3",
@@ -127,7 +129,7 @@ const DEFAULT_FAQS = [
     category: "Academics",
     question: "Which curriculum does the school follow?",
     answer:
-      "Netrakona Collectorate School follows the National Curriculum of Bangladesh for the secondary section (Class VI through Class X), as approved by the Ministry of Education.",
+      "Netrokona Collectorate School follows the National Curriculum of Bangladesh for the secondary section (Class VI through Class X), as approved by the Ministry of Education.",
   },
   {
     _id: "f7",
@@ -157,7 +159,7 @@ const DEFAULT_FAQS = [
     category: "Facilities",
     question: "Is the campus wheelchair-accessible?",
     answer:
-      "Yes. Netrakona Collectorate School has wheelchair-accessible entrances and a wheelchair-accessible parking lot — the campus is designed to be inclusive for all students, staff, and visitors.",
+      "Yes. Netrokona Collectorate School has wheelchair-accessible entrances and a wheelchair-accessible parking lot — the campus is designed to be inclusive for all students, staff, and visitors.",
   },
   {
     _id: "f11",
@@ -180,7 +182,7 @@ const DEFAULT_FAQS = [
     category: "General",
     question: "Who governs the school?",
     answer:
-      "Netrakona Collectorate School is the only secondary school operated directly by the District Administration of Netrokona. This ensures strong governance, transparency, and community accountability. Our EIIN is 138346.",
+      "Netrokona Collectorate School is the only secondary school operated directly by the District Administration of Netrokona. This ensures strong governance, transparency, and community accountability. Our EIIN is 138346.",
   },
   {
     _id: "f14",
@@ -352,7 +354,6 @@ export default function FAQPage() {
       // Fallback to curated defaults so users still get helpful content
       setFaqs(DEFAULT_FAQS);
       setError(null); // soft fallback — don't block the page
-      console.warn("FAQ backend unavailable, using local defaults:", err);
     } finally {
       setLoading(false);
     }
@@ -624,7 +625,7 @@ export default function FAQPage() {
       {/* STATS BAND                                                    */}
       {/* ============================================================ */}
       {!loading && (
-        <section className="relative max-w-7xl mx-auto px-4 lg:px-8 pt-8 lg:pt-10">
+        <section className="premium-page-shell relative max-w-7xl mx-auto px-4 lg:px-8 pt-8 lg:pt-10">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             {[
               {

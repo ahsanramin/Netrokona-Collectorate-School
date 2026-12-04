@@ -1,3 +1,4 @@
+/* Aurum Prime X page layer — premium navy, emerald, gold and cream design. */
 /* ==========================================================================
  *  NETROKONA COLLECTORATE SCHOOL — ROOT LAYOUT (AURUM PRIME X EDITION)
  *  ==========================================================================
@@ -99,7 +100,6 @@ const SITE_KEYWORDS = [
   "Mymensingh division school",
   "government school Netrokona",
   "English version school Netrokona",
-  "নেত্রকোনা কালেক্টরেট স্কুল",
 ];
 
 /* ==========================================================================

@@ -1,7 +1,9 @@
 "use client";
 
+/* Aurum Prime X page layer — premium navy, emerald, gold and cream design. */
+
 /* ==========================================================================
- *  NETROKONA COLLECTORATE SCHOOL — LOGIN PAGE (AURUM PRIME EDITION · FINAL)
+ *  NETROKONA COLLECTORATE SCHOOL — LOGIN PAGE (AURUM PRIME X EDITION · FINAL)
  *  ==========================================================================
  *  File: src/app/login/page.tsx
  *  Institution: Netrokona Collectorate School (EIIN 138346 · est. 2016)
@@ -31,7 +33,7 @@ import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
  * ========================================================================== */
 
 const SCHOOL = {
-  name: "Netrakona Collectorate School",
+  name: "Netrokona Collectorate School",
   shortName: "NCS",
   tagline: "The Only Secondary School Run by Netrakona District Administration",
   motto: "Knowledge · Discipline · Service",
@@ -58,7 +60,7 @@ const TESTIMONIALS = [
   { quote: "The dashboard makes managing notices and admissions effortless. It's the digital backbone our school deserves.", name: "Ahsan Labib Ramin", role: "System Administrator", initials: "AR" },
   { quote: "Publishing exam schedules used to take days. Now it's instant — and parents get notified the same moment.", name: "Academic Coordinator", role: "Faculty Member", initials: "FM" },
   { quote: "The role-based access gives us peace of mind. Every administrative action is logged and verified.", name: "Administrator", role: "Netrokona District Administration", initials: "NA" },
-  { quote: "Since 2016, we've served 600+ students. This portal is our commitment to modern, transparent education.", name: "Netrakona Collectorate", role: "Institutional Record", initials: "NC" },
+  { quote: "Since 2016, we've served 600+ students. This portal is our commitment to modern, transparent education.", name: "Netrokona Collectorate", role: "Institutional Record", initials: "NC" },
 ] as const;
 
 const FEATURES = [

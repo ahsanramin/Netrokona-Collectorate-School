@@ -1,5 +1,7 @@
 "use client";
 
+/* Aurum Prime X page layer — premium navy, emerald, gold and cream design. */
+
 /* ==========================================================================
  *  NETROKONA COLLECTORATE SCHOOL — HOME PAGE (AURUM PRIME X EDITION)
  *  ==========================================================================
@@ -224,7 +226,7 @@ class SectionBoundary extends Component<
   render() {
     if (this.state.hasError) {
       return (
-        <section className="relative max-w-7xl mx-auto px-4 lg:px-8 py-12">
+        <section className="premium-page-shell relative max-w-7xl mx-auto px-4 lg:px-8 py-12">
           <div className="relative rounded-3xl border border-dashed border-amber-500/30 bg-amber-500/[0.04] p-8 text-center backdrop-blur-sm">
             <AlertTriangle
               className="h-8 w-8 text-amber-500 mx-auto mb-3"
@@ -882,7 +884,7 @@ export default function HomePage() {
           {/* ============================================================
            *  FOOTER CREDIT STRIP
            *  ============================================================ */}
-          <div className="relative max-w-7xl mx-auto px-4 lg:px-8 py-6 mt-4">
+          <div className="premium-page-shell relative max-w-7xl mx-auto px-4 lg:px-8 py-6 mt-4">
             <div className="relative flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[10px] uppercase tracking-[0.16em] font-black text-[var(--fg-muted)] opacity-50">
               <span className="inline-flex items-center gap-1.5">
                 <GraduationCap className="h-3 w-3" strokeWidth={2.5} />

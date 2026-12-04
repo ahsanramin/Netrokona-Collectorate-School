@@ -1,5 +1,7 @@
 "use client";
 
+/* Aurum Prime X page layer — premium navy, emerald, gold and cream design. */
+
 import {
   useEffect,
   useState,
@@ -73,7 +75,7 @@ type GalleryImage = {
 type ViewMode = "masonry" | "grid";
 
 const SCHOOL = {
-  name: "Netrakona Collectorate School",
+  name: "Netrokona Collectorate School",
   shortName: "NCS",
   established: 2016,
   eiin: "138346",
@@ -417,7 +419,7 @@ export default function GalleryPage() {
       {/* STATS BAND                                                    */}
       {/* ============================================================ */}
       {!loading && !error && images.length > 0 && (
-        <section className="relative max-w-7xl mx-auto px-4 lg:px-8 pt-8 lg:pt-10">
+        <section className="premium-page-shell relative max-w-7xl mx-auto px-4 lg:px-8 pt-8 lg:pt-10">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             {[
               {
@@ -490,7 +492,7 @@ export default function GalleryPage() {
         </section>
       )}
 
-      <section className="relative max-w-7xl mx-auto px-4 lg:px-8 py-10 lg:py-16 overflow-hidden">
+      <section className="premium-page-shell relative max-w-7xl mx-auto px-4 lg:px-8 py-10 lg:py-16 overflow-hidden">
         {/* Ambient background layers */}
         <div className="absolute inset-0 -z-20 pointer-events-none">
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[300px] sm:w-[900px] h-[240px] sm:h-[480px] bg-brand-500/[0.07] rounded-full blur-3xl" />

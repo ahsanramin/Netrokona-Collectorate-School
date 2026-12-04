@@ -1,5 +1,7 @@
 "use client";
 
+/* Aurum Prime X page layer — premium navy, emerald, gold and cream design. */
+
 import { useEffect, useState, useMemo } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
@@ -78,7 +80,6 @@ export default function TeacherDetailPage() {
 
         if (targetTeacher) setTeacher(targetTeacher);
       } catch (err) {
-        console.error("Failed to load teacher:", err);
       } finally {
         setLoading(false);
       }
@@ -99,7 +100,7 @@ export default function TeacherDetailPage() {
       <div className="relative min-h-screen bg-[var(--bg)] overflow-hidden">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-brand-500/[0.06] rounded-full blur-[150px] pointer-events-none -z-10" />
         
-        <div className="max-w-7xl mx-auto px-4 lg:px-8 py-20 grid lg:grid-cols-12 gap-12">
+        <div className="premium-page-shell max-w-7xl mx-auto px-4 lg:px-8 py-20 grid lg:grid-cols-12 gap-12">
           <div className="lg:col-span-5 xl:col-span-4 space-y-6">
             <Skeleton className="w-full aspect-[4/5] rounded-[2.5rem]" />
             <div className="space-y-3">
@@ -164,7 +165,7 @@ export default function TeacherDetailPage() {
         <div className="absolute top-1/3 left-1/3 w-[600px] h-[600px] bg-blue-500/[0.03] rounded-full blur-[140px]" />
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 lg:px-8 pt-10 lg:pt-16">
+      <div className="premium-page-shell max-w-7xl mx-auto px-4 lg:px-8 pt-10 lg:pt-16">
 
         {/* Top Navigation & Actions */}
         <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: EASE }} className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-12">

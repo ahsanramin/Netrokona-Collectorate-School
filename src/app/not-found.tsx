@@ -1,5 +1,7 @@
 "use client";
 
+/* Aurum Prime X page layer — premium navy, emerald, gold and cream design. */
+
 /* ==========================================================================
  *  NETROKONA COLLECTORATE SCHOOL — 404 NOT FOUND (AURUM PRIME X EDITION)
  *  ==========================================================================

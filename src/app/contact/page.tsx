@@ -1,5 +1,7 @@
 "use client";
 
+/* Aurum Prime X page layer — premium navy, emerald, gold and cream design. */
+
 import { useState, useMemo, useEffect, useRef } from "react";
 import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
@@ -51,7 +53,7 @@ import { motion, AnimatePresence } from "framer-motion";
  * ============================================================ */
 
 const SCHOOL = {
-  name: "Netrakona Collectorate School",
+  name: "Netrokona Collectorate School",
   shortName: "NCS",
   established: 2016,
   eiin: "138346",
@@ -64,7 +66,7 @@ const SCHOOL = {
     line2: "Netrokona Sadar (Ward No. 07)",
     line3: "Netrokona, Mymensingh Division, Bangladesh",
   },
-  mapQuery: "Netrakona Collectorate School, Netrokona Sadar",
+  mapQuery: "Netrokona Collectorate School, Netrokona Sadar",
 };
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -219,7 +221,7 @@ const QUICK_METHODS = [
 const FAQS = [
   {
     q: "Where exactly is the school located?",
-    a: `Netrakona Collectorate School sits on the historic old Collectorate grounds in Moktarpur, Netrokona Sadar (Ward No. 07), within Mymensingh Division. Please use the map below for precise directions.`,
+    a: `Netrokona Collectorate School sits on the historic old Collectorate grounds in Moktarpur, Netrokona Sadar (Ward No. 07), within Mymensingh Division. Please use the map below for precise directions.`,
   },
   {
     q: "What are the office hours?",
@@ -434,7 +436,7 @@ export default function ContactPage() {
       {/* ============================================================ */}
       {/* TRUST BAND                                                    */}
       {/* ============================================================ */}
-      <section className="relative max-w-7xl mx-auto px-4 lg:px-8 pt-8 lg:pt-10">
+      <section className="premium-page-shell relative max-w-7xl mx-auto px-4 lg:px-8 pt-8 lg:pt-10">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {[
             {
@@ -499,7 +501,7 @@ export default function ContactPage() {
       {/* ============================================================ */}
       {/* MAIN GRID                                                     */}
       {/* ============================================================ */}
-      <section className="relative max-w-7xl mx-auto px-4 lg:px-8 py-12 lg:py-20 grid lg:grid-cols-12 gap-10 lg:gap-16 overflow-hidden">
+      <section className="premium-page-shell relative max-w-7xl mx-auto px-4 lg:px-8 py-12 lg:py-20 grid lg:grid-cols-12 gap-10 lg:gap-16 overflow-hidden">
         {/* Ambient background layers */}
         <div className="absolute inset-0 -z-20 pointer-events-none overflow-hidden">
           <div className="absolute top-0 -right-24 w-[300px] sm:w-[600px] h-[300px] sm:h-[600px] bg-brand-500/[0.06] rounded-full blur-3xl" />
@@ -1092,7 +1094,7 @@ export default function ContactPage() {
       {/* ============================================================ */}
       {/* MAP EMBED                                                     */}
       {/* ============================================================ */}
-      <section className="relative max-w-7xl mx-auto px-4 lg:px-8 pb-12 lg:pb-20">
+      <section className="premium-page-shell relative max-w-7xl mx-auto px-4 lg:px-8 pb-12 lg:pb-20">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -1106,7 +1108,7 @@ export default function ContactPage() {
             {/* Map iframe */}
             <div className="relative min-h-[320px] lg:min-h-[420px] bg-[var(--bg-soft)]">
               <iframe
-                title="Netrakona Collectorate School — Location"
+                title="Netrokona Collectorate School — Location"
                 src={`https://maps.google.com/maps?q=${encodeURIComponent(
                   SCHOOL.mapQuery
                 )}&output=embed`}
@@ -1188,7 +1190,7 @@ export default function ContactPage() {
       {/* ============================================================ */}
       {/* SOCIAL / CTA BAND                                             */}
       {/* ============================================================ */}
-      <section className="relative max-w-7xl mx-auto px-4 lg:px-8 pb-16 lg:pb-24">
+      <section className="premium-page-shell relative max-w-7xl mx-auto px-4 lg:px-8 pb-16 lg:pb-24">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}

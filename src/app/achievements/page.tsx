@@ -1,5 +1,7 @@
 "use client";
 
+/* Aurum Prime X page layer — premium navy, emerald, gold and cream design. */
+
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   motion,
@@ -67,7 +69,7 @@ type Achievement = {
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 const SCHOOL = {
-  name: "Netrakona Collectorate School",
+  name: "Netrokona Collectorate School",
   shortName: "NCS",
   established: 2016,
   eiin: "138346",
@@ -618,7 +620,7 @@ export default function AchievementsPage() {
                       </h3>
                       <p className="text-[var(--fg-muted)] leading-relaxed font-medium mb-6 line-clamp-5">
                         {featured.description ||
-                          "A proud milestone in the story of Netrakona Collectorate School."}
+                          "A proud milestone in the story of Netrokona Collectorate School."}
                       </p>
 
                       <div className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--fg-muted)]">

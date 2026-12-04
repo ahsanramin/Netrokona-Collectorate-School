@@ -1,5 +1,7 @@
 "use client";
 
+/* Aurum Prime X page layer — premium navy, emerald, gold and cream design. */
+
 import { useEffect, useState, useMemo, useRef, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -47,7 +49,7 @@ import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 /* -------------------------------------------------------------------------- */
 
 const SCHOOL = {
-  name: "Netrakona Collectorate School",
+  name: "Netrokona Collectorate School",
   shortName: "NCS",
   established: 2016,
   eiin: "138346",
@@ -293,7 +295,7 @@ export default function BlogPage() {
       {/* ==================================================================== */}
       {/* STATS STRIP                                                          */}
       {/* ==================================================================== */}
-      <section className="relative max-w-7xl mx-auto px-4 lg:px-8 pt-8 lg:pt-10">
+      <section className="premium-page-shell relative max-w-7xl mx-auto px-4 lg:px-8 pt-8 lg:pt-10">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           <StatCard
             icon={Newspaper}
@@ -331,7 +333,7 @@ export default function BlogPage() {
         </div>
       </section>
 
-      <section className="relative max-w-7xl mx-auto px-4 lg:px-8 py-10 lg:py-16 space-y-10 overflow-hidden">
+      <section className="premium-page-shell relative max-w-7xl mx-auto px-4 lg:px-8 py-10 lg:py-16 space-y-10 overflow-hidden">
         {/* Ambient background */}
         <div className="absolute inset-0 -z-20 pointer-events-none">
           <div className="absolute top-0 -left-24 w-[560px] h-[560px] bg-brand-500/[0.07] rounded-full blur-3xl" />

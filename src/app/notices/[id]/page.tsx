@@ -1,7 +1,9 @@
 "use client";
 
+/* Aurum Prime X page layer — premium navy, emerald, gold and cream design. */
+
 /* ==========================================================================
- *  NETROKONA COLLECTORATE SCHOOL — NOTICE DETAIL (AURUM PRIME EDITION)
+ *  NETROKONA COLLECTORATE SCHOOL — NOTICE DETAIL (AURUM PRIME X EDITION)
  *  ==========================================================================
  *  File: app/notices/[id]/page.tsx
  *  Institution: Netrokona Collectorate School (EIIN 138346 · est. 2016)
@@ -151,7 +153,6 @@ export default function NoticeDetailPage() {
           setRelated([...sameCat, ...others].slice(0, 3));
         }
       } catch (err) {
-        console.error("Failed to load notice:", err);
       } finally {
         setLoading(false);
       }

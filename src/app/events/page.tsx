@@ -1,5 +1,7 @@
 "use client";
 
+/* Aurum Prime X page layer — premium navy, emerald, gold and cream design. */
+
 import {
   useEffect,
   useState,
@@ -91,7 +93,7 @@ type ViewMode = "timeline" | "grid";
  * ============================================================ */
 
 const SCHOOL = {
-  name: "Netrakona Collectorate School",
+  name: "Netrokona Collectorate School",
   shortName: "NCS",
   established: 2016,
   eiin: "138346",
@@ -528,7 +530,7 @@ export default function EventsPage() {
       {/* ==================================================================== */}
       {/* STATS BAND                                                          */}
       {/* ==================================================================== */}
-      <section className="relative max-w-7xl mx-auto px-4 lg:px-8 pt-8 lg:pt-10">
+      <section className="premium-page-shell relative max-w-7xl mx-auto px-4 lg:px-8 pt-8 lg:pt-10">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {[
             {
@@ -597,7 +599,7 @@ export default function EventsPage() {
         </div>
       </section>
 
-      <section className="relative max-w-7xl mx-auto px-4 lg:px-8 py-10 lg:py-16 grid lg:grid-cols-12 gap-8 lg:gap-12 overflow-hidden">
+      <section className="premium-page-shell relative max-w-7xl mx-auto px-4 lg:px-8 py-10 lg:py-16 grid lg:grid-cols-12 gap-8 lg:gap-12 overflow-hidden">
         {/* Ambient background layers */}
         <div className="absolute inset-0 -z-20 pointer-events-none">
           <div className="absolute top-0 -right-24 w-[280px] sm:w-[560px] h-[280px] sm:h-[560px] bg-brand-500/[0.07] rounded-full blur-3xl" />
@@ -1189,7 +1191,7 @@ export default function EventsPage() {
       {/* ==================================================================== */}
       {/* CTA BAND                                                            */}
       {/* ==================================================================== */}
-      <section className="relative max-w-7xl mx-auto px-4 lg:px-8 pb-16 lg:pb-24">
+      <section className="premium-page-shell relative max-w-7xl mx-auto px-4 lg:px-8 pb-16 lg:pb-24">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}

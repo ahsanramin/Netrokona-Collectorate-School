@@ -1,7 +1,9 @@
 "use client";
 
+/* Aurum Prime X page layer — premium navy, emerald, gold and cream design. */
+
 /* ==========================================================================
- *  NETROKONA COLLECTORATE SCHOOL — NOTICES PAGE (AURUM PRIME EDITION)
+ *  NETROKONA COLLECTORATE SCHOOL — NOTICES PAGE (AURUM PRIME X EDITION)
  *  ==========================================================================
  *  File: app/notices/page.tsx
  *  Institution: Netrokona Collectorate School (EIIN 138346 · est. 2016)
@@ -113,7 +115,6 @@ export default function NoticesPage() {
       const r = await api.get<any>("/api/notices");
       setNotices(extractArray(r));
     } catch (err) {
-      console.error("Failed to load notices:", err);
     } finally {
       setLoading(false);
       setRefreshing(false);
@@ -285,7 +286,7 @@ export default function NoticesPage() {
       {/* ===================================================================
        *  STATS STRIP
        * =================================================================== */}
-      <section className="relative max-w-7xl mx-auto px-4 lg:px-8 pt-10 lg:pt-14">
+      <section className="premium-page-shell relative max-w-7xl mx-auto px-4 lg:px-8 pt-10 lg:pt-14">
         <motion.div
           initial="hidden"
           animate="visible"
@@ -388,7 +389,7 @@ export default function NoticesPage() {
       {/* ===================================================================
        *  MAIN SECTION
        * =================================================================== */}
-      <section className="relative max-w-7xl mx-auto px-4 lg:px-8 py-10 lg:py-16 overflow-hidden">
+      <section className="premium-page-shell relative max-w-7xl mx-auto px-4 lg:px-8 py-10 lg:py-16 overflow-hidden">
         {/* Ambient background */}
         <div className="absolute inset-0 -z-20 pointer-events-none">
           <div className="absolute top-0 -right-24 w-[600px] h-[600px] bg-brand-500/[0.07] rounded-full blur-[120px]" />

@@ -1,5 +1,7 @@
 "use client";
 
+/* Aurum Prime X page layer — premium navy, emerald, gold and cream design. */
+
 import { useState, useRef, useEffect, useMemo, useCallback } from "react";
 import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
@@ -49,7 +51,7 @@ import {
  * ============================================================ */
 
 const SCHOOL = {
-  name: "Netrakona Collectorate School",
+  name: "Netrokona Collectorate School",
   shortName: "NCS",
   established: 2016,
   eiin: "138346",
@@ -1118,7 +1120,7 @@ export default function AdmissionPage() {
       />
 
       {/* Trust band */}
-      <section className="relative max-w-7xl mx-auto px-4 lg:px-8 pt-8 lg:pt-10">
+      <section className="premium-page-shell relative max-w-7xl mx-auto px-4 lg:px-8 pt-8 lg:pt-10">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {TRUST_ITEMS.map((t, i) => (
             <motion.div

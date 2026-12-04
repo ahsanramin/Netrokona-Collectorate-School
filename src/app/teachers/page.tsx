@@ -1,7 +1,9 @@
 "use client";
 
+/* Aurum Prime X page layer — premium navy, emerald, gold and cream design. */
+
 /* ==========================================================================
- *  NETROKONA COLLECTORATE SCHOOL — FACULTY PAGE (AURUM PRIME EDITION)
+ *  NETROKONA COLLECTORATE SCHOOL — FACULTY PAGE (AURUM PRIME X EDITION)
  *  ==========================================================================
  *  File: app/teachers/page.tsx
  *  Institution: Netrokona Collectorate School (EIIN 138346 · est. 2016)
@@ -153,7 +155,6 @@ export default function TeachersPage() {
       const r = await api.get<any>("/api/teachers");
       setTeachers(extractArray<any>(r));
     } catch (err) {
-      console.error("Failed to load faculty:", err);
     } finally {
       setLoading(false);
       setRefreshing(false);
@@ -411,7 +412,7 @@ export default function TeachersPage() {
           <div className="absolute top-1/2 -right-32 w-[500px] h-[500px] bg-amber-500/[0.04] rounded-full blur-[120px]" />
         </div>
 
-        <div className="relative max-w-7xl mx-auto px-4 lg:px-8 text-center flex flex-col items-center">
+        <div className="premium-page-shell relative max-w-7xl mx-auto px-4 lg:px-8 text-center flex flex-col items-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -526,7 +527,7 @@ export default function TeachersPage() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.6, ease: EASE }}
-            className="relative max-w-7xl mx-auto px-4 lg:px-8 py-12 lg:py-16"
+            className="premium-page-shell relative max-w-7xl mx-auto px-4 lg:px-8 py-12 lg:py-16"
           >
             <div className="relative flex items-center gap-3 mb-8">
               <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-amber-600 text-white grid place-items-center shadow-lg shadow-amber-500/25">
@@ -797,7 +798,7 @@ export default function TeachersPage() {
       {/* ===================================================================
        *  MAIN SECTION — FILTERS + GRID
        * =================================================================== */}
-      <section className="relative max-w-7xl mx-auto px-4 lg:px-8 py-12 lg:py-20 overflow-hidden min-h-screen">
+      <section className="premium-page-shell relative max-w-7xl mx-auto px-4 lg:px-8 py-12 lg:py-20 overflow-hidden min-h-screen">
         {/* Sticky Filter Bar */}
         <div className="sticky top-24 z-30 mb-8">
           <motion.div

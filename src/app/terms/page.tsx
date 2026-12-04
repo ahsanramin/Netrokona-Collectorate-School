@@ -1,7 +1,9 @@
 "use client";
 
+/* Aurum Prime X page layer — premium navy, emerald, gold and cream design. */
+
 /* ==========================================================================
- *  NETROKONA COLLECTORATE SCHOOL — TERMS OF SERVICE (AURUM PRIME EDITION)
+ *  NETROKONA COLLECTORATE SCHOOL — TERMS OF SERVICE (AURUM PRIME X EDITION)
  *  ==========================================================================
  *  File: app/terms/page.tsx
  *  Institution: Netrokona Collectorate School (EIIN 138346 · est. 2016)
@@ -407,7 +409,7 @@ export default function TermsPage() {
       {/* ===================================================================
        *  HERO COMMITMENT BANNER
        * =================================================================== */}
-      <section className="relative max-w-7xl mx-auto px-4 lg:px-8 pt-12 lg:pt-16">
+      <section className="premium-page-shell relative max-w-7xl mx-auto px-4 lg:px-8 pt-12 lg:pt-16">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -536,7 +538,7 @@ export default function TermsPage() {
       {/* ===================================================================
        *  MAIN SECTION
        * =================================================================== */}
-      <section className="relative max-w-7xl mx-auto px-4 lg:px-8 py-12 lg:py-20 grid lg:grid-cols-12 gap-10 lg:gap-16 overflow-hidden">
+      <section className="premium-page-shell relative max-w-7xl mx-auto px-4 lg:px-8 py-12 lg:py-20 grid lg:grid-cols-12 gap-10 lg:gap-16 overflow-hidden">
         {/* Ambient background */}
         <div className="absolute inset-0 -z-20 pointer-events-none">
           <div className="absolute top-0 -right-24 w-[560px] h-[560px] bg-amber-500/[0.06] rounded-full blur-[120px]" />
