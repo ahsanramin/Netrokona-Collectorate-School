@@ -438,64 +438,8 @@ export function Principal({
               <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/45 to-transparent" />
               <div className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/[0.14] to-transparent transition duration-1000 group-hover:translate-x-full" />
 
-              {/* Floating identity card */}
-              <motion.div
-                initial={reduceMotion ? false : { opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.65, delay: 0.28, ease: EASE }}
-                className="absolute inset-x-5 bottom-5 rounded-[1.6rem] border border-white/18 bg-[#050B14]/58 p-5 text-white shadow-2xl backdrop-blur-2xl sm:inset-x-6 sm:bottom-6"
-              >
-                <div className="flex items-start justify-between gap-4">
-                  <div className="min-w-0">
-                    <p className="mb-2 flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.22em] text-[#EED47F]">
-                      <Crown className="h-3.5 w-3.5" />
-                      {designation}
-                    </p>
-                    <p className="truncate text-2xl font-black tracking-tight sm:text-3xl">
-                      {name}
-                    </p>
-                    <p className="mt-1.5 flex items-center gap-2 text-sm font-semibold text-white/70">
-                      <Landmark className="h-4 w-4 shrink-0 text-emerald-300" />
-                      <span className="truncate">{SCHOOL.name}</span>
-                    </p>
-                  </div>
-
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#C9A227]/40 bg-[#C9A227]/15 text-[#EED47F] shadow-lg">
-                    <BadgeCheck className="h-6 w-6" />
-                  </span>
-                </div>
-
-                <div className="mt-5 flex flex-wrap gap-2 border-t border-white/12 pt-4">
-                  <span className="rounded-full bg-white/10 px-3 py-1.5 text-[10px] font-black uppercase tracking-[0.14em] text-white/85">
-                    EIIN {SCHOOL.eiin}
-                  </span>
-                  <span className="rounded-full bg-white/10 px-3 py-1.5 text-[10px] font-black uppercase tracking-[0.14em] text-white/85">
-                    Est. {SCHOOL.established}
-                  </span>
-                  <span className="rounded-full bg-[#C9A227]/18 px-3 py-1.5 text-[10px] font-black uppercase tracking-[0.14em] text-[#EED47F]">
-                    Classes 6–10
-                  </span>
-                </div>
-              </motion.div>
             </div>
 
-            {/* Floating motto badge */}
-            <motion.div
-              initial={reduceMotion ? false : { opacity: 0, scale: 0.82, rotate: -5 }}
-              whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.62, delay: 0.42, ease: EASE }}
-              className="absolute -right-3 top-8 hidden rounded-2xl border border-[#C9A227]/35 bg-[var(--card)]/90 px-4 py-3 shadow-2xl shadow-black/[0.12] backdrop-blur-xl sm:block lg:-right-7"
-            >
-              <p className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.18em] text-[#A98714] dark:text-[#EED47F]">
-                <Sparkles className="h-4 w-4" />
-                School Motto
-              </p>
-              <p className="mt-1 text-sm font-black text-[var(--fg)]">
-                {SCHOOL.motto}
-              </p>
-            </motion.div>
           </motion.div>
 
           {/* Message */}
