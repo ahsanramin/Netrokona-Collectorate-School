@@ -1482,3 +1482,36 @@
         }
     }
 }
+
+
+@layer components {
+    .teacher-card-premium {
+        isolation: isolate;
+        border-color: color-mix(in srgb, var(--accent) 28%, var(--border)) !important;
+        background-image: linear-gradient(155deg, color-mix(in srgb, var(--card) 94%, white), color-mix(in srgb, var(--primary) 5%, var(--card)) 58%, color-mix(in srgb, var(--accent) 8%, var(--card))) !important;
+        box-shadow: 0 24px 55px -32px rgba(10,22,40,.42), inset 0 1px 0 rgba(255,255,255,.55) !important;
+    }
+    .teacher-card-premium::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 30;
+        pointer-events: none;
+        border-radius: inherit;
+        padding: 1px;
+        background: linear-gradient(145deg, rgba(238,212,127,.75), transparent 34%, rgba(14,124,102,.45) 72%, rgba(238,212,127,.55));
+        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+    }
+    .teacher-card-premium:hover {
+        box-shadow: 0 38px 80px -38px rgba(10,22,40,.55), 0 18px 45px -28px rgba(14,124,102,.55) !important;
+    }
+    .teacher-view-profile {
+        background-image: linear-gradient(100deg, #065f46, #0e7c66 45%, #0a4d5c 78%, #a98714) !important;
+        box-shadow: 0 16px 34px -16px rgba(14,124,102,.75), inset 0 1px 0 rgba(255,255,255,.35) !important;
+    }
+    .teacher-profile-hero {
+        box-shadow: 0 42px 90px -42px rgba(10,22,40,.65), 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent) !important;
+    }
+}

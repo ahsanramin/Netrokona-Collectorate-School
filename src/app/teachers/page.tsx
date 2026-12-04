@@ -575,7 +575,7 @@ export default function TeachersPage() {
 
                     <Link href={`/teachers/${slug}`}>
                       <div
-                        className={`relative rounded-[2.5rem] overflow-hidden bg-[var(--card)]/80 backdrop-blur-xl border-2 transition-all duration-500 hover:-translate-y-1 shadow-2xl hover:shadow-black/[0.10] h-full flex flex-col ${
+                        className={`teacher-card-premium relative rounded-[2.5rem] overflow-hidden bg-[var(--card)]/80 backdrop-blur-xl border-2 transition-all duration-500 hover:-translate-y-1 shadow-2xl hover:shadow-black/[0.10] h-full flex flex-col ${
                           isPrincipal
                             ? "border-amber-500/25 hover:border-amber-500/50"
                             : "border-blue-500/25 hover:border-blue-500/50"
@@ -1134,7 +1134,7 @@ export default function TeachersPage() {
                     <Link href={`/teachers/${slug}`} className="block h-full">
                       <div
                         className={cn(
-                          "relative rounded-[2rem] overflow-hidden bg-[var(--card)]/70 backdrop-blur-xl border border-[var(--border)] hover:border-[var(--primary)]/40 hover:shadow-2xl hover:shadow-black/[0.08] transition-all duration-500 h-full flex",
+                          "teacher-card-premium relative rounded-[2rem] overflow-hidden bg-[var(--card)]/70 backdrop-blur-xl border border-[var(--border)] hover:border-[var(--primary)]/40 hover:shadow-2xl hover:shadow-black/[0.08] transition-all duration-500 h-full flex",
                           viewMode === "grid"
                             ? "flex-col"
                             : "flex-row"
@@ -1377,7 +1377,7 @@ export default function TeachersPage() {
                                 />
                                 Share
                               </button>
-                              <span className="ml-auto inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.14em] text-[var(--primary)] group-hover:gap-2.5 transition-all">
+                              <span className="teacher-view-profile ml-auto inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-[10px] font-black uppercase tracking-[0.14em] text-white group-hover:gap-2.5 transition-all">
                                 View Profile
                                 <ArrowRight
                                   className="h-3 w-3"

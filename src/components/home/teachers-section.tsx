@@ -855,7 +855,7 @@ export function TeachersSection({
                       />
 
                       <div
-                        className={`relative flex h-full overflow-hidden rounded-[2rem] border border-[var(--border)] bg-[var(--card)]/75 shadow-lg shadow-black/[0.035] ring-1 ring-inset ring-white/[0.04] backdrop-blur-xl transition duration-500 group-hover:-translate-y-1.5 group-hover:shadow-2xl group-hover:shadow-black/[0.08] ${theme.border} ${
+                        className={`teacher-card-premium relative flex h-full overflow-hidden rounded-[2rem] border border-[var(--border)] bg-[var(--card)]/75 shadow-lg shadow-black/[0.035] ring-1 ring-inset ring-white/[0.04] backdrop-blur-xl transition duration-500 group-hover:-translate-y-1.5 group-hover:shadow-2xl group-hover:shadow-black/[0.08] ${theme.border} ${
                           viewMode === "list"
                             ? "flex-col sm:flex-row"
                             : "flex-col"
@@ -996,7 +996,7 @@ export function TeachersSection({
                               <Link
                                 href={profileHref}
                                 aria-label={`View ${name}'s full profile`}
-                                className="group/link relative inline-flex min-w-0 flex-1 items-center justify-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-[#0E7C66] to-[#0A4D5C] px-4 py-3.5 text-sm font-black text-white shadow-lg shadow-[#0E7C66]/22 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E7C66] focus-visible:ring-offset-2"
+                                className="teacher-view-profile group/link relative inline-flex min-w-0 flex-1 items-center justify-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-[#0E7C66] to-[#0A4D5C] px-4 py-3.5 text-sm font-black text-white shadow-lg shadow-[#0E7C66]/22 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E7C66] focus-visible:ring-offset-2"
                               >
                                 <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition duration-1000 group-hover/link:translate-x-full" />
                                 <span className="relative truncate">

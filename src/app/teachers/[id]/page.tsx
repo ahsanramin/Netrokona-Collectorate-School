@@ -194,7 +194,7 @@ export default function TeacherDetailPage() {
             <div className="relative group">
               <div className="absolute -inset-1 rounded-[2.5rem] bg-gradient-to-br from-brand-500/20 via-transparent to-amber-500/15 opacity-0 group-hover:opacity-100 blur-xl transition-opacity duration-700 -z-10 pointer-events-none" />
               
-              <div className="relative aspect-[4/5] rounded-[2.5rem] overflow-hidden bg-[var(--card)] border border-[var(--border)] shadow-2xl shadow-black/[0.1]">
+              <div className="teacher-profile-hero relative aspect-[4/5] rounded-[2.5rem] overflow-hidden bg-[var(--card)] border border-[var(--border)] shadow-2xl shadow-black/[0.1]">
                 <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-white/[0.2] to-transparent z-20 pointer-events-none" />
                 
                 {teacher.image ? (
@@ -381,7 +381,7 @@ export default function TeacherDetailPage() {
                 <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
                   {relatedTeachers.map((rt) => (
                     <Link key={rt._id} href={`/teachers/${rt.slug || slugify(rt.name)}`} className="group block">
-                      <div className="relative p-5 rounded-[2rem] bg-[var(--card)]/60 backdrop-blur-md border border-[var(--border)] hover:border-brand-500/40 hover:shadow-xl transition-all duration-300 h-full flex flex-col items-center text-center">
+                      <div className="teacher-card-premium relative p-5 rounded-[2rem] bg-[var(--card)]/60 backdrop-blur-md border border-[var(--border)] hover:border-brand-500/40 hover:shadow-xl transition-all duration-300 h-full flex flex-col items-center text-center">
                         <div className="relative w-20 h-20 rounded-full overflow-hidden mb-4 ring-2 ring-[var(--border)] group-hover:ring-brand-500/50 transition-all">
                           {rt.image ? (
                             <Image src={rt.image} alt={rt.name} fill className="object-cover" unoptimized />
@@ -396,6 +396,7 @@ export default function TeacherDetailPage() {
                         {rt.qualification && <p className="mt-2 flex items-center gap-1.5 text-xs font-semibold text-[var(--fg-muted)]"><GraduationCap className="h-3.5 w-3.5 shrink-0" />{rt.qualification}</p>}
                         {rt.email && <p className="mt-1.5 flex max-w-full items-center gap-1.5 text-xs font-semibold text-[var(--fg-muted)]"><Mail className="h-3.5 w-3.5 shrink-0" /><span className="truncate">{rt.email}</span></p>}
                         {rt.address && <p className="mt-1.5 flex items-start gap-1.5 text-xs font-semibold text-[var(--fg-muted)]"><MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0" /><span className="line-clamp-2">{rt.address}</span></p>}
+                        <span className="teacher-view-profile mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-black uppercase tracking-[0.14em] text-white">View Profile</span>
                       </div>
                     </Link>
                   ))}

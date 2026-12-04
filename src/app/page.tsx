@@ -6,7 +6,7 @@
  * Netrokona Collectorate School homepage.
  *
  * Editorial order:
- * Hero → Notices → Leadership → School story → Learning approach →
+ * Hero → Notices → Chairman → Principal → Faculty → School story → Learning approach →
  * Trust → Faculty → Gallery → Achievements → Events → Articles →
  * Testimonials → Partners → FAQ → Admission call to action.
  */
@@ -218,11 +218,6 @@ export default function HomePage() {
     { name: "Notice Board", content: <NoticeBoard notices={home.latestNotices || []} /> },
     { name: "Chairman", content: <Chairman data={home.chairman} /> },
     { name: "Principal", content: <Principal data={home.principal} showFallback={false} /> },
-    { name: "Vice Principal", content: <VicePrincipal data={home.vicePrincipal} /> },
-    { name: "School at a Glance", content: <Stats data={home.stats} /> },
-    { name: "About the School", content: <GoverningInfo about={home.about} /> },
-    { name: "How We Work", content: <HowWeWork /> },
-    { name: "Why Families Trust Us", content: <TrustSection reasons={home.trustReasons || []} /> },
     {
       name: "Faculty",
       content: (
@@ -233,6 +228,11 @@ export default function HomePage() {
         />
       ),
     },
+    { name: "Vice Principal", content: <VicePrincipal data={home.vicePrincipal} /> },
+    { name: "School at a Glance", content: <Stats data={home.stats} /> },
+    { name: "About the School", content: <GoverningInfo about={home.about} /> },
+    { name: "How We Work", content: <HowWeWork /> },
+    { name: "Why Families Trust Us", content: <TrustSection reasons={home.trustReasons || []} /> },
     { name: "Gallery", content: <GalleryPreview /> },
     { name: "Achievements", content: <Achievements stats={home.stats} /> },
     { name: "Upcoming Events", content: <UpcomingEvents events={home.upcomingEvents || []} /> },
