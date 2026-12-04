@@ -401,28 +401,6 @@ export function Chairman({ data }: { data: any }) {
               {/* Bottom accent hairline */}
               <div className="absolute bottom-6 left-6 right-6 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent" />
 
-              {/* Name plate + Verified */}
-              <div className="absolute bottom-4 left-4 right-4 z-20">
-                <div className="flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-white/10 backdrop-blur-xl border border-white/20 ring-1 ring-inset ring-white/10">
-                  <div className="min-w-0">
-                    <div className="text-[10px] font-black uppercase tracking-[0.16em] text-white/90 leading-tight truncate">
-                      {data.name}
-                    </div>
-                    <div className="text-[9px] font-bold uppercase tracking-[0.14em] text-white/60 mt-0.5 truncate">
-                      {data.position || "Chairman, Governing Body"}
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-1 px-2 py-1 rounded-md bg-emerald-500/20 border border-emerald-500/30 flex-shrink-0">
-                    <BadgeCheck
-                      className="h-3 w-3 text-emerald-300"
-                      strokeWidth={2.5}
-                    />
-                    <span className="text-[8px] font-black uppercase tracking-[0.14em] text-emerald-200">
-                      Verified
-                    </span>
-                  </div>
-                </div>
-              </div>
             </div>
 
             {/* Corner ornaments — draw in on scroll */}
@@ -440,31 +418,6 @@ export function Chairman({ data }: { data: any }) {
               delay={1.2}
             />
 
-            {/* Floating credential badges */}
-            <FloatingBadge
-              icon={Landmark}
-              label="District Admin"
-              sub="Netrokona"
-              position="-top-4 -left-4 hidden sm:block"
-              delay={1.0}
-              tint="primary"
-            />
-            <FloatingBadge
-              icon={Award}
-              label="Governing Body"
-              sub="Chair"
-              position="-bottom-4 -right-4 hidden sm:block"
-              delay={1.2}
-              tint="amber"
-            />
-            <FloatingBadge
-              icon={Calendar}
-              label="Since 2016"
-              sub="NCS Legacy"
-              position="top-1/3 -right-6 hidden lg:flex"
-              delay={1.4}
-              tint="emerald"
-            />
           </div>
         </motion.div>
       </div>
