@@ -66,6 +66,7 @@ const SITE_MOTTO = "Knowledge · Discipline · Service";
 const SITE_EIIN = "138346";
 const SITE_ESTABLISHED = "2016";
 const SITE_LOGO = "https://i.ibb.co.com/DBVgsGm/LOGO-2.jpg";
+const SITE_LOGO_PREVIEW = `${SITE_LOGO}?v=20261204`;
 const SITE_HERO_1 = "https://i.ibb.co.com/HpqZbmx7/Whats-App-Image-2026-12-03-at-21-18-09.jpg";
 const SITE_HERO_2 = "https://i.ibb.co.com/DH1WDMGb/netrokona-collectorate-school-photo-1.jpg";
 const SITE_HERO_3 = "https://i.ibb.co.com/7xsgCQCG/netrokona-collectorate-school-photo-3.jpg";
@@ -206,7 +207,7 @@ export const metadata: Metadata = {
     countryName: "Bangladesh",
     images: [
       {
-        url: SITE_LOGO,
+        url: SITE_LOGO_PREVIEW,
         width: 716,
         height: 712,
         alt: `${SITE_NAME} — Official Logo`,
@@ -221,7 +222,7 @@ export const metadata: Metadata = {
     title: `${SITE_NAME} | EIIN ${SITE_EIIN}`,
     description:
       "The only secondary school run by the Netrokona District Administration. Classes 6–10 · Established 2016 · 600+ students.",
-    images: [SITE_LOGO],
+    images: [SITE_LOGO_PREVIEW],
   },
 
   /* ---------- Apple Web App ---------- */
