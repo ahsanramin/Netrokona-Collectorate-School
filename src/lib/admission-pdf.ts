@@ -1,31 +1,17 @@
 /* ============================================================================
  * lib/admission-pdf.ts
- * Programmatic PDF generator for student admission applications.
+ * Premium admission application PDF for Netrokona Collectorate School.
  *
- * Uses jsPDF to build a professional multi-page report. Every uploaded
- * document is placed on its own A4 page, enlarged to fill the maximum
- * printable area (aspect ratio preserved, never cropped or distorted),
- * rendered at ~200 DPI on a high-quality canvas, and sharpened with an
- * adaptive unsharp mask so low-resolution sources look as crisp as possible.
+ * The generated document contains:
+ *   1. A branded admission application report
+ *   2. Student, guardian, academic, contact and address information
+ *   3. A document checklist
+ *   4. Guardian declaration and office-use signature areas
+ *   5. One full A4 page for every uploaded document image
  *
- * ── Image-quality guarantees ──────────────────────────────────────────────
- *  • jsPDF is created with `compress: false` so it does NOT re-compress the
- *    PDF stream (a common cause of blurry embedded images).
- *  • `hotfixes: ["px_scaling"]` corrects jsPDF's pixel→mm scaling so large
- *    images are not silently downscaled at insertion time.
- *  • `addImage(..., "NONE")` disables per-image re-compression.
- *  • Images are re-rendered on a canvas at ~200 DPI for the final physical
- *    draw size, then sharpened. Upscaled images get stronger sharpening;
- *    downscaled images get lighter sharpening. Text-like documents (NID,
- *    certificate scans) get reduced sharpening to avoid edge halos.
- *  • JPEG is exported at quality 0.95; PNG is exported lossless.
- *
- * ── NOTE ON THE BACKEND PROXY ─────────────────────────────────────────────
- *  This file can only preserve whatever /api/proxy/image returns. If the
- *  proxy downscales the image, the PDF will still be blurry — no frontend
- *  code can restore missing pixels. The proxy MUST pass through the
- *  original full-resolution file (and the stored URL must be the ImgBB
- *  "direct link", not a thumbnail or viewer URL).
+ * Uploaded images are fetched through the school backend image proxy,
+ * rendered at approximately 200 DPI, adaptively sharpened and embedded
+ * without jsPDF recompression. Aspect ratios are always preserved.
  * ========================================================================== */
 
 export type AdmissionForPDF = {
@@ -48,34 +34,88 @@ export type AdmissionForPDF = {
   status: string;
   createdAt?: string;
   updatedAt?: string;
+
+  // Optional fields are accepted so richer admission records can be printed
+  // without changing existing callers.
+  gender?: string;
+  religion?: string;
+  nationality?: string;
+  previousSchool?: string;
+  guardianName?: string;
+  guardianPhone?: string;
+  guardianEmail?: string;
+  guardianOccupation?: string;
+  session?: string;
+  academicYear?: string;
+  group?: string;
+  shift?: string;
+  section?: string;
+  roll?: string;
+  notes?: string;
 };
 
-const LOGO_URL = "https://i.ibb.co.com/DBVgsGm/LOGO-2.jpg";
+const SCHOOL = {
+  name: "Netrokona Collectorate School",
+  shortName: "Netrokona Collectorate",
+  tagline:
+    "The Only Secondary School Run by Netrokona District Administration",
+  motto: "Knowledge · Discipline · Service",
+  eiin: "138346",
+  established: "2016",
+  classes: "Classes 6–10",
+  address:
+    "Old Collectorate Premises, Moktarpur, Netrokona Sadar (Ward No. 07), Netrokona 2400, Mymensingh Division, Bangladesh",
+  phone: "+880 1793-716822",
+  email: "netrakonacollectorate2016@gmail.com",
+  website: "https://netrokona-collectorate-school.vercel.app",
+  logoUrl: "https://i.ibb.co.com/DBVgsGm/LOGO-2.jpg",
+} as const;
+
+const COLORS = {
+  navy: [8, 47, 73] as const,
+  navyDeep: [4, 32, 52] as const,
+  emerald: [5, 150, 105] as const,
+  emeraldDark: [4, 120, 87] as const,
+  emeraldSoft: [236, 253, 245] as const,
+  gold: [180, 83, 9] as const,
+  goldSoft: [255, 251, 235] as const,
+  cream: [255, 253, 247] as const,
+  ink: [30, 41, 59] as const,
+  muted: [100, 116, 139] as const,
+  faint: [148, 163, 184] as const,
+  border: [203, 213, 225] as const,
+  white: [255, 255, 255] as const,
+  red: [220, 38, 38] as const,
+  amber: [217, 119, 6] as const,
+};
 
 const A4_WIDTH_MM = 210;
 const A4_HEIGHT_MM = 297;
-const REPORT_MARGIN_MM = 15;
+const REPORT_MARGIN_MM = 14;
 const DOCUMENT_PAGE_MARGIN_MM = 8;
-const DOCUMENT_HEADER_HEIGHT_MM = 24;
+const DOCUMENT_HEADER_HEIGHT_MM = 27;
 const DOCUMENT_FOOTER_RESERVE_MM = 18;
-
-/** Target resolution when rendering images for the PDF. */
 const TARGET_DPI = 200;
 const PX_PER_MM = TARGET_DPI / 25.4;
-
-/** JPEG quality used when re-encoding. */
 const JPEG_QUALITY = 0.95;
 
 type PdfImageFormat = "JPEG" | "PNG";
-
-type PreparedImage = {
-  data: string;
-  format: PdfImageFormat;
+type PreparedImage = { data: string; format: PdfImageFormat };
+type DocumentItem = {
+  label: string;
+  description: string;
+  url?: string;
+  base64: string | null;
 };
 
 /* ============================================================================
- * HELPERS
+ * VALUE HELPERS
  * ========================================================================== */
+
+function clean(value?: string | null): string {
+  const text = value?.trim();
+  return text ? text : "—";
+}
 
 function formatDate(value?: string): string {
   if (!value) return "—";
@@ -88,21 +128,96 @@ function formatDate(value?: string): string {
   });
 }
 
-/**
- * Fetch an image through the backend image proxy and convert it to a data URL.
- * The proxy is expected to return the ORIGINAL full-resolution bytes.
- */
+function formatDateTime(value?: string): string {
+  if (!value) return "—";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return value;
+  return date.toLocaleString("en-GB", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
+
+function calculateAge(value?: string): string {
+  if (!value) return "—";
+  const birth = new Date(value);
+  if (Number.isNaN(birth.getTime())) return "—";
+
+  const today = new Date();
+  let years = today.getFullYear() - birth.getFullYear();
+  let months = today.getMonth() - birth.getMonth();
+  if (today.getDate() < birth.getDate()) months -= 1;
+  if (months < 0) {
+    years -= 1;
+    months += 12;
+  }
+  if (years < 0) return "—";
+  return `${years} years ${months} months`;
+}
+
+function statusPresentation(status?: string): {
+  label: string;
+  color: readonly [number, number, number];
+} {
+  switch ((status || "pending").toLowerCase()) {
+    case "approved":
+    case "accepted":
+    case "admitted":
+      return { label: "APPROVED", color: COLORS.emerald };
+    case "rejected":
+    case "declined":
+      return { label: "REJECTED", color: COLORS.red };
+    case "review":
+    case "under-review":
+    case "under_review":
+      return { label: "UNDER REVIEW", color: COLORS.navy };
+    default:
+      return { label: "PENDING", color: COLORS.amber };
+  }
+}
+
+function safeFilePart(value: string, fallback: string): string {
+  return (
+    value
+      .trim()
+      .replace(/[^a-zA-Z0-9]+/g, "_")
+      .replace(/^_+|_+$/g, "") || fallback
+  );
+}
+
+/* ============================================================================
+ * IMAGE HELPERS
+ * ========================================================================== */
+
+function getProxyBaseUrl(): string {
+  // Browser requests go through the frontend origin in production. Vercel
+  // rewrites /api/* to the backend, avoiding cross-site cookie/CORS issues.
+  if (
+    typeof window !== "undefined" &&
+    window.location.hostname !== "localhost" &&
+    window.location.hostname !== "127.0.0.1"
+  ) {
+    return window.location.origin;
+  }
+
+  return (
+    process.env.NEXT_PUBLIC_API_URL ||
+    (process.env.NODE_ENV === "production"
+      ? "https://ncs-collectorate-server.vercel.app"
+      : "http://localhost:5000")
+  ).replace(/\/+$/, "");
+}
+
 async function urlToBase64(
   url?: string,
   timeoutMs = 20_000
 ): Promise<string | null> {
   if (!url) return null;
 
-  const apiBase = (
-    process.env.NEXT_PUBLIC_API_URL || (process.env.NODE_ENV === "production" ? "https://ncs-collectorate-server.vercel.app" : "http://localhost:5000")
-  ).replace(/\/+$/, "");
-
-  const proxyUrl = `${apiBase}/api/proxy/image?url=${encodeURIComponent(url)}`;
+  const proxyUrl = `${getProxyBaseUrl()}/api/proxy/image?url=${encodeURIComponent(url)}`;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
 
@@ -110,14 +225,12 @@ async function urlToBase64(
     const response = await fetch(proxyUrl, {
       method: "GET",
       headers: { Accept: "image/*" },
+      credentials: "include",
       signal: controller.signal,
     });
 
     if (!response.ok) {
-      console.error(
-        `Image proxy failed (${response.status}) for document URL:`,
-        url
-      );
+      console.error(`Image proxy failed (${response.status}) for document URL:`, url);
       return null;
     }
 
@@ -157,45 +270,17 @@ function getImageDimensions(
       }
       resolve({ width: image.naturalWidth, height: image.naturalHeight });
     };
-    image.onerror = () =>
-      reject(new Error("Unable to read image dimensions"));
+    image.onerror = () => reject(new Error("Unable to read image dimensions"));
     image.src = src;
   });
 }
 
-/**
- * Determine the original format from the data-URL prefix.
- * Only JPEG and PNG are preserved; anything else (WebP, GIF…) is
- * re-encoded through the canvas pipeline below, so returning "JPEG" for
- * unknown formats here is safe.
- */
 function getOriginalFormat(base64: string): PdfImageFormat {
   const normalized = base64.slice(0, 80).toLowerCase();
-  if (normalized.includes("image/jpeg") || normalized.includes("image/jpg")) {
-    return "JPEG";
-  }
-  if (normalized.includes("image/png")) {
-    return "PNG";
-  }
+  if (normalized.includes("image/png")) return "PNG";
   return "JPEG";
 }
 
-/**
- * Adaptive unsharp mask.
- *
- * Strength is chosen from two signals:
- *   1. upscaleRatio  — how much the image is being enlarged.
- *        ≤ 0.25  → heavy downscale, already crisp, minimal sharpening.
- *        ≤ 1.0   → mild downscale / same size, light sharpening.
- *        < 2.0   → mild upscale, moderate sharpening.
- *        ≥ 2.0   → heavy upscale, strong sharpening.
- *   2. Content heuristics — if a large fraction of pixels are near-black or
- *      near-white, the image is treated as a text document (NID, certificate,
- *      birth-certificate scan). Sharpening strength is halved so black text
- *      does not develop ringing / halo artefacts.
- *
- * The unsharp mask formula is: sharpened = original + amount * (original - blurred)
- */
 function applyAdaptiveUnsharpMask(
   ctx: CanvasRenderingContext2D,
   width: number,
@@ -205,70 +290,57 @@ function applyAdaptiveUnsharpMask(
   const imageData = ctx.getImageData(0, 0, width, height);
   const data = imageData.data;
 
-  // 1) Base strength from how much we're upscaling.
   let amount: number;
-  if (upscaleRatio <= 0.25) {
-    amount = 0.25;
-  } else if (upscaleRatio <= 1) {
-    amount = 0.55;
-  } else if (upscaleRatio < 2) {
-    amount = 0.9;
-  } else {
-    amount = 1.25;
-  }
+  if (upscaleRatio <= 0.25) amount = 0.25;
+  else if (upscaleRatio <= 1) amount = 0.55;
+  else if (upscaleRatio < 2) amount = 0.9;
+  else amount = 1.25;
 
-  // 2) Content heuristic — sample ~5000 pixels.
   const pixelCount = width * height;
   const stride = 4 * Math.max(1, Math.floor(pixelCount / 5000));
   let nearBinary = 0;
   let sampled = 0;
+
   for (let i = 0; i < data.length; i += stride) {
-    const lum = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
-    if (lum > 230 || lum < 25) nearBinary++;
-    sampled++;
-  }
-  const documentLike = sampled > 0 && nearBinary / sampled > 0.55;
-  if (documentLike) {
-    amount *= 0.5;
+    const luminance =
+      0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+    if (luminance > 230 || luminance < 25) nearBinary += 1;
+    sampled += 1;
   }
 
-  // Skip the convolution entirely if the amount is negligible.
+  if (sampled > 0 && nearBinary / sampled > 0.55) amount *= 0.5;
   if (amount < 0.05) return;
 
-  // Box blur (radius 1) to build the "blurred" copy.
-  const radius = 1;
   const blurred = new Uint8ClampedArray(data.length);
-  for (let y = 0; y < height; y++) {
-    for (let x = 0; x < width; x++) {
-      let r = 0;
-      let g = 0;
-      let b = 0;
+  for (let y = 0; y < height; y += 1) {
+    for (let x = 0; x < width; x += 1) {
+      let red = 0;
+      let green = 0;
+      let blue = 0;
       let count = 0;
-      for (let ky = -radius; ky <= radius; ky++) {
-        for (let kx = -radius; kx <= radius; kx++) {
+
+      for (let ky = -1; ky <= 1; ky += 1) {
+        for (let kx = -1; kx <= 1; kx += 1) {
           const ny = Math.min(height - 1, Math.max(0, y + ky));
           const nx = Math.min(width - 1, Math.max(0, x + kx));
-          const idx = (ny * width + nx) * 4;
-          r += data[idx];
-          g += data[idx + 1];
-          b += data[idx + 2];
-          count++;
+          const index = (ny * width + nx) * 4;
+          red += data[index];
+          green += data[index + 1];
+          blue += data[index + 2];
+          count += 1;
         }
       }
-      const idx = (y * width + x) * 4;
-      blurred[idx] = r / count;
-      blurred[idx + 1] = g / count;
-      blurred[idx + 2] = b / count;
-      blurred[idx + 3] = data[idx + 3];
+
+      const index = (y * width + x) * 4;
+      blurred[index] = red / count;
+      blurred[index + 1] = green / count;
+      blurred[index + 2] = blue / count;
+      blurred[index + 3] = data[index + 3];
     }
   }
 
-  // Apply: original + amount * (original - blurred).
   for (let i = 0; i < data.length; i += 4) {
-    data[i] = Math.min(
-      255,
-      Math.max(0, data[i] + amount * (data[i] - blurred[i]))
-    );
+    data[i] = Math.min(255, Math.max(0, data[i] + amount * (data[i] - blurred[i])));
     data[i + 1] = Math.min(
       255,
       Math.max(0, data[i + 1] + amount * (data[i + 1] - blurred[i + 1]))
@@ -282,10 +354,6 @@ function applyAdaptiveUnsharpMask(
   ctx.putImageData(imageData, 0, 0);
 }
 
-/**
- * Render `base64` onto a canvas sized for the desired physical draw size at
- * TARGET_DPI, apply the adaptive unsharp mask, and return a fresh data URL.
- */
 async function optimizeImageForPDF(
   base64: string,
   targetWidthMm: number,
@@ -294,58 +362,43 @@ async function optimizeImageForPDF(
   return new Promise((resolve, reject) => {
     const img = new Image();
     img.onload = () => {
-      const canvasWidth = Math.max(
-        1,
-        Math.round(targetWidthMm * PX_PER_MM)
-      );
-      const canvasHeight = Math.max(
-        1,
-        Math.round(targetHeightMm * PX_PER_MM)
-      );
-
+      const canvasWidth = Math.max(1, Math.round(targetWidthMm * PX_PER_MM));
+      const canvasHeight = Math.max(1, Math.round(targetHeightMm * PX_PER_MM));
       const canvas = document.createElement("canvas");
       canvas.width = canvasWidth;
       canvas.height = canvasHeight;
 
-      // willReadFrequently is required for the convolution step.
       const ctx = canvas.getContext("2d", { willReadFrequently: true });
       if (!ctx) {
         reject(new Error("Canvas 2D context is unavailable"));
         return;
       }
 
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvasWidth, canvasHeight);
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = "high";
       ctx.drawImage(img, 0, 0, canvasWidth, canvasHeight);
 
-      // How much are we enlarging the source pixels?
       const sourcePixels = img.naturalWidth * img.naturalHeight;
       const targetPixels = canvasWidth * canvasHeight;
-      const upscaleRatio =
-        sourcePixels > 0 ? targetPixels / sourcePixels : 1;
+      const upscaleRatio = sourcePixels > 0 ? targetPixels / sourcePixels : 1;
 
       try {
-        applyAdaptiveUnsharpMask(
-          ctx,
-          canvasWidth,
-          canvasHeight,
-          upscaleRatio
-        );
+        applyAdaptiveUnsharpMask(ctx, canvasWidth, canvasHeight, upscaleRatio);
       } catch (error) {
-        // Sharpening is a "nice to have". If it fails for any reason,
-        // still return the un-sharpened canvas so the document renders.
         console.warn("Unsharp mask failed; continuing without sharpening:", error);
       }
 
       const format = getOriginalFormat(base64);
-      if (format === "PNG") {
-        resolve({ data: canvas.toDataURL("image/png"), format: "PNG" });
-      } else {
-        resolve({
-          data: canvas.toDataURL("image/jpeg", JPEG_QUALITY),
-          format: "JPEG",
-        });
-      }
+      resolve(
+        format === "PNG"
+          ? { data: canvas.toDataURL("image/png"), format: "PNG" }
+          : {
+              data: canvas.toDataURL("image/jpeg", JPEG_QUALITY),
+              format: "JPEG",
+            }
+      );
     };
     img.onerror = () =>
       reject(new Error("Unable to decode image for PDF optimization"));
@@ -353,55 +406,20 @@ async function optimizeImageForPDF(
   });
 }
 
-/**
- * Compute the largest draw size (in mm) that fits `availW × availH` while
- * preserving aspect ratio. Small images are enlarged; large images are
- * shrunk. Either way the image fills the page as much as possible.
- */
 function computeDrawSizeMm(
-  srcWidthPx: number,
-  srcHeightPx: number,
-  availWidthMm: number,
-  availHeightMm: number
+  sourceWidthPx: number,
+  sourceHeightPx: number,
+  availableWidthMm: number,
+  availableHeightMm: number
 ): { widthMm: number; heightMm: number } {
   const scale = Math.min(
-    availWidthMm / srcWidthPx,
-    availHeightMm / srcHeightPx
+    availableWidthMm / sourceWidthPx,
+    availableHeightMm / sourceHeightPx
   );
   return {
-    widthMm: srcWidthPx * scale,
-    heightMm: srcHeightPx * scale,
+    widthMm: sourceWidthPx * scale,
+    heightMm: sourceHeightPx * scale,
   };
-}
-
-function addPageFooters(
-  doc: import("jspdf").jsPDF,
-  pageWidth: number,
-  pageHeight: number,
-  margin: number
-): void {
-  const pageCount = doc.getNumberOfPages();
-  for (let page = 1; page <= pageCount; page += 1) {
-    doc.setPage(page);
-    doc.setDrawColor(200, 200, 200);
-    doc.setLineWidth(0.2);
-    doc.line(margin, pageHeight - 12, pageWidth - margin, pageHeight - 12);
-
-    doc.setFont("helvetica", "normal");
-    doc.setFontSize(8);
-    doc.setTextColor(150, 150, 150);
-    doc.text(
-      `© ${new Date().getFullYear()} Netrokona Collectorate School`,
-      margin,
-      pageHeight - 7
-    );
-    doc.text(
-      `Page ${page} of ${pageCount}`,
-      pageWidth - margin,
-      pageHeight - 7,
-      { align: "right" }
-    );
-  }
 }
 
 /* ============================================================================
@@ -411,14 +429,8 @@ function addPageFooters(
 export async function generateAdmissionPDF(
   data: AdmissionForPDF
 ): Promise<void> {
-  // Dynamic import avoids loading jsPDF during server-side rendering.
   const { jsPDF } = await import("jspdf");
 
-  /**
-   * IMPORTANT for image quality:
-   *  • compress: false          → jsPDF does not re-compress the PDF stream.
-   *  • hotfixes: ["px_scaling"] → correct pixel→mm conversion.
-   */
   const doc = new jsPDF({
     orientation: "portrait",
     unit: "mm",
@@ -427,123 +439,282 @@ export async function generateAdmissionPDF(
     hotfixes: ["px_scaling"],
   });
 
+  doc.setProperties({
+    title: `${SCHOOL.name} Admission Application - ${clean(data.studentName)}`,
+    subject: `Admission application for ${clean(data.classApplyingFor)}`,
+    author: SCHOOL.name,
+    creator: SCHOOL.name,
+    keywords: `admission, ${SCHOOL.name}, EIIN ${SCHOOL.eiin}`,
+  });
+
   const pageWidth = A4_WIDTH_MM;
   const pageHeight = A4_HEIGHT_MM;
   const margin = REPORT_MARGIN_MM;
   const contentWidth = pageWidth - margin * 2;
-  let y = margin;
+  let y = 0;
 
-  const addPageIfNeeded = (neededHeight: number): void => {
-    if (y + neededHeight > pageHeight - margin - 10) {
-      doc.addPage();
-      y = margin;
+  const setColor = (
+    setter: "text" | "fill" | "draw",
+    color: readonly [number, number, number]
+  ) => {
+    if (setter === "text") doc.setTextColor(color[0], color[1], color[2]);
+    if (setter === "fill") doc.setFillColor(color[0], color[1], color[2]);
+    if (setter === "draw") doc.setDrawColor(color[0], color[1], color[2]);
+  };
+
+  const drawReportBackground = () => {
+    setColor("fill", COLORS.cream);
+    doc.rect(0, 0, pageWidth, pageHeight, "F");
+    setColor("fill", COLORS.navyDeep);
+    doc.rect(0, 0, pageWidth, 4, "F");
+    setColor("fill", COLORS.gold);
+    doc.rect(0, 4, pageWidth, 1.2, "F");
+  };
+
+  const addContinuationHeader = () => {
+    drawReportBackground();
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(9);
+    setColor("text", COLORS.navy);
+    doc.text(SCHOOL.name.toUpperCase(), margin, 13);
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(7.5);
+    setColor("text", COLORS.muted);
+    doc.text(
+      `EIIN ${SCHOOL.eiin}  ·  Admission Application  ·  ${clean(data.studentName)}`,
+      margin,
+      17.5
+    );
+    setColor("draw", COLORS.border);
+    doc.setLineWidth(0.25);
+    doc.line(margin, 20, pageWidth - margin, 20);
+    y = 26;
+  };
+
+  const addPageIfNeeded = (neededHeight: number) => {
+    if (y + neededHeight > pageHeight - 18) {
+      doc.addPage("a4", "portrait");
+      addContinuationHeader();
     }
   };
 
   /* ------------------------------------------------------------------------
-   * REPORT HEADER
+   * COVER HEADER
    * ---------------------------------------------------------------------- */
-  const logoBase64 = await urlToBase64(LOGO_URL);
-  let headerTextX = margin;
+  drawReportBackground();
+
+  setColor("fill", COLORS.navy);
+  doc.roundedRect(margin, 11, contentWidth, 39, 3, 3, "F");
+  setColor("fill", COLORS.emerald);
+  doc.roundedRect(margin, 47.2, contentWidth, 2.8, 1.2, 1.2, "F");
+
+  let headerTextX = margin + 7;
+  const logoBase64 = await urlToBase64(SCHOOL.logoUrl);
 
   if (logoBase64) {
     try {
       const dimensions = await getImageDimensions(logoBase64);
-      const maxLogoDimension = 20;
+      const maxLogoDimension = 27;
       const scale = Math.min(
         maxLogoDimension / dimensions.width,
         maxLogoDimension / dimensions.height
       );
-      const logoWidthMm = dimensions.width * scale;
-      const logoHeightMm = dimensions.height * scale;
-
+      const logoWidth = dimensions.width * scale;
+      const logoHeight = dimensions.height * scale;
       const optimizedLogo = await optimizeImageForPDF(
         logoBase64,
-        logoWidthMm,
-        logoHeightMm
+        logoWidth,
+        logoHeight
       );
 
+      setColor("fill", COLORS.white);
+      doc.circle(margin + 17.5, 30.5, 15.5, "F");
       doc.addImage(
         optimizedLogo.data,
         optimizedLogo.format,
-        margin,
-        y,
-        logoWidthMm,
-        logoHeightMm,
+        margin + 17.5 - logoWidth / 2,
+        30.5 - logoHeight / 2,
+        logoWidth,
+        logoHeight,
         undefined,
         "NONE"
       );
-      headerTextX = margin + maxLogoDimension + 5;
+      headerTextX = margin + 38;
     } catch (error) {
       console.warn("School logo could not be added to the PDF:", error);
     }
   }
 
   doc.setFont("helvetica", "bold");
-  doc.setFontSize(18);
-  doc.setTextColor(16, 185, 129);
-  doc.text("NETROKONA COLLECTORATE", headerTextX, y + 7);
+  doc.setFontSize(17);
+  setColor("text", COLORS.white);
+  doc.text("NETROKONA COLLECTORATE SCHOOL", headerTextX, 23);
 
   doc.setFont("helvetica", "normal");
-  doc.setFontSize(10);
-  doc.setTextColor(80, 80, 80);
-  doc.text("Laboratory School", headerTextX, y + 13);
-  doc.text("Barhatta Road, Netrokona", headerTextX, y + 18);
-
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(13);
-  doc.setTextColor(30, 30, 30);
-  doc.text("Student Admission Report", margin, y + 30);
-
-  y += 35;
-
-  /* ------------------------------------------------------------------------
-   * APPLICATION META & STATUS
-   * ---------------------------------------------------------------------- */
-  doc.setDrawColor(16, 185, 129);
-  doc.setLineWidth(0.5);
-  doc.line(margin, y, pageWidth - margin, y);
-  y += 5;
-
-  doc.setFont("helvetica", "normal");
-  doc.setFontSize(8);
-  doc.setTextColor(120, 120, 120);
-  doc.text(`Application ID: ${data._id}`, margin, y);
-  doc.text(`Submitted: ${formatDate(data.createdAt)}`, pageWidth - margin, y, {
-    align: "right",
+  doc.setFontSize(8.5);
+  doc.setTextColor(209, 250, 229);
+  doc.text(SCHOOL.tagline, headerTextX, 29, {
+    maxWidth: pageWidth - margin - headerTextX - 3,
   });
-  y += 8;
-
-  const statusText = (data.status || "pending").toUpperCase();
-  const statusColor: [number, number, number] =
-    data.status === "approved"
-      ? [16, 185, 129]
-      : data.status === "rejected"
-        ? [220, 38, 38]
-        : [217, 119, 6];
 
   doc.setFont("helvetica", "bold");
-  doc.setFontSize(9);
-  const badgeLabel = `Status: ${statusText}`;
-  const badgeWidth = doc.getTextWidth(badgeLabel) + 6;
-  doc.setFillColor(statusColor[0], statusColor[1], statusColor[2]);
-  doc.roundedRect(margin, y - 4, badgeWidth, 7, 1.5, 1.5, "F");
-  doc.setTextColor(255, 255, 255);
-  doc.text(badgeLabel, margin + badgeWidth / 2, y + 1, { align: "center" });
+  doc.setFontSize(8);
+  doc.setTextColor(253, 224, 171);
+  doc.text(
+    `${SCHOOL.motto}   ·   EIIN ${SCHOOL.eiin}   ·   EST. ${SCHOOL.established}   ·   ${SCHOOL.classes.toUpperCase()}`,
+    headerTextX,
+    36
+  );
+
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(7.5);
+  doc.setTextColor(226, 232, 240);
+  doc.text(
+    "Old Collectorate Premises, Moktarpur, Netrokona Sadar (Ward No. 07)",
+    headerTextX,
+    42
+  );
+  doc.text(`${SCHOOL.phone}  ·  ${SCHOOL.email}`, headerTextX, 46.5);
+
+  y = 57;
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(16);
+  setColor("text", COLORS.navy);
+  doc.text("Student Admission Application", margin, y);
+
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(8.5);
+  setColor("text", COLORS.muted);
+  doc.text(
+    "Official application report generated from the school admission system.",
+    margin,
+    y + 5.5
+  );
   y += 12;
 
   /* ------------------------------------------------------------------------
-   * REPORT SECTION HELPERS
+   * APPLICATION SUMMARY
    * ---------------------------------------------------------------------- */
-  const addSection = (title: string): void => {
-    addPageIfNeeded(14);
-    doc.setFillColor(240, 253, 244);
-    doc.rect(margin, y, contentWidth, 8, "F");
+  const status = statusPresentation(data.status);
+  const summaryHeight = 25;
+
+  setColor("fill", COLORS.white);
+  setColor("draw", COLORS.border);
+  doc.setLineWidth(0.3);
+  doc.roundedRect(margin, y, contentWidth, summaryHeight, 2.5, 2.5, "FD");
+
+  const summaryItems = [
+    ["Application ID", clean(data._id)],
+    ["Submitted", formatDateTime(data.createdAt)],
+    ["Applying For", clean(data.classApplyingFor)],
+    ["Session", clean(data.session || data.academicYear)],
+  ] as const;
+  const summaryColumnWidth = contentWidth / summaryItems.length;
+
+  summaryItems.forEach(([label, value], index) => {
+    const x = margin + index * summaryColumnWidth + 4;
     doc.setFont("helvetica", "bold");
+    doc.setFontSize(6.8);
+    setColor("text", COLORS.faint);
+    doc.text(label.toUpperCase(), x, y + 6);
+
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(index === 0 ? 7.5 : 8.5);
+    setColor("text", COLORS.ink);
+    doc.text(
+      doc.splitTextToSize(value, summaryColumnWidth - 7),
+      x,
+      y + 11.5
+    );
+
+    if (index > 0) {
+      setColor("draw", COLORS.border);
+      doc.line(
+        margin + index * summaryColumnWidth,
+        y + 4,
+        margin + index * summaryColumnWidth,
+        y + summaryHeight - 4
+      );
+    }
+  });
+
+  const badgeLabel = `STATUS: ${status.label}`;
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(8);
+  const badgeWidth = doc.getTextWidth(badgeLabel) + 8;
+  setColor("fill", status.color);
+  doc.roundedRect(
+    pageWidth - margin - badgeWidth,
+    y + summaryHeight + 4,
+    badgeWidth,
+    7,
+    2,
+    2,
+    "F"
+  );
+  setColor("text", COLORS.white);
+  doc.text(badgeLabel, pageWidth - margin - badgeWidth / 2, y + summaryHeight + 8.7, {
+    align: "center",
+  });
+
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(8);
+  setColor("text", COLORS.muted);
+  doc.text(`Last updated: ${formatDateTime(data.updatedAt)}`, margin, y + summaryHeight + 8.7);
+  y += summaryHeight + 16;
+
+  /* ------------------------------------------------------------------------
+   * SECTION HELPERS
+   * ---------------------------------------------------------------------- */
+  const addSection = (number: string, title: string, subtitle: string) => {
+    addPageIfNeeded(18);
+    setColor("fill", COLORS.emeraldSoft);
+    doc.roundedRect(margin, y, contentWidth, 12, 2, 2, "F");
+    setColor("fill", COLORS.emerald);
+    doc.circle(margin + 7, y + 6, 4.2, "F");
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(8);
+    setColor("text", COLORS.white);
+    doc.text(number, margin + 7, y + 8.7, { align: "center" });
+
     doc.setFontSize(10.5);
-    doc.setTextColor(5, 150, 105);
-    doc.text(title, margin + 3, y + 5.5);
-    y += 11;
+    setColor("text", COLORS.emeraldDark);
+    doc.text(title.toUpperCase(), margin + 14, y + 5.5);
+
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(7.5);
+    setColor("text", COLORS.muted);
+    doc.text(subtitle, margin + 14, y + 9.7);
+    y += 16;
+  };
+
+  const fieldHeight = (value: string, width: number) => {
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(9.3);
+    return 8 + doc.splitTextToSize(clean(value), width).length * 4.3;
+  };
+
+  const drawField = (
+    label: string,
+    value: string,
+    x: number,
+    fieldY: number,
+    width: number
+  ) => {
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(6.8);
+    setColor("text", COLORS.faint);
+    doc.text(label.toUpperCase(), x, fieldY);
+
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(9.3);
+    setColor("text", COLORS.ink);
+    doc.text(doc.splitTextToSize(clean(value), width), x, fieldY + 4.5);
+
+    setColor("draw", COLORS.border);
+    doc.setLineWidth(0.2);
+    const lineY = fieldY + fieldHeight(value, width) - 2;
+    doc.line(x, lineY, x + width, lineY);
   };
 
   const addTwoCol = (
@@ -551,163 +722,295 @@ export async function generateAdmissionPDF(
     value1: string,
     label2: string,
     value2: string
-  ): void => {
-    addPageIfNeeded(10);
-    const columnWidth = (contentWidth - 4) / 2;
-
-    doc.setFont("helvetica", "normal");
-    doc.setFontSize(7.5);
-    doc.setTextColor(120, 120, 120);
-    doc.text(label1.toUpperCase(), margin, y);
-
-    doc.setFont("helvetica", "bold");
-    doc.setFontSize(9.5);
-    doc.setTextColor(30, 30, 30);
-    const lines1 = doc.splitTextToSize(value1 || "—", columnWidth);
-    doc.text(lines1, margin, y + 4);
-
-    doc.setFont("helvetica", "normal");
-    doc.setFontSize(7.5);
-    doc.setTextColor(120, 120, 120);
-    doc.text(label2.toUpperCase(), margin + columnWidth + 4, y);
-
-    doc.setFont("helvetica", "bold");
-    doc.setFontSize(9.5);
-    doc.setTextColor(30, 30, 30);
-    const lines2 = doc.splitTextToSize(value2 || "—", columnWidth);
-    doc.text(lines2, margin + columnWidth + 4, y + 4);
-
-    const maxLines = Math.max(lines1.length, lines2.length);
-    y += 4 + maxLines * 4.2 + 4;
+  ) => {
+    const gap = 8;
+    const columnWidth = (contentWidth - gap) / 2;
+    const height = Math.max(
+      fieldHeight(value1, columnWidth),
+      fieldHeight(value2, columnWidth)
+    );
+    addPageIfNeeded(height + 3);
+    drawField(label1, value1, margin, y, columnWidth);
+    drawField(label2, value2, margin + columnWidth + gap, y, columnWidth);
+    y += height + 3;
   };
 
-  const addOneCol = (label: string, value: string): void => {
-    addPageIfNeeded(10);
-    doc.setFont("helvetica", "normal");
-    doc.setFontSize(7.5);
-    doc.setTextColor(120, 120, 120);
-    doc.text(label.toUpperCase(), margin, y);
-
-    doc.setFont("helvetica", "bold");
-    doc.setFontSize(9.5);
-    doc.setTextColor(30, 30, 30);
-    const lines = doc.splitTextToSize(value || "—", contentWidth);
-    doc.text(lines, margin, y + 4);
-    y += 4 + lines.length * 4.2 + 4;
+  const addOneCol = (label: string, value: string) => {
+    const height = fieldHeight(value, contentWidth);
+    addPageIfNeeded(height + 3);
+    drawField(label, value, margin, y, contentWidth);
+    y += height + 3;
   };
 
   /* ------------------------------------------------------------------------
-   * STUDENT AND FAMILY INFORMATION
+   * APPLICATION DETAILS
    * ---------------------------------------------------------------------- */
-  addSection("STUDENT INFORMATION");
-  addTwoCol(
-    "Full Name",
-    data.studentName,
-    "Date of Birth",
-    formatDate(data.birthDate)
-  );
-  addTwoCol(
-    "Blood Group",
-    data.bloodGroup || "—",
-    "Applying For",
-    data.classApplyingFor || "—"
-  );
+  addSection("1", "Student Information", "Personal details of the applicant");
+  addTwoCol("Full Name", data.studentName, "Date of Birth", formatDate(data.birthDate));
+  addTwoCol("Age", calculateAge(data.birthDate), "Blood Group", data.bloodGroup);
+  if (data.gender || data.religion) {
+    addTwoCol("Gender", clean(data.gender), "Religion", clean(data.religion));
+  }
+  if (data.nationality) {
+    addOneCol("Nationality", data.nationality);
+  }
 
-  addSection("PARENT / GUARDIAN");
-  addTwoCol(
-    "Father's Name",
-    data.fatherName,
-    "Mother's Name",
-    data.motherName
-  );
+  addSection("2", "Parent / Guardian", "Family and guardian information");
+  addTwoCol("Father's Name", data.fatherName, "Mother's Name", data.motherName);
+  if (data.guardianName || data.guardianOccupation) {
+    addTwoCol(
+      "Guardian Name",
+      clean(data.guardianName),
+      "Guardian Occupation",
+      clean(data.guardianOccupation)
+    );
+  }
 
-  addSection("ACADEMIC INFORMATION");
+  addSection("3", "Academic Information", "Class and previous education");
   addTwoCol(
-    "Applying For",
+    "Class Applying For",
     data.classApplyingFor,
     "Previous Class",
-    data.previousClass || "—"
+    data.previousClass
   );
+  if (data.previousSchool || data.group) {
+    addTwoCol(
+      "Previous School",
+      clean(data.previousSchool),
+      "Group",
+      clean(data.group)
+    );
+  }
+  if (data.shift || data.section || data.roll) {
+    addTwoCol(
+      "Shift / Section",
+      [data.shift, data.section].filter(Boolean).join(" / ") || "—",
+      "Roll",
+      clean(data.roll)
+    );
+  }
 
-  addSection("CONTACT & ADDRESS");
-  addTwoCol("Phone", data.phone, "Email", data.email || "—");
-  addOneCol("Current Address", data.currentAddress || "—");
-  addOneCol("Permanent Address", data.permanentAddress || "—");
+  addSection("4", "Contact & Address", "How the school can contact the family");
+  addTwoCol("Phone", data.phone, "Email", data.email);
+  if (data.guardianPhone || data.guardianEmail) {
+    addTwoCol(
+      "Guardian Phone",
+      clean(data.guardianPhone),
+      "Guardian Email",
+      clean(data.guardianEmail)
+    );
+  }
+  addOneCol("Current Address", data.currentAddress);
+  addOneCol("Permanent Address", data.permanentAddress);
+  if (data.notes) {
+    addOneCol("Additional Notes", data.notes);
+  }
 
   /* ------------------------------------------------------------------------
-   * DOCUMENT IMAGES
-   * Each supplied document URL gets its own A4 page. The image fills the
-   * available area (preserving aspect ratio, no cropping) and is rendered
-   * at ~200 DPI with adaptive sharpening.
+   * DOCUMENT CHECKLIST
    * ---------------------------------------------------------------------- */
-  const documents: Array<{ label: string; url?: string }> = [
-    { label: "Birth Certificate", url: data.birthCertificateImage },
+  const documentDefinitions = [
+    {
+      label: "Birth Certificate",
+      description: "Student birth certificate copy",
+      url: data.birthCertificateImage,
+    },
     {
       label: "Previous School Certificate",
+      description: "Certificate or testimonial from the previous school",
       url: data.previousSchoolCertificateImage,
     },
-    { label: "Passport Size Photo", url: data.passportPhotosImage },
-    { label: "Parent's NID Copy", url: data.parentNidImage },
+    {
+      label: "Passport Size Photo",
+      description: "Recent passport-size photograph",
+      url: data.passportPhotosImage,
+    },
+    {
+      label: "Parent's NID Copy",
+      description: "National identity card copy of a parent or guardian",
+      url: data.parentNidImage,
+    },
   ];
 
-  const loadedDocuments = await Promise.all(
-    documents.map(async (item) => {
-      if (!item.url) return { ...item, base64: null as string | null };
-      try {
-        const rawBase64 = await urlToBase64(item.url);
-        if (!rawBase64) return { ...item, base64: null as string | null };
-        return { ...item, base64: rawBase64 };
-      } catch (error) {
-        console.error(`Failed to prepare ${item.label}:`, error);
-        return { ...item, base64: null as string | null };
-      }
-    })
+  const loadedDocuments: DocumentItem[] = await Promise.all(
+    documentDefinitions.map(async (item) => ({
+      ...item,
+      base64: item.url ? await urlToBase64(item.url) : null,
+    }))
   );
 
+  addSection("5", "Document Checklist", "Uploaded documents included with this application");
+
+  loadedDocuments.forEach((item) => {
+    addPageIfNeeded(13);
+    const supplied = Boolean(item.url);
+    const included = Boolean(item.base64);
+
+    setColor("fill", COLORS.white);
+    setColor("draw", COLORS.border);
+    doc.roundedRect(margin, y, contentWidth, 11, 2, 2, "FD");
+
+    setColor("fill", included ? COLORS.emerald : supplied ? COLORS.amber : COLORS.faint);
+    doc.circle(margin + 6, y + 5.5, 3.4, "F");
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(7);
+    setColor("text", COLORS.white);
+    doc.text(included ? "OK" : supplied ? "!" : "-", margin + 6, y + 7.8, {
+      align: "center",
+    });
+
+    doc.setFontSize(9);
+    setColor("text", COLORS.ink);
+    doc.text(item.label, margin + 13, y + 5);
+
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(7.5);
+    setColor("text", COLORS.muted);
+    doc.text(item.description, margin + 13, y + 9);
+
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(7.5);
+    setColor("text", included ? COLORS.emeraldDark : supplied ? COLORS.amber : COLORS.faint);
+    doc.text(
+      included ? "INCLUDED" : supplied ? "COULD NOT LOAD" : "NOT SUPPLIED",
+      pageWidth - margin - 4,
+      y + 7,
+      { align: "right" }
+    );
+    y += 13.5;
+  });
+
+  /* ------------------------------------------------------------------------
+   * DECLARATION AND SIGNATURES
+   * ---------------------------------------------------------------------- */
+  addSection("6", "Declaration & Office Use", "Guardian declaration and school verification");
+
+  addPageIfNeeded(25);
+  setColor("fill", COLORS.goldSoft);
+  setColor("draw", COLORS.gold);
+  doc.roundedRect(margin, y, contentWidth, 21, 2.5, 2.5, "FD");
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(8.5);
+  setColor("text", COLORS.ink);
+  doc.text(
+    doc.splitTextToSize(
+      "I declare that the information provided in this admission application is true and complete to the best of my knowledge. I understand that admission is subject to verification of the submitted information and documents by Netrokona Collectorate School.",
+      contentWidth - 8
+    ),
+    margin + 4,
+    y + 6
+  );
+  y += 27;
+
+  addPageIfNeeded(28);
+  const signatureWidth = (contentWidth - 12) / 3;
+  const signatures = [
+    "Guardian Signature",
+    "Checked By",
+    "Principal / Authorized Officer",
+  ];
+
+  signatures.forEach((label, index) => {
+    const x = margin + index * (signatureWidth + 6);
+    setColor("draw", COLORS.muted);
+    doc.setLineWidth(0.3);
+    doc.line(x, y + 13, x + signatureWidth, y + 13);
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(7.5);
+    setColor("text", COLORS.muted);
+    doc.text(label, x + signatureWidth / 2, y + 18, { align: "center" });
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(7);
+    doc.text("Date: ________________", x + signatureWidth / 2, y + 23, {
+      align: "center",
+    });
+  });
+  y += 29;
+
+  addPageIfNeeded(18);
+  setColor("fill", COLORS.navy);
+  doc.roundedRect(margin, y, contentWidth, 15, 2.5, 2.5, "F");
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(8.5);
+  setColor("text", COLORS.white);
+  doc.text(SCHOOL.name, margin + 5, y + 6);
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(7.5);
+  doc.setTextColor(226, 232, 240);
+  doc.text(
+    `${SCHOOL.address}  ·  ${SCHOOL.phone}`,
+    margin + 5,
+    y + 11,
+    { maxWidth: contentWidth - 10 }
+  );
+  y += 20;
+
+  /* ------------------------------------------------------------------------
+   * UPLOADED DOCUMENT PAGES
+   * ---------------------------------------------------------------------- */
   const documentsToRender = loadedDocuments.filter(
     (item) => item.url && item.base64
   );
 
-  if (documentsToRender.length === 0 && loadedDocuments.some((d) => d.url)) {
-    console.warn(
-      "[admission-pdf] Some document URLs were provided but none could be fetched."
-    );
-  }
-
-  for (const item of documentsToRender) {
+  for (const [index, item] of documentsToRender.entries()) {
     doc.addPage("a4", "portrait");
+    setColor("fill", COLORS.white);
+    doc.rect(0, 0, pageWidth, pageHeight, "F");
+    setColor("fill", COLORS.navyDeep);
+    doc.rect(0, 0, pageWidth, 4, "F");
+    setColor("fill", COLORS.gold);
+    doc.rect(0, 4, pageWidth, 1.2, "F");
 
-    const documentPageMargin = DOCUMENT_PAGE_MARGIN_MM;
-    const headingY = documentPageMargin + 4;
-    const imageX = documentPageMargin;
-    const imageY = documentPageMargin + DOCUMENT_HEADER_HEIGHT_MM;
-    const availableWidth = pageWidth - documentPageMargin * 2;
+    const documentMargin = DOCUMENT_PAGE_MARGIN_MM;
+    const headingY = documentMargin + 5;
+    const imageX = documentMargin;
+    const imageY = documentMargin + DOCUMENT_HEADER_HEIGHT_MM;
+    const availableWidth = pageWidth - documentMargin * 2;
     const availableHeight = pageHeight - imageY - DOCUMENT_FOOTER_RESERVE_MM;
 
     doc.setFont("helvetica", "bold");
-    doc.setFontSize(12);
-    doc.setTextColor(30, 30, 30);
-    doc.text(`Uploaded Document: ${item.label}`, imageX, headingY);
+    doc.setFontSize(8);
+    setColor("text", COLORS.emeraldDark);
+    doc.text(
+      `${SCHOOL.name.toUpperCase()}  ·  EIIN ${SCHOOL.eiin}`,
+      imageX,
+      headingY
+    );
+
+    doc.setFontSize(13);
+    setColor("text", COLORS.navy);
+    doc.text(`Uploaded Document ${index + 1}: ${item.label}`, imageX, headingY + 7);
 
     doc.setFont("helvetica", "normal");
     doc.setFontSize(8.5);
-    doc.setTextColor(120, 120, 120);
-    doc.text(`Student: ${data.studentName || "—"}`, imageX, headingY + 6);
+    setColor("text", COLORS.muted);
+    doc.text(
+      `Student: ${clean(data.studentName)}   ·   Class: ${clean(data.classApplyingFor)}   ·   Application ID: ${clean(data._id)}`,
+      imageX,
+      headingY + 13
+    );
+
+    setColor("draw", COLORS.border);
+    doc.roundedRect(
+      imageX,
+      imageY - 2,
+      availableWidth,
+      availableHeight + 4,
+      2,
+      2,
+      "D"
+    );
 
     try {
       const dimensions = await getImageDimensions(item.base64 as string);
-
-      // Fill the page as much as possible while preserving aspect ratio.
       const { widthMm, heightMm } = computeDrawSizeMm(
         dimensions.width,
         dimensions.height,
-        availableWidth,
+        availableWidth - 4,
         availableHeight
       );
-
       const drawX = imageX + (availableWidth - widthMm) / 2;
       const drawY = imageY + (availableHeight - heightMm) / 2;
-
       const optimized = await optimizeImageForPDF(
         item.base64 as string,
         widthMm,
@@ -728,7 +1031,7 @@ export async function generateAdmissionPDF(
       console.error(`Could not render ${item.label}:`, error);
       doc.setFont("helvetica", "normal");
       doc.setFontSize(12);
-      doc.setTextColor(150, 150, 150);
+      setColor("text", COLORS.faint);
       doc.text(
         "Image could not be rendered.",
         pageWidth / 2,
@@ -739,19 +1042,29 @@ export async function generateAdmissionPDF(
   }
 
   /* ------------------------------------------------------------------------
-   * FOOTERS AND PAGE NUMBERS
+   * FOOTERS
    * ---------------------------------------------------------------------- */
-  addPageFooters(doc, pageWidth, pageHeight, margin);
+  const pageCount = doc.getNumberOfPages();
+  for (let page = 1; page <= pageCount; page += 1) {
+    doc.setPage(page);
+    setColor("draw", COLORS.border);
+    doc.setLineWidth(0.25);
+    doc.line(margin, pageHeight - 12, pageWidth - margin, pageHeight - 12);
 
-  /* ------------------------------------------------------------------------
-   * SAVE PDF
-   * ---------------------------------------------------------------------- */
-  const safeName =
-    (data.studentName || "student")
-      .trim()
-      .replace(/[^a-zA-Z0-9]+/g, "_")
-      .replace(/^_+|_+$/g, "") || "student";
-  const safeId = (data._id || "application").slice(-6);
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(7.5);
+    setColor("text", COLORS.muted);
+    doc.text(
+      `© ${new Date().getFullYear()} ${SCHOOL.name}  ·  EIIN ${SCHOOL.eiin}`,
+      margin,
+      pageHeight - 7
+    );
+    doc.text(`Page ${page} of ${pageCount}`, pageWidth - margin, pageHeight - 7, {
+      align: "right",
+    });
+  }
 
-  doc.save(`admission-${safeName}-${safeId}.pdf`);
+  const safeName = safeFilePart(data.studentName || "student", "student");
+  const safeId = safeFilePart((data._id || "application").slice(-6), "application");
+  doc.save(`NCS-Admission-${safeName}-${safeId}.pdf`);
 }
