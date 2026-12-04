@@ -366,7 +366,7 @@ export default function TeachersPage() {
   const handleShare = async (t: any, e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    const slug = t.slug || slugify(t.name);
+    const slug = t._id || t.slug || slugify(t.name);
     const url = `${window.location.origin}/teachers/${slug}`;
     try {
       if (typeof navigator !== "undefined" && (navigator as any).share) {
@@ -549,7 +549,7 @@ export default function TeachersPage() {
                   ROLE_META[leader.role] || ROLE_META["teacher"];
                 const RoleIcon = meta.icon;
                 const isPrincipal = leader.role === "principal";
-                const slug = leader.slug || slugify(leader.name);
+                const slug = leader._id || leader.slug || slugify(leader.name);
                 const quote = leader.message || leader.bio;
 
                 return (
@@ -1112,7 +1112,7 @@ export default function TeachersPage() {
               {displayTeachers.map((t, i) => {
                 const meta = ROLE_META[t.role] || ROLE_META["teacher"];
                 const RoleIcon = meta.icon;
-                const slug = t.slug || slugify(t.name);
+                const slug = t._id || t.slug || slugify(t.name);
                 const isBookmarked = bookmarks.has(t._id);
 
                 return (

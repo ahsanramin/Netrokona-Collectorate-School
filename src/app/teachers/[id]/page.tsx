@@ -64,7 +64,7 @@ export default function TeacherDetailPage() {
           const listRes = await api.get<any>("/api/teachers");
           const allTeachers = extractArray<any>(listRes);
           
-          const matched = allTeachers.find((t) => (t.slug || slugify(t.name)) === id);
+          const matched = allTeachers.find((t) => t._id === id || (t.slug || slugify(t.name)) === decodeURIComponent(id));
           
           if (matched) {
             const detailRes = await api.get<any>(`/api/teachers/${matched._id}`);
@@ -380,7 +380,7 @@ export default function TeacherDetailPage() {
                 </h3>
                 <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
                   {relatedTeachers.map((rt) => (
-                    <Link key={rt._id} href={`/teachers/${rt.slug || slugify(rt.name)}`} className="group block">
+                    <Link key={rt._id} href={`/teachers/${rt._id || rt.slug || slugify(rt.name)}`} className="group block">
                       <div className="teacher-card-premium relative p-5 rounded-[2rem] bg-[var(--card)]/60 backdrop-blur-md border border-[var(--border)] hover:border-brand-500/40 hover:shadow-xl transition-all duration-300 h-full flex flex-col items-center text-center">
                         <div className="relative w-20 h-20 rounded-full overflow-hidden mb-4 ring-2 ring-[var(--border)] group-hover:ring-brand-500/50 transition-all">
                           {rt.image ? (
