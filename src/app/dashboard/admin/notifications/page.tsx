@@ -954,7 +954,7 @@ export default function AdminNotifications() {
 
         {/* Filter pills */}
         <div className="flex items-center justify-between gap-3 flex-wrap">
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 -mx-1 px-1 scrollbar-thin">
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 -mx-1 px-1">
             <button
               onClick={() => setFilterTab("all")}
               className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px] font-bold tracking-tight whitespace-nowrap transition-all duration-300 border ${
@@ -1277,7 +1277,7 @@ export default function AdminNotifications() {
         className="max-w-2xl"
       >
         {previewTarget && (
-          <div className="space-y-5 max-h-[80vh] overflow-y-auto px-1 pb-4 scrollbar-thin">
+          <div className="space-y-5 px-1 pb-4">
             {/* Hero band */}
             <div className={`relative p-6 rounded-[1.5rem] border overflow-hidden ${
               !previewTarget.read

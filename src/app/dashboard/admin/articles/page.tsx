@@ -945,7 +945,7 @@ export default function AdminArticles() {
 
         {/* ROW 2 — category pills + counts */}
         <div className="flex items-center justify-between gap-3 flex-wrap">
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 -mx-1 px-1 scrollbar-thin">
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 -mx-1 px-1">
             <FilterPill
               label={`All${stats.total ? ` · ${stats.total}` : ""}`}
               active={activeCategory === "All"}
@@ -1104,7 +1104,7 @@ export default function AdminArticles() {
         title={editingId ? "Edit Article" : "Write Article"}
         className="max-w-4xl"
       >
-        <div className="space-y-5 max-h-[80vh] overflow-y-auto px-1 pb-4 scrollbar-thin">
+        <div className="space-y-5 px-1 pb-4">
           {/* Tabs */}
           <div className="inline-flex items-center rounded-xl border border-[var(--border)] bg-[var(--bg-soft)]/70 p-1 h-11">
             <button
@@ -1426,7 +1426,7 @@ export default function AdminArticles() {
         className="max-w-4xl"
       >
         {previewTarget && (
-          <div className="space-y-5 max-h-[80vh] overflow-y-auto px-1 pb-4 scrollbar-thin">
+          <div className="space-y-5 px-1 pb-4">
             {/* Cover */}
             <div className="relative aspect-[21/9] rounded-2xl overflow-hidden border border-[var(--border)]">
               <img

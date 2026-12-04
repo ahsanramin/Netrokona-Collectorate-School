@@ -722,7 +722,7 @@ export default function AdminAchievementsPage() {
 
         {/* ROW 2 — category pills + counts */}
         <div className="flex items-center justify-between gap-3 flex-wrap">
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 -mx-1 px-1 scrollbar-thin">
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 -mx-1 px-1">
             <FilterPill
               label="All"
               active={activeCategory === "All"}
@@ -866,7 +866,7 @@ export default function AdminAchievementsPage() {
         title={editingId ? "Edit Achievement" : "Add Achievement"}
         className="max-w-2xl"
       >
-        <div className="space-y-5 max-h-[75vh] overflow-y-auto px-1 pb-4 scrollbar-thin">
+        <div className="space-y-5 px-1 pb-4">
           {/* Title */}
           <div className="space-y-2">
             <label className="text-[10px] font-black uppercase tracking-[0.16em] text-[var(--fg-muted)] ml-1">

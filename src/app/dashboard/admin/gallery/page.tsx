@@ -1187,7 +1187,7 @@ export default function AdminGallery() {
         title="Upload Gallery Image"
         className="max-w-lg"
       >
-        <div className="space-y-5 max-h-[75vh] overflow-y-auto px-1 pb-4 scrollbar-thin">
+        <div className="space-y-5 px-1 pb-4 scrollbar-thin">
           {/* Image uploader */}
           <div className="space-y-2">
             <label className="text-[10px] font-black uppercase tracking-[0.16em] text-[var(--fg-muted)] ml-1">
@@ -1346,11 +1346,11 @@ export default function AdminGallery() {
           </div>
 
           {/* Footer */}
-          <div className="flex gap-3 pt-4 border-t border-[var(--border)]">
+          <div className="sticky bottom-0 flex gap-3 pt-4 pb-1 border-t border-[var(--border)] bg-[var(--card)]/95 backdrop-blur-xl">
             <Button
               variant="outline"
               onClick={closeDialog}
-              disabled={saving || uploading}
+              disabled={saving}
               className="flex-1 h-12 rounded-xl font-bold"
             >
               Cancel

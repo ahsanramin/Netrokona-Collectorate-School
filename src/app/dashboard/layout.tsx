@@ -485,7 +485,7 @@ export default function DashboardLayout({
           {/* ============================================================
            *  SCROLLABLE NAV
            *  ============================================================ */}
-          <div className="flex-1 overflow-y-auto p-3 sm:p-4 scrollbar-thin">
+          <div className="flex-1 overflow-y-auto p-3 sm:p-4">
 
             {/* ------ User Profile Card ------ */}
             <div

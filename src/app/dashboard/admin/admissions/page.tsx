@@ -1255,7 +1255,7 @@ export default function AdminAdmissions() {
         className="max-w-4xl"
       >
         {previewTarget && (
-          <div className="space-y-5 max-h-[80vh] overflow-y-auto px-1 pb-4 scrollbar-thin">
+          <div className="space-y-5 px-1 pb-4 scrollbar-thin">
             {/* Header row */}
             <div className="flex items-start justify-between gap-4 flex-wrap">
               <div>

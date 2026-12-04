@@ -1189,7 +1189,7 @@ export default function AdminEvents() {
 
         {/* ROW 2 */}
         <div className="flex items-center justify-between gap-3 flex-wrap">
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 -mx-1 px-1 scrollbar-thin">
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 -mx-1 px-1">
             {(["all", "upcoming", "today", "past"] as const).map((tab) => {
               const active = statusTab === tab;
               const s = tab !== "all" ? STATUS_STYLES[tab] : null;
@@ -1412,7 +1412,7 @@ export default function AdminEvents() {
         title={editingId ? "Edit Event" : "Create New Event"}
         className="max-w-3xl"
       >
-        <div className="space-y-5 max-h-[80vh] overflow-y-auto px-1 pb-4 scrollbar-thin">
+        <div className="space-y-5 px-1 pb-4">
           {/* Title */}
           <div className="space-y-2">
             <div className="flex items-center justify-between ml-1">
@@ -1713,7 +1713,7 @@ export default function AdminEvents() {
         className="max-w-3xl"
       >
         {previewTarget && (
-          <div className="space-y-5 max-h-[80vh] overflow-y-auto px-1 pb-4 scrollbar-thin">
+          <div className="space-y-5 px-1 pb-4">
             {/* Cover */}
             <div className="relative aspect-[21/9] rounded-2xl overflow-hidden border border-[var(--border)]">
               <img

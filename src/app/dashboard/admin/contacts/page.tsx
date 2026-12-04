@@ -1013,7 +1013,7 @@ export default function AdminContacts() {
 
         {/* Status pills + counts */}
         <div className="flex items-center justify-between gap-3 flex-wrap">
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 -mx-1 px-1 scrollbar-thin">
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 -mx-1 px-1">
             {(["all", "new", "read", "replied", "archived"] as const).map((tab) => {
               const active = filter === tab;
               const s = tab !== "all" ? STATUS_STYLES[tab] : null;
@@ -1313,7 +1313,7 @@ export default function AdminContacts() {
         className="max-w-3xl"
       >
         {previewTarget && (
-          <div className="space-y-5 max-h-[80vh] overflow-y-auto px-1 pb-4 scrollbar-thin">
+          <div className="space-y-5 px-1 pb-4">
             {/* Header */}
             <div className="flex items-start gap-4">
               <div className="relative shrink-0">

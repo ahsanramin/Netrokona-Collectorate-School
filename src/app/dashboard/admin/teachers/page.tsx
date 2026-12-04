@@ -1298,7 +1298,7 @@ export default function AdminTeachers() {
         title={editing ? "Edit Faculty Member" : "Register New Faculty"}
         className="max-w-3xl"
       >
-        <div className="space-y-8 max-h-[75vh] overflow-y-auto px-2 pb-6 scrollbar-thin">
+        <div className="space-y-8 px-2 pb-6">
           {/* Photo Upload */}
           <div className="space-y-3">
             <label className="text-[11px] font-black uppercase tracking-[0.16em] text-[var(--fg-muted)] ml-1">

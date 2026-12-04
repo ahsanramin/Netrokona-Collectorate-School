@@ -1166,7 +1166,7 @@ export default function AdminGoverningBody() {
         title={editingId ? "Edit Governing Body Member" : "Add Governing Body Member"}
         className="max-w-2xl"
       >
-        <div className="space-y-5 max-h-[80vh] overflow-y-auto px-1 pb-4 scrollbar-thin">
+        <div className="space-y-5 px-1 pb-4 scrollbar-thin">
           {/* Name + Position */}
           <div className="grid sm:grid-cols-2 gap-4">
             <div className="space-y-2">
@@ -1458,7 +1458,7 @@ export default function AdminGoverningBody() {
         className="max-w-2xl"
       >
         {previewTarget && (
-          <div className="space-y-5 max-h-[80vh] overflow-y-auto px-1 pb-4 scrollbar-thin">
+          <div className="space-y-5 px-1 pb-4 scrollbar-thin">
             {/* Hero */}
             <div className={`relative p-6 rounded-[1.5rem] border overflow-hidden ${
               previewTarget.isChairman

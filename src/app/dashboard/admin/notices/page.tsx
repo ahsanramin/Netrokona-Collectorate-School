@@ -1034,7 +1034,7 @@ export default function AdminNotices() {
 
         {/* ROW 2 */}
         <div className="flex items-center justify-between gap-3 flex-wrap">
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 -mx-1 px-1 scrollbar-thin">
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 -mx-1 px-1">
             <FilterPill
               label="All"
               active={filterTab === "all"}
@@ -1260,7 +1260,7 @@ export default function AdminNotices() {
         title={editingId ? "Edit Notice" : "Publish New Notice"}
         className="max-w-3xl"
       >
-        <div className="space-y-5 max-h-[80vh] overflow-y-auto px-1 pb-4 scrollbar-thin">
+        <div className="space-y-5 px-1 pb-4">
           {/* Title */}
           <div className="space-y-2">
             <div className="flex items-center justify-between ml-1">
@@ -1472,7 +1472,7 @@ export default function AdminNotices() {
         className="max-w-3xl"
       >
         {previewTarget && (
-          <div className="space-y-5 max-h-[80vh] overflow-y-auto px-1 pb-4 scrollbar-thin">
+          <div className="space-y-5 px-1 pb-4">
             {/* Hero band */}
             <div className={`relative p-6 rounded-[1.5rem] border overflow-hidden ${
               previewTarget.featured
