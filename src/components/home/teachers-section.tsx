@@ -291,7 +291,7 @@ export function TeachersSection({
   contactHref = "/contact",
   initialVisible = 0,
   showControls = true,
-  showStats = true,
+  showStats: _showStats = true,
   showValues = true,
 }: TeachersSectionProps) {
   const reduceMotion = useReducedMotion();
@@ -443,40 +443,6 @@ export function TeachersSection({
     };
   }, [selectedTeacher]);
 
-  const stats = [
-    {
-      label: "Faculty Listed",
-      value: String(allTeachers.length),
-      detail: `Official school strength: ${SCHOOL.officialTeachers} teachers`,
-      icon: Users,
-      accent: "text-blue-600 dark:text-blue-300",
-      background: "bg-blue-500/10",
-    },
-    {
-      label: "Subject Areas",
-      value: String(subjects.length),
-      detail: "Represented in the current faculty directory",
-      icon: BookOpen,
-      accent: "text-[#0E7C66] dark:text-emerald-300",
-      background: "bg-[#0E7C66]/10",
-    },
-    {
-      label: "School Leadership",
-      value: String(leadershipCount),
-      detail: "Principal and vice-principal profiles listed",
-      icon: Crown,
-      accent: "text-[#A98714] dark:text-[#EED47F]",
-      background: "bg-[#C9A227]/12",
-    },
-    {
-      label: "Students Guided",
-      value: SCHOOL.students,
-      detail: "Learners across Classes 6 to 10",
-      icon: GraduationCap,
-      accent: "text-violet-600 dark:text-violet-300",
-      background: "bg-violet-500/10",
-    },
-  ];
 
   return (
     <section
@@ -587,44 +553,6 @@ export function TeachersSection({
           </motion.div>
         </div>
 
-        {/* Faculty statistics */}
-        {showStats ? (
-          <div className="mb-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            {stats.map((stat, index) => {
-              const Icon = stat.icon;
-              return (
-                <motion.article
-                  key={stat.label}
-                  initial={reduceMotion ? false : { opacity: 0, y: 26 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-50px" }}
-                  transition={{
-                    duration: 0.58,
-                    delay: index * 0.08,
-                    ease: EASE,
-                  }}
-                  className="group relative overflow-hidden rounded-[1.75rem] border border-[var(--border)] bg-[var(--card)]/70 p-6 shadow-lg shadow-black/[0.03] backdrop-blur-xl transition duration-500 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-black/[0.07]"
-                >
-                  <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#C9A227]/65 to-transparent opacity-0 transition group-hover:opacity-100" />
-                  <div
-                    className={`relative mb-5 flex h-14 w-14 items-center justify-center rounded-2xl ${stat.background} ${stat.accent} transition duration-500 group-hover:-rotate-3 group-hover:scale-110`}
-                  >
-                    <Icon className="h-7 w-7" strokeWidth={2.25} />
-                  </div>
-                  <p className="relative text-3xl font-black tracking-tight text-[var(--fg)]">
-                    {stat.value}
-                  </p>
-                  <h3 className="relative mt-2 text-sm font-black uppercase tracking-[0.14em] text-[var(--fg)]">
-                    {stat.label}
-                  </h3>
-                  <p className="relative mt-2.5 text-sm font-medium leading-7 text-[var(--fg-muted)]">
-                    {stat.detail}
-                  </p>
-                </motion.article>
-              );
-            })}
-          </div>
-        ) : null}
 
         {/* Search and filters */}
         {showControls && allTeachers.length > 0 ? (
