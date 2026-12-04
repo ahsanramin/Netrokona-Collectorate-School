@@ -843,7 +843,7 @@ export default function AchievementsPage() {
                 className="gradient-brand shadow-glow rounded-xl group/cta"
                 asChild
               >
-                <a href="/admissions">
+                <a href="/admission">
                   Apply for Admission
                   <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover/cta:translate-x-1" />
                 </a>

@@ -450,7 +450,7 @@ export default function AboutPage() {
             </div>
 
             <div className="mt-12 flex flex-wrap items-center gap-4">
-              <Link href="/admissions">
+              <Link href="/admission">
                 <Button
                   size="lg"
                   className="gradient-brand shadow-glow rounded-xl group/btn"
@@ -1177,7 +1177,7 @@ export default function AboutPage() {
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4">
-            <Link href="/admissions">
+            <Link href="/admission">
               <Button
                 size="lg"
                 className="gradient-brand shadow-glow rounded-xl group/cta"

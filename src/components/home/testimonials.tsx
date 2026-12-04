@@ -414,7 +414,7 @@ function Stars({
 export function Testimonials({
   testimonials,
   className = "",
-  admissionsHref = "/admissions",
+  admissionsHref = "/admission",
   contactHref = "/contact",
   initialVisible = 6,
   autoplayMs = 6500,

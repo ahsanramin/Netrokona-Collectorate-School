@@ -248,7 +248,7 @@ function Counter({
 export function Stats({
   data,
   className = "",
-  admissionsHref = "/admissions",
+  admissionsHref = "/admission",
   aboutHref = "/about",
   showCampusMetrics = true,
   showDetailPanel = true,

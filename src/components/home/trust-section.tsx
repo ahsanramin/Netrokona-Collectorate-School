@@ -451,7 +451,7 @@ function iconForReason(reason: NormalizedReason): LucideIcon {
 export function TrustSection({
   reasons,
   className = "",
-  admissionsHref = "/admissions",
+  admissionsHref = "/admission",
   aboutHref = "/about",
   contactHref = "/contact",
   initialVisible = 0,
