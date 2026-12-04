@@ -2,8 +2,8 @@
 
 /* ============================================================================
  * NETROKONA COLLECTORATE SCHOOL — HOMEPAGE GALLERY + NOTICE BOARD
- * Large slow one-by-one photo slideshow with a compact notice panel,
- * inspired by the reference layout supplied by the project owner.
+ * Large slow one-by-one slideshow using only photos uploaded
+ * from the admin dashboard.
  * Language: 100% English
  * ========================================================================== */
 
@@ -13,12 +13,10 @@ import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
-  CalendarDays,
   Camera,
   ChevronLeft,
   ChevronRight,
   ImageIcon,
-  Megaphone,
   Pause,
   Play,
   Sparkles,
@@ -36,104 +34,15 @@ export interface GalleryPreviewImage {
   createdAt?: string;
 }
 
-export interface GalleryPreviewNotice {
-  _id?: string;
-  id?: string;
-  title?: string;
-  category?: string;
-  featured?: boolean;
-  createdAt?: string | Date;
-  updatedAt?: string | Date;
-}
 
 export interface GalleryPreviewProps {
-  notices?: readonly GalleryPreviewNotice[] | null;
   autoplayMs?: number;
 }
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const DEFAULT_AUTOPLAY_MS = 6500;
 
-const FALLBACK_IMAGES: GalleryPreviewImage[] = [
-  {
-    _id: "fallback-club-inauguration",
-    title: "Club Inauguration Ceremony",
-    caption:
-      "Teachers and guests at the inauguration of the school science, language, debate and cultural clubs.",
-    category: "Events",
-    image:
-      "https://i.ibb.co.com/DH1WDMGb/netrokona-collectorate-school-photo-1.jpg",
-  },
-  {
-    _id: "fallback-club-group",
-    title: "Club Inauguration Group Photo",
-    caption:
-      "A memorable group photograph from the school club inauguration ceremony.",
-    category: "Events",
-    image:
-      "https://i.ibb.co.com/hRVHTmz4/netrokona-collectorate-school-photo-2.jpg",
-  },
-  {
-    _id: "fallback-classroom-address",
-    title: "Classroom Address to Students",
-    caption:
-      "Students listening attentively during an address in their classroom.",
-    category: "Classrooms",
-    image:
-      "https://i.ibb.co.com/4whst2tj/netrokona-collectorate-school-photo-3.jpg",
-  },
-  {
-    _id: "fallback-students-classroom",
-    title: "Students in the Classroom",
-    caption:
-      "Netrokona Collectorate School students gathered together in class.",
-    category: "Students",
-    image:
-      "https://i.ibb.co.com/yHwTZ7G/netrokona-collectorate-school-photo-4.jpg",
-  },
-  {
-    _id: "fallback-classroom-celebration",
-    title: "Classroom Celebration",
-    caption: "Teachers at a decorated classroom celebration.",
-    category: "Events",
-    image:
-      "https://i.ibb.co.com/84g82vs7/netrokona-collectorate-school-photo-5.jpg",
-  },
-  {
-    _id: "fallback-students-writing",
-    title: "Students Writing in Class",
-    caption: "Focused students completing their classwork.",
-    category: "Classrooms",
-    image:
-      "https://i.ibb.co.com/vv6M81Ts/netrokona-collectorate-school-photo-6.jpg",
-  },
-];
 
-const NOTICE_COLORS = [
-  "from-blue-600 to-blue-500 shadow-blue-500/30",
-  "from-emerald-600 to-emerald-500 shadow-emerald-500/30",
-  "from-orange-500 to-amber-500 shadow-orange-500/30",
-  "from-rose-600 to-rose-500 shadow-rose-500/30",
-  "from-violet-600 to-purple-500 shadow-violet-500/30",
-];
-
-function noticeDateParts(value?: string | Date) {
-  const date = value ? new Date(value) : null;
-  if (!date || Number.isNaN(date.getTime())) {
-    return { day: "--", month: "NEW", full: "School update" };
-  }
-  return {
-    day: date.toLocaleDateString("en-GB", { day: "2-digit" }),
-    month: date
-      .toLocaleDateString("en-GB", { month: "short" })
-      .toUpperCase(),
-    full: date.toLocaleDateString("en-GB", {
-      day: "2-digit",
-      month: "short",
-      year: "numeric",
-    }),
-  };
-}
 
 function Lightbox({
   images,
@@ -242,7 +151,6 @@ function Lightbox({
 }
 
 export function GalleryPreview({
-  notices = [],
   autoplayMs = DEFAULT_AUTOPLAY_MS,
 }: GalleryPreviewProps) {
   const reduceMotion = Boolean(useReducedMotion());
@@ -276,16 +184,9 @@ export function GalleryPreview({
     };
   }, []);
 
-  const images = useMemo(
-    () => (remoteImages.length > 0 ? remoteImages : FALLBACK_IMAGES),
-    [remoteImages],
-  );
+  const images = remoteImages;
   const safeCurrent = Math.min(current, Math.max(images.length - 1, 0));
   const active = images[safeCurrent];
-  const visibleNotices = useMemo(
-    () => [...(notices || [])].slice(0, 5),
-    [notices],
-  );
 
   const goTo = useCallback(
     (index: number) => {
@@ -366,10 +267,7 @@ export function GalleryPreview({
       <section className="relative overflow-hidden bg-[var(--bg)] py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 lg:px-8">
           <Skeleton className="mb-8 h-14 w-2/3 max-w-2xl rounded-2xl" />
-          <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(320px,1fr)]">
-            <Skeleton className="aspect-[16/10] rounded-[2rem]" />
-            <Skeleton className="min-h-[420px] rounded-[2rem]" />
-          </div>
+          <Skeleton className="aspect-[16/8] min-h-[430px] rounded-[2rem]" />
         </div>
       </section>
     );
@@ -410,8 +308,7 @@ export function GalleryPreview({
               Life at <span className="gradient-text">Netrokona Collectorate.</span>
             </h2>
             <p className="mt-4 text-base font-medium leading-relaxed text-[var(--fg-muted)] lg:text-lg">
-              Our campus moments now move slowly, one photograph at a time,
-              beside the latest school notices.
+              Our campus moments move slowly, one photograph at a time.
             </p>
           </motion.div>
 
@@ -424,7 +321,7 @@ export function GalleryPreview({
           </Link>
         </div>
 
-        <div className="grid items-stretch gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(330px,1fr)]">
+        <div>
           {/* Large slow slideshow */}
           <motion.div
             initial={{ opacity: 0, y: 28 }}
@@ -476,7 +373,7 @@ export function GalleryPreview({
                     src={active.image}
                     alt={active.title || "Netrokona Collectorate School gallery photo"}
                     fill
-                    sizes="(max-width: 1024px) 100vw, 66vw"
+                    sizes="100vw"
                     quality={92}
                     unoptimized
                     className="object-cover saturate-[1.06] contrast-[1.03]"
@@ -590,100 +487,6 @@ export function GalleryPreview({
             </div>
           </motion.div>
 
-          {/* Notice board panel */}
-          <motion.aside
-            initial={{ opacity: 0, y: 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.8, delay: 0.12, ease: EASE }}
-            className="flex min-h-[520px] flex-col overflow-hidden rounded-[2rem] border border-[var(--border)] bg-[var(--card)] shadow-2xl shadow-black/10 lg:min-h-[620px]"
-            aria-label="Latest school notices"
-          >
-            <div className="relative overflow-hidden bg-gradient-to-r from-[#123B7A] via-[#0B2F66] to-[#071F45] px-6 py-5 text-white">
-              <div className="absolute -right-10 -top-16 h-40 w-40 rounded-full bg-[#C9A227]/25 blur-3xl" />
-              <div className="relative flex items-center justify-between gap-4">
-                <h3 className="flex items-center gap-3 text-xl font-black tracking-tight">
-                  <span className="grid h-10 w-10 place-items-center rounded-xl bg-white/12 ring-1 ring-inset ring-white/15">
-                    <Megaphone className="h-5 w-5" />
-                  </span>
-                  Notice Board
-                  <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.9)]" />
-                </h3>
-                <Link
-                  href="/notices"
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white/12 px-3.5 py-2 text-xs font-black ring-1 ring-inset ring-white/15 transition hover:bg-white/20"
-                >
-                  View all
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
-              <div className="absolute inset-x-0 bottom-0 h-0.5 bg-gradient-to-r from-[#C9A227] via-emerald-400 to-transparent" />
-            </div>
-
-            <div className="flex flex-1 flex-col divide-y divide-[var(--border)]">
-              {visibleNotices.length > 0 ? (
-                visibleNotices.map((notice, index) => {
-                  const date = noticeDateParts(notice.createdAt || notice.updatedAt);
-                  const id = notice._id || notice.id;
-                  const href = id ? `/notices/${id}` : "/notices";
-                  return (
-                    <Link
-                      key={id || `${notice.title}-${index}`}
-                      href={href}
-                      className="group flex flex-1 items-center gap-4 px-5 py-4 transition hover:bg-[var(--bg-soft)] sm:px-6"
-                    >
-                      <span
-                        className={`grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-gradient-to-br text-center text-white shadow-lg ${NOTICE_COLORS[index % NOTICE_COLORS.length]}`}
-                      >
-                        <span>
-                          <span className="block text-2xl font-black leading-none">{date.day}</span>
-                          <span className="mt-1 block text-[9px] font-black uppercase tracking-[0.16em] text-white/85">
-                            {date.month}
-                          </span>
-                        </span>
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="line-clamp-2 text-base font-black leading-snug tracking-tight text-[var(--fg)] transition group-hover:text-[var(--primary)]">
-                          {notice.title || "School Notice"}
-                        </span>
-                        <span className="mt-1.5 flex flex-wrap items-center gap-2 text-xs font-semibold text-[var(--fg-muted)]">
-                          <span className="inline-flex items-center gap-1.5">
-                            <CalendarDays className="h-3.5 w-3.5" />
-                            {date.full}
-                          </span>
-                          {notice.featured ? (
-                            <span className="rounded-md bg-rose-500 px-1.5 py-0.5 text-[9px] font-black uppercase tracking-[0.12em] text-white">
-                              New
-                            </span>
-                          ) : null}
-                        </span>
-                      </span>
-                      <ChevronRight className="h-5 w-5 shrink-0 text-[var(--fg-muted)] transition group-hover:translate-x-1 group-hover:text-[var(--primary)]" />
-                    </Link>
-                  );
-                })
-              ) : (
-                <div className="flex flex-1 flex-col items-center justify-center px-8 py-14 text-center">
-                  <span className="grid h-16 w-16 place-items-center rounded-2xl bg-[var(--primary)]/10 text-[var(--primary)]">
-                    <Megaphone className="h-7 w-7" />
-                  </span>
-                  <h4 className="mt-5 text-lg font-black tracking-tight">
-                    No notices published yet
-                  </h4>
-                  <p className="mt-2 max-w-xs text-sm font-medium leading-relaxed text-[var(--fg-muted)]">
-                    New school notices will appear here as soon as they are published.
-                  </p>
-                  <Link
-                    href="/notices"
-                    className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[var(--primary)] px-5 py-3 text-xs font-black uppercase tracking-[0.13em] text-white transition hover:opacity-90"
-                  >
-                    Open Notice Board
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-                </div>
-              )}
-            </div>
-          </motion.aside>
         </div>
 
         <AnimatePresence>
