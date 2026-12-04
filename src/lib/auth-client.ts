@@ -9,18 +9,29 @@ import { inferAdditionalFields } from "better-auth/client/plugins";
  * all cross-domain cookie issues.
  */
 const getAuthBaseURL = () => {
-  // 1. Prioritize the explicit Better Auth URL environment variable
+  // In production, always call auth through the frontend origin. Vercel
+  // rewrites /api/* to the backend, so the session cookie is first-party
+  // and survives the redirect to the dashboard. Calling the backend
+  // domain directly makes the cookie cross-site and the session is lost.
+  if (
+    typeof window !== "undefined" &&
+    window.location.hostname !== "localhost" &&
+    window.location.hostname !== "127.0.0.1"
+  ) {
+    return window.location.origin;
+  }
+
   if (process.env.NEXT_PUBLIC_BETTER_AUTH_URL) {
     return process.env.NEXT_PUBLIC_BETTER_AUTH_URL;
   }
-  
-  // 2. Fallback to the general API URL if the specific one is missing
+
   if (process.env.NEXT_PUBLIC_API_URL) {
     return process.env.NEXT_PUBLIC_API_URL;
   }
 
-  // 3. Fallback for local development
-  return process.env.NODE_ENV === "production" ? "https://ncs-collectorate-server.vercel.app" : "http://localhost:5000";
+  return process.env.NODE_ENV === "production"
+    ? "https://netrokona-collectorate-school.vercel.app"
+    : "http://localhost:5000";
 };
 
 export const authClient = createAuthClient({

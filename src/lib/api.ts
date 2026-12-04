@@ -5,9 +5,30 @@
  * receive the actual payload. Failed requests return `{ success: false, message }`.
  */
 
-export const API_URL = (
-  process.env.NEXT_PUBLIC_API_URL || (process.env.NODE_ENV === "production" ? "https://ncs-collectorate-server.vercel.app" : "http://localhost:5000")
+const CONFIGURED_API_URL = (
+  process.env.NEXT_PUBLIC_API_URL ||
+  (process.env.NODE_ENV === "production"
+    ? "https://ncs-collectorate-server.vercel.app"
+    : "http://localhost:5000")
 ).replace(/\/+$/, "");
+
+/**
+ * Browser requests use the frontend origin in production so Vercel rewrites
+ * proxy them to the backend and the first-party session cookie is sent.
+ * Server-side requests keep using the configured backend URL directly.
+ */
+export function getApiUrl(): string {
+  if (
+    typeof window !== "undefined" &&
+    window.location.hostname !== "localhost" &&
+    window.location.hostname !== "127.0.0.1"
+  ) {
+    return window.location.origin;
+  }
+  return CONFIGURED_API_URL;
+}
+
+export const API_URL = getApiUrl();
 
 /** Standard response envelope returned by the Express backend. */
 export type ApiResponse<T> =
