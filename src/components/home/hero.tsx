@@ -8,7 +8,7 @@
  *               Administration
  * Motto       : Knowledge · Discipline · Service
  * Language    : 100% English
- * Banners     : Two official images supplied by the school project owner
+ * Banners     : Three official school photographs supplied by the project owner
  * Design      : Aurum Prime — deep navy, emerald, antique gold and warm cream
  * Motion      : Ken Burns imagery, character reveals, aurora light, particles,
  *               crest drawing, pointer spotlight, swipe and keyboard controls
@@ -76,12 +76,16 @@ export interface HeroSlide {
   secondaryLink?: string;
   imageAlt?: string;
   imagePosition?: string;
+  chapter?: string;
+  caption?: string;
 }
 
 export interface HeroProps {
   slides?: HeroSlide[];
   bannerImage?: string;
   secondaryImage?: string;
+  tertiaryImage?: string;
+  images?: readonly string[];
   className?: string;
   autoplayMs?: number;
   admissionsHref?: string;
@@ -106,15 +110,23 @@ interface HeroStat {
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
-export const HERO_BANNER_IMAGE =
-  "https://i.ibb.co.com/HLwjJ48L/netrakona-collectorate-school.jpg";
+export const HERO_IMAGE_1 =
+  "https://i.ibb.co.com/DH1WDMGb/netrokona-collectorate-school-photo-1.jpg";
 
-export const HERO_SECONDARY_IMAGE =
-  "https://i.ibb.co.com/HpqZbmx7/Whats-App-Image-2026-12-03-at-21-18-09.jpg";
+export const HERO_IMAGE_2 =
+  "https://i.ibb.co.com/hRVHTmz4/netrokona-collectorate-school-photo-2.jpg";
+
+export const HERO_IMAGE_3 =
+  "https://i.ibb.co.com/7xsgCQCG/netrokona-collectorate-school-photo-3.jpg";
+
+export const HERO_BANNER_IMAGE = HERO_IMAGE_1;
+export const HERO_SECONDARY_IMAGE = HERO_IMAGE_2;
+export const HERO_TERTIARY_IMAGE = HERO_IMAGE_3;
 
 export const HERO_IMAGES = [
-  HERO_BANNER_IMAGE,
-  HERO_SECONDARY_IMAGE,
+  HERO_IMAGE_1,
+  HERO_IMAGE_2,
+  HERO_IMAGE_3,
 ] as const;
 
 const SCHOOL = {
@@ -129,17 +141,18 @@ const SCHOOL = {
 } as const;
 
 function createDefaultSlides(
-  bannerImage: string,
-  secondaryImage: string,
+  images: readonly string[],
   admissionsHref: string,
   aboutHref: string,
   clubsHref: string,
 ): HeroSlide[] {
   return [
     {
-      id: "official-banner",
-      image: bannerImage,
+      id: "school-community",
+      image: images[0],
       badge: "Admissions Open — Session 2027",
+      chapter: "Chapter 01 · Our Community",
+      caption: "Teachers and school leaders together at a club inauguration",
       titleWords: ["A", "Future", "Built", "on"],
       highlight: "Discipline",
       titleWords2: ["&", "Excellence."],
@@ -150,29 +163,15 @@ function createDefaultSlides(
       secondaryText: "Explore Our Campus",
       secondaryLink: aboutHref,
       imageAlt:
-        "Official banner of Netrokona Collectorate School",
-      imagePosition: "center",
-    },
-    {
-      id: "legacy",
-      image: secondaryImage,
-      badge: "A Legacy Since 2016",
-      titleWords: ["Where", "Government"],
-      highlight: "Oversight",
-      titleWords2: ["Meets", "Care."],
-      subtitle:
-        "Established in 2016 on the historic Old Collectorate premises, our 84.5-decimal campus offers 14 classrooms, a 40.5-decimal playground and 15,000 sq. ft. of learning space.",
-      ctaText: "Explore Our Campus",
-      ctaLink: aboutHref,
-      secondaryText: "Apply for Admission",
-      secondaryLink: admissionsHref,
-      imageAlt: "Netrokona Collectorate School campus",
-      imagePosition: "center",
+        "Teachers and school leaders gathered for a club inauguration at Netrokona Collectorate School",
+      imagePosition: "center 42%",
     },
     {
       id: "district-leadership",
-      image: bannerImage,
+      image: images[1],
       badge: "District Administration School · EIIN 138346",
+      chapter: "Chapter 02 · Trusted Leadership",
+      caption: "A caring faculty community guiding every learner",
       titleWords: ["Knowledge.", "Discipline."],
       highlight: "Service.",
       titleWords2: ["Our", "Promise."],
@@ -182,24 +181,27 @@ function createDefaultSlides(
       ctaLink: aboutHref,
       secondaryText: "Apply for Admission",
       secondaryLink: admissionsHref,
-      imageAlt: "Students and campus life at Netrokona Collectorate School",
-      imagePosition: "center",
+      imageAlt:
+        "Faculty and guests together at Netrokona Collectorate School",
+      imagePosition: "center 40%",
     },
     {
-      id: "beyond-classroom",
-      image: secondaryImage,
-      badge: "NCS Language Club · Competitions · Culture",
+      id: "classroom-life",
+      image: images[2],
+      badge: "Classes 6–10 · Learning with Purpose",
+      chapter: "Chapter 03 · Classroom Life",
+      caption: "Students learning together in a bright, disciplined classroom",
       titleWords: ["Beyond", "the"],
       highlight: "Classroom.",
       titleWords2: ["Into", "the", "World."],
       subtitle:
-        "From student competitions to cultural observances and the NCS Language Club, our students grow into confident, curious and community-minded leaders.",
+        "From focused classroom learning to student competitions, cultural observances and the NCS Language Club, our students grow into confident and community-minded leaders.",
       ctaText: "Discover Activities",
       ctaLink: clubsHref,
       secondaryText: "Explore Our Campus",
       secondaryLink: aboutHref,
       imageAlt:
-        "Official banner celebrating student life at Netrokona Collectorate School",
+        "Students learning in a classroom at Netrokona Collectorate School",
       imagePosition: "center",
     },
   ];
@@ -512,6 +514,8 @@ export function Hero({
   slides: suppliedSlides,
   bannerImage = HERO_BANNER_IMAGE,
   secondaryImage = HERO_SECONDARY_IMAGE,
+  tertiaryImage = HERO_TERTIARY_IMAGE,
+  images,
   className = "",
   autoplayMs = 9000,
   admissionsHref = "/admission",
@@ -530,13 +534,19 @@ export function Hero({
   const containerRef = useRef<HTMLElement>(null);
   const touchStartX = useRef<number | null>(null);
 
+  const heroImages = useMemo(() => {
+    const suppliedImages = images?.filter(Boolean);
+    return suppliedImages && suppliedImages.length > 0
+      ? suppliedImages
+      : [bannerImage, secondaryImage, tertiaryImage];
+  }, [bannerImage, images, secondaryImage, tertiaryImage]);
+
   const slides = useMemo(() => {
     const source =
       suppliedSlides && suppliedSlides.length > 0
         ? suppliedSlides
         : createDefaultSlides(
-            bannerImage,
-            secondaryImage,
+            heroImages,
             admissionsHref,
             aboutHref,
             clubsHref,
@@ -544,17 +554,16 @@ export function Hero({
 
     return source.map((slide, index) => ({
       ...slide,
-      image: index % 2 === 0 ? bannerImage : secondaryImage,
+      image: heroImages[index % heroImages.length],
       imageAlt:
         slide.imageAlt ||
-        "Official banner of Netrokona Collectorate School",
+        "Students and teachers at Netrokona Collectorate School",
     }));
   }, [
     aboutHref,
     admissionsHref,
-    bannerImage,
     clubsHref,
-    secondaryImage,
+    heroImages,
     suppliedSlides,
   ]);
 
@@ -721,7 +730,7 @@ export function Hero({
               sizes="100vw"
               quality={92}
               unoptimized
-              className="object-cover"
+              className="object-cover saturate-[1.08] contrast-[1.04]"
               style={{ objectPosition: slide.imagePosition || "center" }}
             />
           </motion.div>
@@ -729,9 +738,9 @@ export function Hero({
       </AnimatePresence>
 
       {/* Cinematic overlays */}
-      <div className="absolute inset-0 z-[1] bg-[#020617]/62" aria-hidden="true" />
+      <div className="absolute inset-0 z-[1] bg-[#020617]/46" aria-hidden="true" />
       <div
-        className="absolute inset-0 z-[1] bg-[radial-gradient(ellipse_at_center,transparent_12%,rgba(2,6,23,0.92)_96%)]"
+        className="absolute inset-0 z-[1] bg-[radial-gradient(ellipse_at_center,transparent_18%,rgba(2,6,23,0.82)_100%)]"
         aria-hidden="true"
       />
       <div
@@ -781,6 +790,54 @@ export function Hero({
         className="pointer-events-none absolute inset-x-0 top-0 z-10 h-px bg-gradient-to-r from-transparent via-[#C9A227]/65 to-transparent"
         aria-hidden="true"
       />
+
+      {/* Premium photographic frame */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-3 z-[4] rounded-[1.75rem] border border-white/12 shadow-[inset_0_0_0_1px_rgba(201,162,39,0.12),inset_0_0_90px_rgba(2,6,23,0.28)] sm:inset-5 lg:inset-7"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-3 top-3 z-[5] h-16 w-16 rounded-tl-[1.75rem] border-l-2 border-t-2 border-[#C9A227]/70 sm:left-5 sm:top-5 lg:left-7 lg:top-7"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-3 right-3 z-[5] h-16 w-16 rounded-br-[1.75rem] border-b-2 border-r-2 border-[#C9A227]/70 sm:bottom-5 sm:right-5 lg:bottom-7 lg:right-7"
+      />
+      {!reduceMotion ? (
+        <motion.div
+          key={`light-sweep-${slide.id}`}
+          aria-hidden="true"
+          initial={{ x: "-130%", opacity: 0 }}
+          animate={{ x: "130%", opacity: [0, 0.16, 0] }}
+          transition={{ duration: 2.8, delay: 0.45, ease: EASE }}
+          className="pointer-events-none absolute inset-y-0 left-0 z-[4] w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/35 to-transparent blur-xl"
+        />
+      ) : null}
+
+      {/* Animated photo chapter caption */}
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={`caption-${slide.id}`}
+          initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={reduceMotion ? undefined : { opacity: 0, y: -10 }}
+          transition={{ duration: reduceMotion ? 0 : 0.55, ease: EASE }}
+          className="absolute bottom-28 left-1/2 z-20 hidden w-[min(34rem,calc(100%-8rem))] -translate-x-1/2 items-center gap-3 rounded-2xl border border-white/14 bg-[#020617]/42 px-4 py-3 text-left shadow-2xl shadow-black/30 ring-1 ring-inset ring-white/10 backdrop-blur-2xl md:flex"
+        >
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-[#C9A227]/35 bg-[#C9A227]/14 text-[#EED47F]">
+            <Sparkles className="h-5 w-5" strokeWidth={2.4} />
+          </span>
+          <span className="min-w-0">
+            <span className="block text-[9px] font-black uppercase tracking-[0.2em] text-[#EED47F]">
+              {slide.chapter || "Netrokona Collectorate School"}
+            </span>
+            <span className="mt-1 block truncate text-sm font-bold text-white/88">
+              {slide.caption || slide.badge}
+            </span>
+          </span>
+        </motion.div>
+      </AnimatePresence>
 
       {/* Top-left school identity */}
       <motion.div
