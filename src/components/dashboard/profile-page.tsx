@@ -199,7 +199,7 @@ export function DashboardProfilePage({ audience }: { audience: "admin" | "member
             <p className="text-[10px] font-black uppercase tracking-[0.28em] text-amber-200">
               Netrokona Collectorate School
             </p>
-            <h1 className="mt-2 truncate font-display text-3xl font-black tracking-tight sm:text-4xl">
+            <h1 className="mt-2 truncate font-display text-3xl font-black tracking-tight text-white sm:text-4xl">
               {form.name || user.name}
             </h1>
             <p className="mt-2 flex flex-wrap items-center gap-2 text-sm text-white/75">
