@@ -48,6 +48,7 @@ import {
   Check,
 } from "lucide-react";
 import { api, extractArray } from "@/lib/api";
+import { demoAchievements, withDemoFallback } from "@/lib/demo-content";
 
 /* -------------------------------------------------------------------------- */
 /*                                   TYPES                                    */
@@ -216,7 +217,7 @@ export default function AchievementsPage() {
       try {
         const result = await api.get<Achievement[]>("/api/achievements");
         if (cancelled) return;
-        setAchievements(extractArray<Achievement>(result));
+        setAchievements(withDemoFallback(extractArray<Achievement>(result), demoAchievements));
       } catch (e) {
         if (cancelled) return;
         setError(
@@ -319,7 +320,7 @@ export default function AchievementsPage() {
     (async () => {
       try {
         const result = await api.get<Achievement[]>("/api/achievements");
-        setAchievements(extractArray<Achievement>(result));
+        setAchievements(withDemoFallback(extractArray<Achievement>(result), demoAchievements));
       } catch (e) {
         setError(
           e instanceof Error ? e.message : "Could not load achievements."

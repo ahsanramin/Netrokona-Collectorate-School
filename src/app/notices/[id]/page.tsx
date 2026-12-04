@@ -15,6 +15,7 @@ import { useEffect, useState, useMemo, useCallback } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { api, extractArray } from "@/lib/api";
+import { demoNotices } from "@/lib/demo-content";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
@@ -153,6 +154,18 @@ export default function NoticeDetailPage() {
           setRelated([...sameCat, ...others].slice(0, 3));
         }
       } catch (err) {
+        try {
+          const listRes = await api.get<any>("/api/notices?limit=50");
+          const real = extractArray<any>(listRes);
+          if (real.length === 0) {
+            const demo = demoNotices.find((n) => n._id === id);
+            if (demo) {
+              setNotice(demo);
+              setAllNotices(demoNotices);
+              setRelated(demoNotices.filter((n) => n._id !== demo._id).slice(0, 3));
+            }
+          }
+        } catch {}
       } finally {
         setLoading(false);
       }

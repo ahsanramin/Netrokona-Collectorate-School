@@ -32,6 +32,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { api } from "@/lib/api";
+import { demoArticles, demoEvents, demoNotices, withDemoFallback } from "@/lib/demo-content";
 import { Hero } from "@/components/home/hero";
 import { NoticeBoard } from "@/components/home/notice-board";
 import { Chairman } from "@/components/home/chairman";
@@ -215,7 +216,7 @@ export default function HomePage() {
 
   const sections: Array<{ name: string; content: ReactNode }> = [
     { name: "Hero", content: <Hero /> },
-    { name: "Notice Board", content: <NoticeBoard notices={home.latestNotices || []} /> },
+    { name: "Notice Board", content: <NoticeBoard notices={withDemoFallback(home.latestNotices, demoNotices)} /> },
     { name: "Chairman", content: <Chairman data={home.chairman} /> },
     { name: "Principal", content: <Principal data={home.principal} showFallback={false} /> },
     {
@@ -235,8 +236,8 @@ export default function HomePage() {
     { name: "Why Families Trust Us", content: <TrustSection reasons={home.trustReasons || []} /> },
     { name: "Gallery", content: <GalleryPreview /> },
     { name: "Achievements", content: <Achievements stats={home.stats} /> },
-    { name: "Upcoming Events", content: <UpcomingEvents events={home.upcomingEvents || []} /> },
-    { name: "Articles", content: <BlogPreview articles={home.latestArticles || []} /> },
+    { name: "Upcoming Events", content: <UpcomingEvents events={withDemoFallback(home.upcomingEvents, demoEvents)} /> },
+    { name: "Articles", content: <BlogPreview articles={withDemoFallback(home.latestArticles, demoArticles)} /> },
     { name: "Testimonials", content: <Testimonials testimonials={home.testimonials || []} /> },
     { name: "Partners", content: <Partners /> },
     { name: "Frequently Asked Questions", content: <FAQ faqs={home.faqs || []} /> },

@@ -71,6 +71,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 import { api, extractArray } from "@/lib/api";
+import { demoEvents, withDemoFallback } from "@/lib/demo-content";
 
 /* ============================================================
  * TYPES
@@ -391,7 +392,7 @@ export default function EventsPage() {
     setError(null);
     try {
       const r = await api.get<any>("/api/events");
-      setEvents(extractArray<Event>(r));
+      setEvents(withDemoFallback(extractArray<Event>(r), demoEvents));
     } catch (err: any) {
       setError(
         err?.message || "We couldn't load the events calendar right now."

@@ -6,6 +6,7 @@ import { useEffect, useState, useMemo, useRef, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { api, extractArray } from "@/lib/api";
+import { demoArticles, withDemoFallback } from "@/lib/demo-content";
 import { PageHeader } from "@/components/page-header";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Badge } from "@/components/ui/badge";
@@ -198,7 +199,7 @@ export default function BlogPage() {
     setError(null);
     try {
       const r = await api.get<any>("/api/articles");
-      setArticles(extractArray<Article>(r));
+      setArticles(withDemoFallback(extractArray<Article>(r), demoArticles));
     } catch (err) {
       setError(
         err instanceof Error

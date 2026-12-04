@@ -15,6 +15,7 @@
 import { useEffect, useState, useMemo, useCallback } from "react";
 import Link from "next/link";
 import { api, extractArray } from "@/lib/api";
+import { demoNotices, withDemoFallback } from "@/lib/demo-content";
 import { PageHeader } from "@/components/page-header";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Badge } from "@/components/ui/badge";
@@ -113,7 +114,7 @@ export default function NoticesPage() {
     else setLoading(true);
     try {
       const r = await api.get<any>("/api/notices");
-      setNotices(extractArray(r));
+      setNotices(withDemoFallback(extractArray(r), demoNotices));
     } catch (err) {
     } finally {
       setLoading(false);

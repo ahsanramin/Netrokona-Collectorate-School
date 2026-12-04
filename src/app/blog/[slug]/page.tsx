@@ -13,6 +13,7 @@ import { useParams, useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { api, extractArray } from "@/lib/api";
+import { demoArticles } from "@/lib/demo-content";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
@@ -276,10 +277,22 @@ export default function BlogDetailPage() {
         /* related is optional */
       }
     } catch (err: any) {
-      setError(
-        err?.message || "We could not load this article right now."
-      );
-      setArticle(null);
+      try {
+        const allRes = await api.get<any>("/api/articles");
+        const real = extractArray<Article>(allRes);
+        const demo = real.length === 0 ? demoArticles.find((a) => a.slug === slug) : undefined;
+        if (demo) {
+          setArticle(demo as Article);
+          setRelated(demoArticles.filter((a) => a.slug !== slug).slice(0, 3) as Article[]);
+          setError(null);
+        } else {
+          setError(err?.message || "We could not load this article right now.");
+          setArticle(null);
+        }
+      } catch {
+        setError(err?.message || "We could not load this article right now.");
+        setArticle(null);
+      }
     } finally {
       setLoading(false);
     }
