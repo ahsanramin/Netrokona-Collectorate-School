@@ -123,6 +123,11 @@ const ADMIN_SECTIONS: NavSection[] = [
         icon: LayoutDashboard,
         exact: true,
       },
+      {
+        href: "/dashboard/admin/profile",
+        label: "My Profile",
+        icon: UserIcon,
+      },
     ],
   },
   {
@@ -190,9 +195,14 @@ const MEMBER_SECTIONS: NavSection[] = [
     items: [
       {
         href: "/dashboard/member",
-        label: "My Profile",
+        label: "Dashboard",
         icon: LayoutDashboard,
         exact: true,
+      },
+      {
+        href: "/dashboard/member/profile",
+        label: "My Profile",
+        icon: UserIcon,
       },
     ],
   },

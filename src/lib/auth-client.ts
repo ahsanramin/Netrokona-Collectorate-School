@@ -60,6 +60,9 @@ export type SessionUser = {
   role?: "admin" | "member";
   phone?: string;
   address?: string;
+  emailVerified?: boolean;
+  createdAt?: string | Date;
+  updatedAt?: string | Date;
 };
 
 export type Session = typeof authClient.$Infer.Session;

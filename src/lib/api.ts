@@ -244,7 +244,12 @@ export const api = {
       method: "DELETE",
     }),
 
-  upload: async (file: File) => {
+  uploadPublic: async (file: File) => uploadImage(file, "/api/upload/public"),
+
+  upload: async (file: File) => uploadImage(file, "/api/upload"),
+};
+
+async function uploadImage(file: File, path: "/api/upload" | "/api/upload/public") {
     const allowedTypes = new Set(["image/jpeg", "image/png", "image/webp"]);
     if (!allowedTypes.has(file.type)) {
       throw new Error("Please choose a JPG, PNG, or WebP image.");
@@ -262,7 +267,7 @@ export const api = {
       displayUrl?: string;
       deleteUrl?: string | null;
     }>(
-      "/api/upload",
+      path,
       {
         method: "POST",
         body: formData,
@@ -282,5 +287,4 @@ export const api = {
       throw new Error("Image upload failed: no image URL was returned.");
     }
     return result;
-  },
-};
+}

@@ -23,6 +23,7 @@ const ADMIN_NAV = [
     group: "Overview",
     links: [
       { href: "/dashboard/admin", label: "Dashboard", icon: LayoutDashboard },
+      { href: "/dashboard/admin/profile", label: "My Profile", icon: UserIcon },
     ],
   },
   {
@@ -56,7 +57,8 @@ const MEMBER_NAV = [
   {
     group: "My Account",
     links: [
-      { href: "/dashboard/member", label: "My Profile", icon: LayoutDashboard },
+      { href: "/dashboard/member", label: "Dashboard", icon: LayoutDashboard },
+      { href: "/dashboard/member/profile", label: "My Profile", icon: UserIcon },
     ],
   },
 ];
