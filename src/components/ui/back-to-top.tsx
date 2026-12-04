@@ -1,5 +1,7 @@
 "use client";
 
+/* Aurum Prime X component layer — premium navy, emerald, gold and cream design. */
+
 import { useEffect, useState } from "react";
 import { ArrowUp } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";

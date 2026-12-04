@@ -1,5 +1,7 @@
 "use client";
 
+/* Aurum Prime X component layer — premium navy, emerald, gold and cream design. */
+
 import { useState, useEffect } from "react";
 import { Menu, User, LayoutDashboard, ChevronDown, Bell, Sparkles } from "lucide-react";
 import { useAuth } from "@/hooks/use-session";

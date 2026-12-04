@@ -1,5 +1,7 @@
 "use client";
 
+/* Aurum Prime X component layer — premium navy, emerald, gold and cream design. */
+
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -195,7 +197,7 @@ function FeaturedCard({ article }: { article: any }) {
 
             <p className="text-sm sm:text-base text-[var(--fg-muted)] font-medium leading-relaxed mb-6 line-clamp-3">
               {article.excerpt ||
-                "Read the full story to learn more about this milestone at Netrakona Collectorate School."}
+                "Read the full story to learn more about this milestone at Netrokona Collectorate School."}
             </p>
 
             {/* Author + date */}

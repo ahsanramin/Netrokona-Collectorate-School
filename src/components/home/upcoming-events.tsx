@@ -1,5 +1,7 @@
 "use client";
 
+/* Aurum Prime X component layer — premium navy, emerald, gold and cream design. */
+
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { Clock, MapPin, ArrowRight, Sparkles, CalendarDays, Inbox } from "lucide-react";

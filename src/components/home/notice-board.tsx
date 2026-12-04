@@ -1,12 +1,14 @@
 "use client";
 
+/* Aurum Prime X component layer — premium navy, emerald, gold and cream design. */
+
 /* ============================================================================
  * NETROKONA COLLECTORATE SCHOOL — PREMIUM NOTICE BOARD
  * ----------------------------------------------------------------------------
  * Institution : Netrokona Collectorate School (EIIN 138346 · Established 2016)
  * Motto       : Knowledge · Discipline · Service
  * Language    : 100% English
- * Design      : Aurum Prime — deep navy, emerald, antique gold and warm cream
+ * Design      : Aurum Prime X — deep navy, emerald, antique gold and warm cream
  * Motion      : Framer Motion entrance, layout, hover, ticker and modal motion
  * Data        : Compatible with the school server Notice document:
  *               { _id, title, content, category, featured, authorName,

@@ -1,5 +1,7 @@
 "use client";
 
+/* Aurum Prime X component layer — premium navy, emerald, gold and cream design. */
+
 import { useAuth } from "@/hooks/use-session";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";

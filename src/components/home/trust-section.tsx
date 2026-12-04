@@ -1,5 +1,7 @@
 "use client";
 
+/* Aurum Prime X component layer — premium navy, emerald, gold and cream design. */
+
 /* ============================================================================
  * NETROKONA COLLECTORATE SCHOOL — PREMIUM TRUST SECTION
  * ----------------------------------------------------------------------------
@@ -8,7 +10,7 @@
  *               Administration
  * Motto       : Knowledge · Discipline · Service
  * Language    : 100% English
- * Design      : Aurum Prime — deep navy, emerald, antique gold and warm cream
+ * Design      : Aurum Prime X — deep navy, emerald, antique gold and warm cream
  * Motion      : Selectable trust pillars, animated proof points, search,
  *               category filters, expandable cards and premium hover effects
  *

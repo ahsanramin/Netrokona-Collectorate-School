@@ -1,5 +1,7 @@
 "use client";
 
+/* Aurum Prime X component layer — premium navy, emerald, gold and cream design. */
+
 import * as React from "react";
 import { ThemeProvider as NextThemesProvider } from "next-themes";
 

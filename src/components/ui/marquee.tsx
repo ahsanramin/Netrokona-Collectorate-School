@@ -1,5 +1,7 @@
 "use client";
 
+/* Aurum Prime X component layer — premium navy, emerald, gold and cream design. */
+
 import { cn } from "@/lib/utils";
 import { Fragment, ReactNode, useEffect, useState } from "react";
 

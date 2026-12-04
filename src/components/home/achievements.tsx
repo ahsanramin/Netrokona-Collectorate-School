@@ -1,5 +1,7 @@
 "use client";
 
+/* Aurum Prime X component layer — premium navy, emerald, gold and cream design. */
+
 import { useRef } from "react";
 import {
   motion,
@@ -330,7 +332,7 @@ export function Achievements({ stats }: { stats: any }) {
             className="mt-6 text-base lg:text-lg text-[var(--fg-muted)] max-w-2xl mx-auto font-medium leading-relaxed"
           >
             From national olympiads to consistent academic success, our
-            commitment to quality education at Netrakona Collectorate School
+            commitment to quality education at Netrokona Collectorate School
             has earned us recognition across the region.
           </motion.p>
 

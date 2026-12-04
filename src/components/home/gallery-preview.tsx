@@ -1,5 +1,7 @@
 "use client";
 
+/* Aurum Prime X component layer — premium navy, emerald, gold and cream design. */
+
 /* ============================================================================
  * NETROKONA COLLECTORATE SCHOOL — HOMEPAGE GALLERY + NOTICE BOARD
  * Large slow one-by-one slideshow using only photos uploaded

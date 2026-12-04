@@ -1,5 +1,7 @@
 "use client";
 
+/* Aurum Prime X component layer — premium navy, emerald, gold and cream design. */
+
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";

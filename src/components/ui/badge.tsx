@@ -1,3 +1,4 @@
+/* Aurum Prime X component layer — premium navy, emerald, gold and cream design. */
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
@@ -82,7 +83,7 @@ export const Badge = ({
   return (
     <span 
       className={cn(
-        "inline-flex items-center rounded-full font-bold border",
+        "inline-flex shadow-sm items-center rounded-full font-bold border",
         "transition-all duration-300",
         "whitespace-nowrap",
         SIZES[size],

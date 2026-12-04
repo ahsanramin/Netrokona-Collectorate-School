@@ -1,14 +1,19 @@
 "use client";
 
+/* Aurum Prime X component layer — premium navy, emerald, gold and cream design. */
+
 import Link from "next/link";
+import { useState } from "react";
+import { toast } from "sonner";
+import { api } from "@/lib/api";
 import Image from "next/image";
 import {
-  MapPin, Phone, Facebook, Youtube, Mail,
+  MapPin, Phone, Facebook, Mail,
   ArrowRight, Send, Sparkles, ShieldCheck, FileText
 } from "lucide-react";
 
 /* ============================================================
- *  NETRAKONA COLLECTORATE SCHOOL — FOOTER
+ *  NETROKONA COLLECTORATE SCHOOL — FOOTER
  *  EIIN 138346 · Established 2016 · 100% English
  * ============================================================ */
 
@@ -16,6 +21,28 @@ const LOGO = "https://i.ibb.co.com/DBVgsGm/LOGO-2.jpg";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
+  const [newsletterEmail, setNewsletterEmail] = useState("");
+  const [subscribing, setSubscribing] = useState(false);
+
+  async function subscribe(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const email = newsletterEmail.trim();
+    if (!email) return;
+    setSubscribing(true);
+    const result = await api.post("/api/contacts", {
+      name: "Newsletter Subscriber",
+      email,
+      subject: "Newsletter subscription",
+      message: `Please subscribe ${email} to Netrokona Collectorate School updates.`,
+    });
+    setSubscribing(false);
+    if (result && typeof result === "object" && "success" in result && result.success === false) {
+      toast.error((result as { message?: string }).message || "Subscription failed. Please try again.");
+      return;
+    }
+    setNewsletterEmail("");
+    toast.success("Thank you. Your subscription request has been received.");
+  }
 
   const quickLinks = [
     { href: "/about", label: "About Us" },
@@ -70,7 +97,7 @@ export function Footer() {
           </div>
 
           {/* Right: Newsletter input */}
-          <div className="flex w-full md:w-auto relative group">
+          <form onSubmit={subscribe} className="flex w-full md:w-auto relative group">
             {/* Focus aura */}
             <div className="absolute inset-0 -m-1 rounded-xl bg-gradient-to-r from-brand-500/20 via-transparent to-amber-500/20 opacity-0 group-focus-within:opacity-100 blur-md transition-opacity duration-500 pointer-events-none" />
 
@@ -79,17 +106,21 @@ export function Footer() {
               strokeWidth={2.5}
             />
             <input
+              required
+              value={newsletterEmail}
+              onChange={(event) => setNewsletterEmail(event.target.value)}
+              aria-label="Email address for school updates"
               type="email"
               placeholder="Enter your email address..."
               className="relative w-full md:w-80 pl-11 pr-32 h-12 rounded-xl bg-[var(--card)]/70 backdrop-blur-md border border-[var(--border)] ring-1 ring-inset ring-white/[0.04] hover:border-[var(--primary)]/30 focus:border-[var(--primary)]/50 focus:ring-2 focus:ring-brand-500/10 outline-none text-sm font-medium transition-all duration-300"
             />
-            <button className="absolute right-1 top-1 bottom-1 px-5 rounded-lg gradient-brand text-white text-sm font-bold shadow-md hover:shadow-lg hover:shadow-brand-500/30 hover:scale-[1.02] transition-all duration-300 flex items-center gap-2 ring-1 ring-inset ring-white/20 overflow-hidden group/sub">
+            <button type="submit" disabled={subscribing} className="premium-focus disabled:opacity-60 absolute right-1 top-1 bottom-1 px-5 rounded-lg gradient-brand text-white text-sm font-bold shadow-md hover:shadow-lg hover:shadow-brand-500/30 hover:scale-[1.02] transition-all duration-300 flex items-center gap-2 ring-1 ring-inset ring-white/20 overflow-hidden group/sub">
               {/* Sheen sweep */}
               <span className="pointer-events-none absolute inset-0 -translate-x-full group-hover/sub:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/25 to-transparent" />
-              <span className="relative">Subscribe</span>
+              <span className="relative">{subscribing ? "Sending" : "Subscribe"}</span>
               <Send className="h-3.5 w-3.5 relative" strokeWidth={2.5} />
             </button>
-          </div>
+          </form>
         </div>
       </div>
 
@@ -105,13 +136,13 @@ export function Footer() {
               {/* Logo glow */}
               <div className="absolute inset-0 -m-1 rounded-2xl bg-[var(--primary)]/25 blur-lg opacity-60 group-hover:opacity-100 transition-opacity duration-500" />
               <div className="relative w-16 h-16 rounded-2xl overflow-hidden shadow-2xl shadow-brand-500/25 group-hover:scale-105 transition-transform duration-500 bg-white border border-[var(--border)] ring-1 ring-inset ring-white/20">
-                <Image src={LOGO} alt="Netrakona Collectorate School" fill className="object-cover" unoptimized />
+                <Image src={LOGO} alt="Netrokona Collectorate School" fill className="object-cover" unoptimized />
               </div>
             </div>
             <div>
               {/* FULL NAME OF SCHOOL */}
               <p className="font-extrabold text-xl sm:text-2xl gradient-text leading-tight tracking-tight">
-                Netrakona Collectorate School
+                Netrokona Collectorate School
               </p>
               <p className="text-[10px] font-black text-[var(--fg-muted)] tracking-[0.24em] uppercase mt-1">
                 EIIN 138346 · Est. 2016
@@ -133,15 +164,6 @@ export function Footer() {
               aria-label="Facebook"
             >
               <Facebook className="h-5 w-5 group-hover:scale-110 transition-transform duration-300" strokeWidth={2.5} />
-            </a>
-            <a
-              href="https://www.youtube.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group relative w-11 h-11 rounded-xl bg-[var(--card)]/70 backdrop-blur-md border border-[var(--border)] ring-1 ring-inset ring-white/[0.04] text-[var(--fg-muted)] hover:text-white hover:bg-red-600 hover:border-red-600 flex items-center justify-center transition-all duration-500 hover:-translate-y-1 hover:shadow-lg hover:shadow-red-600/30 hover:ring-red-500/30"
-              aria-label="YouTube"
-            >
-              <Youtube className="h-5 w-5 group-hover:scale-110 transition-transform duration-300" strokeWidth={2.5} />
             </a>
             <a
               href="mailto:netrakonacollectorate2016@gmail.com"
@@ -184,7 +206,7 @@ export function Footer() {
           <ul className="space-y-4 text-sm font-bold text-[var(--fg-muted)]">
             <li>
               <a
-                href="https://maps.google.com/?q=Netrakona+Collectorate+School"
+                href="https://maps.google.com/?q=Netrokona+Collectorate+School"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex gap-3 group hover:text-[var(--primary)] transition-colors duration-300"
@@ -232,7 +254,7 @@ export function Footer() {
 
           {/* Copyright */}
           <p className="text-[11px] font-bold text-[var(--fg-muted)] order-2 md:order-1 tracking-wide text-center md:text-left">
-            © {currentYear} Netrakona Collectorate School. Crafted by{" "}
+            © {currentYear} Netrokona Collectorate School. Crafted by{" "}
             <span className="gradient-text font-black">Ahsan Labib Ramin</span>.
           </p>
 

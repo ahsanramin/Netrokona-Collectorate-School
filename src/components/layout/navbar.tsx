@@ -1,5 +1,7 @@
 "use client";
 
+/* Aurum Prime X component layer — premium navy, emerald, gold and cream design. */
+
 import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState } from "react";
@@ -46,7 +48,8 @@ export function Navbar() {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
@@ -96,14 +99,14 @@ export function Navbar() {
             <div className="relative shrink-0">
               <div className="absolute inset-0 -m-1 rounded-2xl bg-[var(--primary)]/30 blur-lg opacity-60 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
               <div className="relative w-10 h-10 lg:w-12 lg:h-12 rounded-2xl overflow-hidden shadow-lg shadow-brand-500/25 group-hover:scale-105 group-hover:-rotate-3 transition-transform duration-500 border border-[var(--border)] ring-1 ring-inset ring-white/30 bg-white">
-                <Image src={LOGO} alt="Netrakona Collectorate School" fill className="object-cover" unoptimized />
+                <Image src={LOGO} alt="Netrokona Collectorate School" fill className="object-cover" unoptimized />
               </div>
             </div>
 
             {/* FULL NAME OF SCHOOL */}
             <div className="block whitespace-nowrap">
               <p className="font-extrabold text-sm sm:text-base lg:text-lg leading-tight gradient-text tracking-tight flex items-center gap-1.5">
-                Netrakona Collectorate School
+                Netrokona Collectorate School
               </p>
               <p className="text-[8px] sm:text-[9px] lg:text-[10px] text-[var(--fg-muted)] tracking-[0.2em] sm:tracking-[0.24em] uppercase font-black">
                 EIIN 138346 · Established 2016
@@ -143,8 +146,8 @@ export function Navbar() {
 
             {/* More Dropdown */}
             <div className="relative shrink-0" onMouseEnter={() => setMoreOpen(true)} onMouseLeave={() => setMoreOpen(false)}>
-              <button className={cn(
-                "relative px-3 2xl:px-4 py-2 rounded-full text-xs 2xl:text-sm font-bold flex items-center gap-1 transition-colors duration-300 whitespace-nowrap z-10 tracking-tight",
+              <button type="button" aria-haspopup="menu" aria-expanded={moreOpen} className={cn(
+                "premium-focus relative px-3 2xl:px-4 py-2 rounded-full text-xs 2xl:text-sm font-bold flex items-center gap-1 transition-colors duration-300 whitespace-nowrap z-10 tracking-tight",
                 moreOpen ? "text-[var(--primary)]" : "text-[var(--fg-muted)] hover:text-[var(--fg)]"
               )}>
                 More

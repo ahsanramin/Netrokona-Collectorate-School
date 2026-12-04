@@ -1,5 +1,7 @@
 "use client";
 
+/* Aurum Prime X component layer — premium navy, emerald, gold and cream design. */
+
 import {
   Building2,
   ShieldCheck,
@@ -262,7 +264,7 @@ export function GoverningInfo({ about }: { about: any }) {
   /* Safe fallbacks — fully NCS-specific */
   const districtInfo =
     about?.districtAdministration ||
-    "Netrakona Collectorate School is directly supervised by the District Administration of Netrokona, ensuring transparent governance, accountable management, and a strong connection with the local community.";
+    "Netrokona Collectorate School is directly supervised by the District Administration of Netrokona, ensuring transparent governance, accountable management, and a strong connection with the local community.";
 
   const ministryInfo =
     about?.ministryInfo ||
@@ -394,7 +396,7 @@ export function GoverningInfo({ about }: { about: any }) {
             transition={{ delay: 0.45, duration: 0.6, ease: EASE }}
             className="mt-6 text-base lg:text-lg text-[var(--fg-muted)] max-w-2xl mx-auto font-medium leading-relaxed"
           >
-            Netrakona Collectorate School operates under the direct supervision
+            Netrokona Collectorate School operates under the direct supervision
             of the District Administration and follows the national curriculum
             set by the Ministry of Education — the only secondary school in
             Netrokona with this dual oversight.

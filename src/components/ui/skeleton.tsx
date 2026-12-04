@@ -1,3 +1,4 @@
+/* Aurum Prime X component layer — premium navy, emerald, gold and cream design. */
 import * as React from "react";
 import { cn } from "@/lib/utils";
 

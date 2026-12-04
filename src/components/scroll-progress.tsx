@@ -1,5 +1,7 @@
 "use client";
 
+/* Aurum Prime X component layer — premium navy, emerald, gold and cream design. */
+
 import { useEffect } from "react";
 import { motion, useSpring, useTransform } from "framer-motion";
 import { useScrollProgress } from "@/hooks/use-scroll-progress";

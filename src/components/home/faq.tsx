@@ -1,5 +1,7 @@
 "use client";
 
+/* Aurum Prime X component layer — premium navy, emerald, gold and cream design. */
+
 import { useMemo, useState, useRef } from "react";
 import Link from "next/link";
 import {
@@ -338,7 +340,7 @@ export function FAQ({ faqs }: { faqs: any[] }) {
             Everything you need to know about admissions, academics, and campus
             life at{" "}
             <span className="font-black text-[var(--fg)]">
-              Netrakona Collectorate School
+              Netrokona Collectorate School
             </span>{" "}
             — EIIN 138346.
           </motion.p>
@@ -517,7 +519,7 @@ export function FAQ({ faqs }: { faqs: any[] }) {
                     Still have questions?
                   </h4>
                   <p className="text-xs sm:text-sm font-medium text-[var(--fg-muted)] mt-1">
-                    Reach the Netrakona Collectorate School office directly.
+                    Reach the Netrokona Collectorate School office directly.
                   </p>
                 </div>
               </div>

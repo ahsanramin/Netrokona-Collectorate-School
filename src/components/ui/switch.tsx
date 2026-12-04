@@ -1,5 +1,7 @@
 "use client";
 
+/* Aurum Prime X component layer — premium navy, emerald, gold and cream design. */
+
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
@@ -61,7 +63,7 @@ export function Switch({
         onClick={handleToggle}
         className={cn(
           // Base
-          "relative rounded-full shrink-0 transition-all duration-300",
+          "relative premium-focus rounded-full shrink-0 transition-all duration-300",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]",
           "active:scale-95",
           config.track,

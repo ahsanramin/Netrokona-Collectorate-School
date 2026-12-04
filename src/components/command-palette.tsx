@@ -1,5 +1,7 @@
 "use client";
 
+/* Aurum Prime X component layer — premium navy, emerald, gold and cream design. */
+
 import { useEffect, useState, useRef, useMemo, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { 
@@ -78,7 +80,7 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
           notices: data?.notices || [],
         });
       } catch (err) {
-        console.error("Command palette search failed:", err);
+        void err;
       } finally {
         setIsSearching(false);
       }

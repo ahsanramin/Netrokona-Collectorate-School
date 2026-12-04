@@ -1,5 +1,7 @@
 "use client";
 
+/* Aurum Prime X component layer — premium navy, emerald, gold and cream design. */
+
 import Image from "next/image";
 import { cn, initials } from "@/lib/utils";
 
@@ -54,7 +56,7 @@ export function Avatar({
       {/* ================= GRADIENT RING WRAPPER ================= */}
       <div 
         className={cn(
-          "relative rounded-full p-[2px] transition-all duration-300",
+          "relative rounded-full ring-2 ring-amber-500/20 p-[2px] transition-all duration-300",
           !plain && "bg-gradient-to-br from-[var(--grad-from)] via-[var(--primary)] to-[var(--grad-to)]",
           "group-hover:scale-105 group-hover:shadow-lg group-hover:shadow-[var(--primary)]/30",
           "shadow-md shadow-[var(--primary)]/10"

@@ -1,5 +1,7 @@
 "use client";
 
+/* Aurum Prime X component layer — premium navy, emerald, gold and cream design. */
+
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { motion, AnimatePresence } from "framer-motion";
@@ -48,10 +50,13 @@ export function ThemeToggle({ className, size = "md" }: ThemeToggleProps) {
 
   return (
     <button
+      type="button"
+      aria-pressed={isDark}
+      title={isDark ? "Switch to light mode" : "Switch to dark mode"}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       onClick={() => setTheme(isDark ? THEMES.LIGHT : THEMES.DARK)}
       className={cn(
-        "group relative grid place-items-center rounded-full overflow-hidden",
+        "premium-focus group relative grid place-items-center rounded-full overflow-hidden ring-1 ring-inset ring-amber-500/20 shadow-[0_10px_28px_-14px_rgba(201,162,39,0.75)]",
         "bg-[var(--card)] border border-[var(--border)]",
         "transition-all duration-300 ease-out",
         // Hover
@@ -72,7 +77,7 @@ export function ThemeToggle({ className, size = "md" }: ThemeToggleProps) {
         className={cn(
           "absolute inset-0 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500",
           config.glow,
-          isDark ? "bg-indigo-500/40" : "bg-amber-500/40"
+          isDark ? "bg-emerald-500/40" : "bg-amber-500/40"
         )}
         aria-hidden="true"
       />
@@ -89,7 +94,7 @@ export function ThemeToggle({ className, size = "md" }: ThemeToggleProps) {
             className="absolute"
           >
             <Moon
-              className={cn(config.icon, "text-indigo-400 drop-shadow-[0_0_4px_rgba(129,140,248,0.5)]")}
+              className={cn(config.icon, "text-emerald-300 drop-shadow-[0_0_6px_rgba(31,188,155,0.65)]")}
               fill="currentColor"
               strokeWidth={1.5}
             />

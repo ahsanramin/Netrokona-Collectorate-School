@@ -1,5 +1,7 @@
 "use client";
 
+/* Aurum Prime X component layer — premium navy, emerald, gold and cream design. */
+
 import { LucideIcon, Inbox, Sparkles } from "lucide-react";
 import { ReactNode } from "react";
 import { motion } from "framer-motion";

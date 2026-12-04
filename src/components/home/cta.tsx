@@ -1,5 +1,7 @@
 "use client";
 
+/* Aurum Prime X component layer — premium navy, emerald, gold and cream design. */
+
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import {
@@ -144,7 +146,7 @@ export function CTA() {
                   style={{ fontSize: "13px", fontWeight: 900, letterSpacing: "6px" }}
                 >
                   <textPath href="#circlePath">
-                    NETRAKONA COLLECTORATE SCHOOL · EIIN 138346 · SINCE 2016 ·
+                    NETROKONA COLLECTORATE SCHOOL · EIIN 138346 · SINCE 2016 ·
                   </textPath>
                 </text>
               </svg>
@@ -318,7 +320,7 @@ export function CTA() {
               >
                 Applications are open for the 2027 session at{" "}
                 <span className="font-black text-[var(--fg)]">
-                  Netrakona Collectorate School
+                  Netrokona Collectorate School
                 </span>{" "}
                 — the only secondary school run by the Netrokona District
                 Administration. A place where discipline meets opportunity.

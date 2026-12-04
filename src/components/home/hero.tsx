@@ -1,5 +1,7 @@
 "use client";
 
+/* Aurum Prime X component layer — premium navy, emerald, gold and cream design. */
+
 /* ============================================================================
  * NETROKONA COLLECTORATE SCHOOL — PREMIUM HERO BANNER
  * ----------------------------------------------------------------------------
@@ -9,7 +11,7 @@
  * Motto       : Knowledge · Discipline · Service
  * Language    : 100% English
  * Banners     : Three official school photographs supplied by the project owner
- * Design      : Aurum Prime — deep navy, emerald, antique gold and warm cream
+ * Design      : Aurum Prime X — deep navy, emerald, antique gold and warm cream
  * Motion      : Ken Burns imagery, character reveals, aurora light, particles,
  *               crest drawing, pointer spotlight, swipe and keyboard controls
  *

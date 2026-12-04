@@ -1,3 +1,4 @@
+/* Aurum Prime X component layer — premium navy, emerald, gold and cream design. */
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
@@ -95,7 +96,7 @@ export const Card = React.forwardRef<HTMLDivElement, CardProps>(
         ref={ref}
         className={cn(
           // Base styles
-          "group relative rounded-2xl transition-all duration-300 ease-out overflow-hidden",
+          "group relative premium-lift rounded-2xl transition-all duration-300 ease-out overflow-hidden",
           
           // Variant styles
           VARIANTS[variant],

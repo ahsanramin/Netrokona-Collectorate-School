@@ -1,5 +1,7 @@
 "use client";
 
+/* Aurum Prime X component layer — premium navy, emerald, gold and cream design. */
+
 import { createContext, useContext, useState, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
