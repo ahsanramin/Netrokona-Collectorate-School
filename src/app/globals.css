@@ -196,7 +196,7 @@
         border-color: var(--border);
     }
     html {
-        scroll-behavior: smooth;
+        scroll-behavior: auto;
         scroll-padding-top: 6rem;
         -webkit-text-size-adjust: 100%;
         -webkit-tap-highlight-color: transparent;
@@ -1360,7 +1360,7 @@
             radial-gradient(circle at 12% -10%, color-mix(in srgb, var(--primary) 9%, transparent), transparent 34rem),
             radial-gradient(circle at 92% 0%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 30rem),
             linear-gradient(180deg, color-mix(in srgb, var(--bg) 96%, white), var(--bg));
-        background-attachment: fixed;
+        background-attachment: scroll;
         overflow-x: clip;
     }
     .dark body {
@@ -1447,5 +1447,38 @@
     }
     @media (max-width: 480px) {
         .premium-glass-panel { border-radius: 1.5rem; }
+    }
+}
+
+
+/* Fast-scroll performance layer: keep the premium look without forcing
+   the browser to repaint huge fixed backgrounds and heavy glass on every
+   scroll frame. */
+@layer base {
+    html { scroll-behavior: auto; }
+    body { background-attachment: scroll; }
+    main > section {
+        content-visibility: auto;
+        contain-intrinsic-size: auto 900px;
+    }
+    [class*="backdrop-blur"] {
+        backdrop-filter: blur(8px) saturate(140%) !important;
+        -webkit-backdrop-filter: blur(8px) saturate(140%) !important;
+    }
+    .premium-glass-panel {
+        backdrop-filter: blur(10px) saturate(145%);
+        -webkit-backdrop-filter: blur(10px) saturate(145%);
+    }
+    @media (max-width: 768px), (hover: none) {
+        [class*="backdrop-blur"] {
+            backdrop-filter: blur(5px) saturate(130%) !important;
+            -webkit-backdrop-filter: blur(5px) saturate(130%) !important;
+        }
+        .animate-drift-1,
+        .animate-drift-2,
+        .animate-drift-3,
+        .animate-float {
+            animation: none !important;
+        }
     }
 }

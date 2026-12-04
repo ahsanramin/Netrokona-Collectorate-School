@@ -490,7 +490,7 @@ export default function RootLayout({
       lang="en"
       dir="ltr"
       suppressHydrationWarning
-      data-scroll-behavior="smooth"
+      data-scroll-behavior="auto"
       className={`${manrope.variable} ${fraunces.variable} ${jetbrainsMono.variable}`}
     >
       <head>
