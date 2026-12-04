@@ -111,10 +111,10 @@ interface HeroStat {
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export const HERO_IMAGE_1 =
-  "https://i.ibb.co.com/DH1WDMGb/netrokona-collectorate-school-photo-1.jpg";
+  "https://i.ibb.co.com/HpqZbmx7/Whats-App-Image-2026-12-03-at-21-18-09.jpg";
 
 export const HERO_IMAGE_2 =
-  "https://i.ibb.co.com/hRVHTmz4/netrokona-collectorate-school-photo-2.jpg";
+  "https://i.ibb.co.com/DH1WDMGb/netrokona-collectorate-school-photo-1.jpg";
 
 export const HERO_IMAGE_3 =
   "https://i.ibb.co.com/7xsgCQCG/netrokona-collectorate-school-photo-3.jpg";
@@ -151,8 +151,8 @@ function createDefaultSlides(
       id: "school-community",
       image: images[0],
       badge: "Admissions Open — Session 2027",
-      chapter: "Chapter 01 · Our Community",
-      caption: "Teachers and school leaders together at a club inauguration",
+      chapter: "Chapter 01 · Our Campus",
+      caption: "Netrokona Collectorate School at the Old Collectorate premises",
       titleWords: ["A", "Future", "Built", "on"],
       highlight: "Discipline",
       titleWords2: ["&", "Excellence."],
@@ -163,15 +163,15 @@ function createDefaultSlides(
       secondaryText: "Explore Our Campus",
       secondaryLink: aboutHref,
       imageAlt:
-        "Teachers and school leaders gathered for a club inauguration at Netrokona Collectorate School",
-      imagePosition: "center 42%",
+        "Netrokona Collectorate School campus and students",
+      imagePosition: "center",
     },
     {
       id: "district-leadership",
       image: images[1],
       badge: "District Administration School · EIIN 138346",
-      chapter: "Chapter 02 · Trusted Leadership",
-      caption: "A caring faculty community guiding every learner",
+      chapter: "Chapter 02 · Our Community",
+      caption: "Teachers and school leaders together at a club inauguration",
       titleWords: ["Knowledge.", "Discipline."],
       highlight: "Service.",
       titleWords2: ["Our", "Promise."],
@@ -182,8 +182,8 @@ function createDefaultSlides(
       secondaryText: "Apply for Admission",
       secondaryLink: admissionsHref,
       imageAlt:
-        "Faculty and guests together at Netrokona Collectorate School",
-      imagePosition: "center 40%",
+        "Teachers and school leaders gathered for a club inauguration at Netrokona Collectorate School",
+      imagePosition: "center 42%",
     },
     {
       id: "classroom-life",

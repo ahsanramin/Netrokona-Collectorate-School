@@ -65,8 +65,8 @@ const SITE_MOTTO = "Knowledge · Discipline · Service";
 const SITE_EIIN = "138346";
 const SITE_ESTABLISHED = "2016";
 const SITE_LOGO = "https://i.ibb.co.com/DBVgsGm/LOGO-2.jpg";
-const SITE_HERO_1 = "https://i.ibb.co.com/DH1WDMGb/netrokona-collectorate-school-photo-1.jpg";
-const SITE_HERO_2 = "https://i.ibb.co.com/hRVHTmz4/netrokona-collectorate-school-photo-2.jpg";
+const SITE_HERO_1 = "https://i.ibb.co.com/HpqZbmx7/Whats-App-Image-2026-12-03-at-21-18-09.jpg";
+const SITE_HERO_2 = "https://i.ibb.co.com/DH1WDMGb/netrokona-collectorate-school-photo-1.jpg";
 const SITE_HERO_3 = "https://i.ibb.co.com/7xsgCQCG/netrokona-collectorate-school-photo-3.jpg";
 
 const SITE_PHONE = "+880 1793-716822";
