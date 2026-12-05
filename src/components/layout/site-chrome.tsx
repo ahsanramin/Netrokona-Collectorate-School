@@ -26,7 +26,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
     <>
       <Navbar />
 
-      <main className="relative flex-1 pt-24">{children}</main>
+      <main className="relative min-h-screen flex-1 pt-24">{children}</main>
 
       <Footer />
     </>

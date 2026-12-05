@@ -146,7 +146,7 @@ export default function HomePage() {
       lastFetchRef.current = Date.now();
       setData(home);
       setStatus("ready");
-      if (silent) toast.success("Homepage refreshed", { duration: 1800 });
+      
     } catch {
       setStatus((current) => (data || current === "ready" ? "ready" : "error"));
       if (silent) toast.error("Could not refresh homepage data.");
@@ -246,11 +246,7 @@ export default function HomePage() {
   ];
 
   return (
-    <motion.main
-      initial={reduceMotion ? false : { opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.65, ease: EASE }}
-    >
+    <div className="min-h-screen">
       <AnimatePresence>
         {refreshing && (
           <motion.div
@@ -288,6 +284,6 @@ export default function HomePage() {
           </span>
         </div>
       </footer>
-    </motion.main>
+    </div>
   );
 }
