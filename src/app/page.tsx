@@ -51,6 +51,7 @@ const BlogPreview = dynamic(() => import("@/components/home/blog-preview").then(
 const Testimonials = dynamic(() => import("@/components/home/testimonials").then((m) => m.Testimonials));
 const Partners = dynamic(() => import("@/components/home/partners").then((m) => m.Partners));
 const FAQ = dynamic(() => import("@/components/home/faq").then((m) => m.FAQ));
+const ReviewsSection = dynamic(() => import("@/components/home/reviews-section").then((m) => m.ReviewsSection));
 const CTA = dynamic(() => import("@/components/home/cta").then((m) => m.CTA));
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
@@ -242,6 +243,7 @@ export default function HomePage() {
     { name: "Testimonials", content: <Testimonials testimonials={home.testimonials || []} /> },
     { name: "Partners", content: <Partners /> },
     { name: "Frequently Asked Questions", content: <FAQ faqs={home.faqs || []} /> },
+    { name: "Reviews", content: <ReviewsSection /> },
     { name: "Admission", content: <CTA /> },
   ];
 

@@ -40,6 +40,7 @@ const ADMIN_NAV = [
     links: [
       { href: "/dashboard/admin/admissions", label: "Admissions", icon: GraduationCap },
       { href: "/dashboard/admin/contacts", label: "Messages", icon: Mail },
+      { href: "/dashboard/admin/reviews", label: "Reviews", icon: Mail },
     ],
   },
   {

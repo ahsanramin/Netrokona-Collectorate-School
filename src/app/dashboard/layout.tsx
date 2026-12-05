@@ -171,6 +171,7 @@ const ADMIN_SECTIONS: NavSection[] = [
         icon: GraduationCap,
       },
       { href: "/dashboard/admin/contacts", label: "Contacts", icon: Mail },
+      { href: "/dashboard/admin/reviews", label: "Reviews", icon: Mail },
     ],
   },
   {

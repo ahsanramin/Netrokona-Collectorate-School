@@ -44,7 +44,7 @@ export function Navbar() {
   const [moreOpen, setMoreOpen] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
-  const { isAuthenticated, isAdmin, loading } = useAuth();
+  const { user, isAuthenticated, isAdmin, loading } = useAuth();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -212,6 +212,7 @@ export function Navbar() {
               <div className="w-24 h-10 bg-[var(--bg-soft)]/60 backdrop-blur-md animate-pulse rounded-xl hidden sm:block ring-1 ring-inset ring-white/[0.04]" />
             ) : isAuthenticated ? (
               <div className="hidden sm:flex items-center gap-2">
+                {user?.image ? <img src={user.image} alt={user.name || "Profile"} className="h-10 w-10 rounded-full object-cover ring-2 ring-emerald-500/30" /> : null}
                 <Link href={isAdmin ? "/dashboard/admin" : "/dashboard/member"}>
                   <Button className="relative gradient-brand shadow-lg shadow-brand-500/25 hover:shadow-xl hover:shadow-brand-500/30 hover:scale-[1.02] transition-all duration-300 font-bold h-10 px-5 rounded-xl group overflow-hidden ring-1 ring-inset ring-white/20">
                     <span className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/25 to-transparent" />
