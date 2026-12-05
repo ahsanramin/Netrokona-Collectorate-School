@@ -992,15 +992,15 @@ export function TeachersSection({
 
                           {/* Actions */}
                           <div className="relative mt-auto pt-6">
-                            <div className="flex items-center gap-2">
+                            <div className="flex flex-wrap items-center gap-2">
                               <Link
                                 href={profileHref}
                                 aria-label={`View ${name}'s full profile`}
-                                className="teacher-view-profile group/link relative inline-flex min-w-0 flex-1 items-center justify-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-[#0E7C66] to-[#0A4D5C] px-4 py-3.5 text-sm font-black text-white shadow-lg shadow-[#0E7C66]/22 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E7C66] focus-visible:ring-offset-2"
+                                className="teacher-view-profile group/link relative inline-flex w-full basis-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-[#0E7C66] to-[#0A4D5C] px-4 py-3.5 text-sm font-black text-white shadow-lg shadow-[#0E7C66]/22 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E7C66] focus-visible:ring-offset-2"
                               >
                                 <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition duration-1000 group-hover/link:translate-x-full" />
-                                <span className="relative truncate">
-                                  View Profile
+                                <span className="relative whitespace-nowrap">
+                                  View Details
                                 </span>
                                 <ArrowRight className="relative h-4 w-4 shrink-0 transition-transform group-hover/link:translate-x-1" />
                               </Link>

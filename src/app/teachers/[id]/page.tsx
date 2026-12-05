@@ -396,7 +396,7 @@ export default function TeacherDetailPage() {
                         {rt.qualification && <p className="mt-2 flex items-center gap-1.5 text-xs font-semibold text-[var(--fg-muted)]"><GraduationCap className="h-3.5 w-3.5 shrink-0" />{rt.qualification}</p>}
                         {rt.email && <p className="mt-1.5 flex max-w-full items-center gap-1.5 text-xs font-semibold text-[var(--fg-muted)]"><Mail className="h-3.5 w-3.5 shrink-0" /><span className="truncate">{rt.email}</span></p>}
                         {rt.address && <p className="mt-1.5 flex items-start gap-1.5 text-xs font-semibold text-[var(--fg-muted)]"><MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0" /><span className="line-clamp-2">{rt.address}</span></p>}
-                        <span className="teacher-view-profile mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-black uppercase tracking-[0.14em] text-white">View Profile</span>
+                        <span className="teacher-view-profile mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-black uppercase tracking-[0.14em] text-white">View Details</span>
                       </div>
                     </Link>
                   ))}

@@ -768,7 +768,7 @@ export default function TeachersPage() {
                                   : "bg-blue-500 hover:bg-blue-600 shadow-blue-500/25"
                               }`}
                             >
-                              View Profile
+                              View Details
                               <ArrowRight
                                 className="h-3 w-3"
                                 strokeWidth={2.5}
@@ -1258,7 +1258,7 @@ export default function TeachersPage() {
                                 </button>
                               </div>
                               <span className="inline-flex items-center justify-center gap-2 w-full py-2 rounded-xl bg-white/20 backdrop-blur-md text-white text-[11px] font-black uppercase tracking-widest border border-white/20 group-hover:bg-brand-500 transition-colors">
-                                View Profile{" "}
+                                View Details{" "}
                                 <ArrowRight
                                   className="h-3.5 w-3.5"
                                   strokeWidth={2.5}
@@ -1378,7 +1378,7 @@ export default function TeachersPage() {
                                 Share
                               </button>
                               <span className="teacher-view-profile ml-auto inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-[10px] font-black uppercase tracking-[0.14em] text-white group-hover:gap-2.5 transition-all">
-                                View Profile
+                                View Details
                                 <ArrowRight
                                   className="h-3 w-3"
                                   strokeWidth={2.5}
