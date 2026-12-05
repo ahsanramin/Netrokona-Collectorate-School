@@ -34,7 +34,7 @@ interface PageHeaderProps {
 
 export function PageHeader({ title, subtitle, breadcrumbs = [] }: PageHeaderProps) {
   return (
-    <section className="relative pt-32 pb-24 lg:pt-40 lg:pb-32 overflow-hidden border-b border-[var(--border)] bg-[var(--bg)]">
+    <section className="relative pt-28 pb-16 sm:pt-32 sm:pb-24 lg:pt-40 lg:pb-32 overflow-hidden border-b border-[var(--border)] bg-[var(--bg)]">
       
       {/* ================= PREMIUM BACKGROUND ================= */}
       {/* Grid Pattern */}
@@ -101,7 +101,7 @@ export function PageHeader({ title, subtitle, breadcrumbs = [] }: PageHeaderProp
         {/* Massive Title */}
         <motion.h1 
           variants={itemVariants}
-          className="text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-black font-display leading-[1.05] tracking-tighter mb-6 max-w-4xl text-balance text-[var(--fg)]"
+          className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-black font-display leading-[1.05] tracking-tighter mb-6 max-w-4xl text-balance text-[var(--fg)]"
         >
           {title}
         </motion.h1>

@@ -1511,3 +1511,22 @@
         box-shadow: 0 42px 90px -42px rgba(10,22,40,.65), 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent) !important;
     }
 }
+
+/* Responsive safety layer for phones, tablets and small laptops. */
+@layer base {
+    html, body { max-width: 100%; overflow-x: clip; }
+    img, video, iframe, canvas, svg { max-width: 100%; }
+    h1, h2, h3, h4, p, a, button, span { overflow-wrap: anywhere; }
+    input, select, textarea { max-width: 100%; }
+    [class*="grid"] > *, [class*="flex"] > * { min-width: 0; }
+    @media (max-width: 768px) {
+        input, select, textarea { font-size: 16px !important; }
+        table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        [role="dialog"] { max-width: calc(100vw - 1.5rem) !important; max-height: calc(100dvh - 1.5rem) !important; }
+        section { scroll-margin-top: 5.5rem; }
+    }
+    @media (max-width: 480px) {
+        h1 { font-size: clamp(2rem, 11vw, 2.75rem) !important; line-height: 1.08 !important; }
+        h2 { font-size: clamp(1.65rem, 8vw, 2.25rem) !important; line-height: 1.12 !important; }
+    }
+}

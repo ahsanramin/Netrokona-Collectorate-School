@@ -105,7 +105,7 @@ export function Navbar() {
 
             {/* FULL NAME OF SCHOOL */}
             <div className="block whitespace-nowrap">
-              <p className="font-extrabold text-sm sm:text-base lg:text-lg leading-tight gradient-text tracking-tight flex items-center gap-1.5">
+              <p className="font-extrabold text-[13px] leading-tight sm:text-base lg:text-lg leading-tight gradient-text tracking-tight flex items-center gap-1.5">
                 Netrokona Collectorate School
               </p>
               <p className="text-[8px] sm:text-[9px] lg:text-[10px] text-[var(--fg-muted)] tracking-[0.2em] sm:tracking-[0.24em] uppercase font-black">

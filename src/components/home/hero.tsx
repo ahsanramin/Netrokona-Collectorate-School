@@ -883,7 +883,7 @@ export function Hero({
       </motion.a>
 
       {/* Main content */}
-      <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-4 pb-36 pt-36 sm:px-6 lg:px-8 lg:pb-40 lg:pt-40">
+      <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-4 pb-28 pt-28 sm:px-6 sm:pb-36 sm:pt-36 lg:px-8 lg:pb-40 lg:pt-40">
         <AnimatePresence mode="wait" initial={false} custom={direction}>
           <motion.div
             key={`content-${slide.id}`}
