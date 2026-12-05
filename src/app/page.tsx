@@ -34,23 +34,24 @@ import { toast } from "sonner";
 import { api } from "@/lib/api";
 import { demoArticles, demoEvents, demoNotices, withDemoFallback } from "@/lib/demo-content";
 import { Hero } from "@/components/home/hero";
-import { NoticeBoard } from "@/components/home/notice-board";
-import { Chairman } from "@/components/home/chairman";
-import { Principal } from "@/components/home/principal";
-import { VicePrincipal } from "@/components/home/vice-principal";
-import { Stats } from "@/components/home/stats";
-import { GoverningInfo } from "@/components/home/governing-info";
-import { HowWeWork } from "@/components/home/how-we-work";
-import { TrustSection } from "@/components/home/trust-section";
-import { TeachersSection } from "@/components/home/teachers-section";
-import { GalleryPreview } from "@/components/home/gallery-preview";
-import { Achievements } from "@/components/home/achievements";
-import { UpcomingEvents } from "@/components/home/upcoming-events";
-import { BlogPreview } from "@/components/home/blog-preview";
-import { Testimonials } from "@/components/home/testimonials";
-import { Partners } from "@/components/home/partners";
-import { FAQ } from "@/components/home/faq";
-import { CTA } from "@/components/home/cta";
+import dynamic from "next/dynamic";
+const NoticeBoard = dynamic(() => import("@/components/home/notice-board").then((m) => m.NoticeBoard));
+const Chairman = dynamic(() => import("@/components/home/chairman").then((m) => m.Chairman));
+const Principal = dynamic(() => import("@/components/home/principal").then((m) => m.Principal));
+const VicePrincipal = dynamic(() => import("@/components/home/vice-principal").then((m) => m.VicePrincipal));
+const Stats = dynamic(() => import("@/components/home/stats").then((m) => m.Stats));
+const GoverningInfo = dynamic(() => import("@/components/home/governing-info").then((m) => m.GoverningInfo));
+const HowWeWork = dynamic(() => import("@/components/home/how-we-work").then((m) => m.HowWeWork));
+const TrustSection = dynamic(() => import("@/components/home/trust-section").then((m) => m.TrustSection));
+const TeachersSection = dynamic(() => import("@/components/home/teachers-section").then((m) => m.TeachersSection));
+const GalleryPreview = dynamic(() => import("@/components/home/gallery-preview").then((m) => m.GalleryPreview));
+const Achievements = dynamic(() => import("@/components/home/achievements").then((m) => m.Achievements));
+const UpcomingEvents = dynamic(() => import("@/components/home/upcoming-events").then((m) => m.UpcomingEvents));
+const BlogPreview = dynamic(() => import("@/components/home/blog-preview").then((m) => m.BlogPreview));
+const Testimonials = dynamic(() => import("@/components/home/testimonials").then((m) => m.Testimonials));
+const Partners = dynamic(() => import("@/components/home/partners").then((m) => m.Partners));
+const FAQ = dynamic(() => import("@/components/home/faq").then((m) => m.FAQ));
+const CTA = dynamic(() => import("@/components/home/cta").then((m) => m.CTA));
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 
@@ -63,11 +64,11 @@ type LoadState = "loading" | "ready" | "error";
 
 function readCache(): HomeData | null {
   try {
-    const raw = sessionStorage.getItem(CACHE_KEY);
+    const raw = localStorage.getItem(CACHE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as { data?: HomeData; timestamp?: number };
     if (!parsed.data || !parsed.timestamp) return null;
-    return Date.now() - parsed.timestamp < CACHE_TTL_MS ? parsed.data : null;
+    return parsed.data; // Render stale cache instantly, then refresh in background.
   } catch {
     return null;
   }
@@ -75,7 +76,7 @@ function readCache(): HomeData | null {
 
 function writeCache(data: HomeData) {
   try {
-    sessionStorage.setItem(CACHE_KEY, JSON.stringify({ data, timestamp: Date.now() }));
+    localStorage.setItem(CACHE_KEY, JSON.stringify({ data, timestamp: Date.now() }));
   } catch {
     // Cache is an enhancement only.
   }
@@ -189,7 +190,7 @@ export default function HomePage() {
     return () => window.removeEventListener("focus", onFocus);
   }, [fetchHomeData]);
 
-  if (status === "loading" && !data) return <HomeSkeleton />;
+  if (status === "loading" && !data) return (<main><Hero /><HomeSkeleton /></main>);
 
   if (status === "error" && !data) {
     return (
