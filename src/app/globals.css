@@ -1457,10 +1457,6 @@
 @layer base {
     html { scroll-behavior: auto; }
     body { background-attachment: scroll; }
-    main > section {
-        content-visibility: auto;
-        contain-intrinsic-size: auto 900px;
-    }
     [class*="backdrop-blur"] {
         backdrop-filter: blur(8px) saturate(140%) !important;
         -webkit-backdrop-filter: blur(8px) saturate(140%) !important;
