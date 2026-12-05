@@ -208,8 +208,41 @@ export function extractArray<T = unknown>(response: unknown): T[] {
   return [];
 }
 
+const PUBLIC_CACHE_PREFIX = "ncs-public-api-cache:";
+const PUBLIC_CACHE_PATHS = ["/api/home", "/api/teachers", "/api/notices", "/api/articles", "/api/events", "/api/achievements", "/api/gallery", "/api/governing-body"];
+
+function isPublicCacheable(path: string) {
+  if (typeof window === "undefined" || window.location.pathname.startsWith("/dashboard")) return false;
+  const pathname = path.split("?")[0];
+  return PUBLIC_CACHE_PATHS.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
+}
+
+async function cachedGet<T>(path: string, init: RequestInit = {}): Promise<ApiResult<T>> {
+  if (!isPublicCacheable(path) || init.method) return request<T>(path, init);
+  const key = `${PUBLIC_CACHE_PREFIX}${path}`;
+  try {
+    const raw = localStorage.getItem(key);
+    if (raw) {
+      const cached = JSON.parse(raw) as { data?: ApiResult<T> };
+      if (cached.data !== undefined) {
+        void request<T>(path, init).then((fresh) => {
+          if (!(fresh && typeof fresh === "object" && "success" in fresh && fresh.success === false)) {
+            try { localStorage.setItem(key, JSON.stringify({ data: fresh, timestamp: Date.now() })); } catch {}
+          }
+        });
+        return cached.data;
+      }
+    }
+  } catch {}
+  const fresh = await request<T>(path, init);
+  if (!(fresh && typeof fresh === "object" && "success" in fresh && fresh.success === false)) {
+    try { localStorage.setItem(key, JSON.stringify({ data: fresh, timestamp: Date.now() })); } catch {}
+  }
+  return fresh;
+}
+
 export const api = {
-  get: <T>(path: string, init: RequestInit = {}) => request<T>(path, init),
+  get: <T>(path: string, init: RequestInit = {}) => cachedGet<T>(path, init),
 
   post: <T>(path: string, body?: unknown) =>
     request<T>(path, {
