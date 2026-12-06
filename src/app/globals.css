@@ -1542,3 +1542,9 @@
  .premium-lift{transition:transform .35s ease,box-shadow .35s ease}.premium-lift:hover{transform:translateY(-6px);box-shadow:0 34px 75px -34px rgba(10,35,60,.55)!important}
  section{position:relative}
 }
+@layer base{
+ .dark{--bg:#06121f;--bg-soft:#0a1d2e;--card:#0d2438;--fg:#f5f8f7;--fg-muted:#c3d2d8;--border:#27506b}
+ .dark body{background-image:radial-gradient(circle at 10% 0%,rgba(201,162,39,.16),transparent 34rem),radial-gradient(circle at 95% 12%,rgba(14,124,102,.20),transparent 36rem),linear-gradient(180deg,#04101d,#071a2a 55%,#04101d)!important;color:#f5f8f7}
+ .dark .premium-glass-panel{background:linear-gradient(145deg,rgba(13,36,56,.94),rgba(7,45,43,.88))!important;color:#f5f8f7}
+ h2{line-height:1.14!important;padding-bottom:.08em}
+}
