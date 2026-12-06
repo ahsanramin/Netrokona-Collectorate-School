@@ -131,7 +131,7 @@ function Lightbox({
             sizes="90vw"
             className="object-contain"
             priority
-            unoptimized
+           
           />
           <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent p-5 sm:p-7">
             <p className="text-[10px] font-black uppercase tracking-[0.18em] text-white/65">
@@ -377,8 +377,8 @@ export function GalleryPreview({
                     fill
                     sizes="100vw"
                     quality={92}
-                    unoptimized
-                    className="object-cover saturate-[1.06] contrast-[1.03]"
+                   
+                    className="object-contain bg-[#07182b] saturate-[1.06] contrast-[1.03]"
                   />
                 </motion.span>
               </motion.button>

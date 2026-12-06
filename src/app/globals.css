@@ -1531,59 +1531,14 @@
     }
 }
 
-/* Human-touch education design layer: calm school colours, solid surfaces,
-   consistent line icons and restrained motion. Function first. */
+/* Premium Aurum restoration: rich navy emerald gold, glass, depth and motion. */
 @layer base {
-    :root {
-        --bg: #f7f8f7;
-        --bg-soft: #eef2ef;
-        --primary: #147a5a;
-        --primary-hover: #0f6549;
-        --accent: #b9975b;
-        --accent-hover: #9a7d45;
-        --border: #dfe5e0;
-    }
-    body { background-image: none !important; }
-    svg.lucide { stroke-width: 1.8; }
-    [class*="backdrop-blur"] {
-        backdrop-filter: none !important;
-        -webkit-backdrop-filter: none !important;
-    }
-    .premium-glass-panel {
-        background: var(--card) !important;
-        backdrop-filter: none !important;
-        box-shadow: 0 8px 24px rgba(18, 53, 91, .08) !important;
-    }
-    .premium-gradient-text {
-        background: none !important;
-        color: #12355b !important;
-        animation: none !important;
-    }
-    .dark .premium-gradient-text { color: #f2f5f3 !important; }
-    .premium-lift:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(18,53,91,.10) !important; }
-    .teacher-card-premium {
-        background-image: none !important;
-        background-color: var(--card) !important;
-        box-shadow: 0 6px 20px rgba(18,53,91,.07) !important;
-    }
-    .teacher-card-premium::before { display: none !important; }
-    .teacher-view-profile {
-        background-image: none !important;
-        background-color: #147a5a !important;
-        box-shadow: none !important;
-    }
-    .animate-drift-1, .animate-drift-2, .animate-drift-3, .animate-float { animation: none !important; }
-}
-
-/* Speed layer: calm education site, minimal motion and paint cost. */
-@layer base {
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .15s !important;
-    scroll-behavior: auto !important;
-  }
-  .animate-spin { animation-duration: 1s !important; animation-iteration-count: infinite !important; }
-  [class*="shadow-"] { box-shadow: 0 4px 14px rgba(18,53,91,.06) !important; }
-  [class*="blur-"] { filter: none !important; }
+ :root{--bg:#f4f1e8;--bg-soft:#e9f2ed;--primary:#0e7c66;--accent:#c9a227;--border:#d8cfae}
+ body{background-image:radial-gradient(circle at 10% 0%,rgba(201,162,39,.18),transparent 34rem),radial-gradient(circle at 95% 12%,rgba(14,124,102,.16),transparent 36rem),linear-gradient(180deg,#fbf8ef,#eef5f0 55%,#f8f3e4)!important}
+ [class*="backdrop-blur"]{backdrop-filter:blur(16px) saturate(145%)!important;-webkit-backdrop-filter:blur(16px) saturate(145%)!important}
+ .premium-glass-panel{background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(255,248,220,.58))!important;box-shadow:0 28px 70px -34px rgba(10,35,60,.48),inset 0 1px 0 rgba(255,255,255,.8)!important}
+ .premium-gradient-text{background:linear-gradient(100deg,#0a2e4f,#0e7c66 45%,#c9a227)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+ .dark .premium-gradient-text{background:linear-gradient(100deg,#fff,#7ee2c3 48%,#f2d67c)!important;-webkit-background-clip:text!important;background-clip:text!important}
+ .premium-lift{transition:transform .35s ease,box-shadow .35s ease}.premium-lift:hover{transform:translateY(-6px);box-shadow:0 34px 75px -34px rgba(10,35,60,.55)!important}
+ section{position:relative}
 }

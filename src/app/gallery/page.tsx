@@ -786,9 +786,9 @@ export default function GalleryPage() {
                     src={img.image}
                     alt={img.title || "Gallery image"}
                     fill
-                    className="object-cover group-hover:scale-[1.08] transition-transform duration-[900ms] ease-out"
+                    className="object-contain bg-[#07182b] group-hover:scale-[1.08] transition-transform duration-[900ms] ease-out"
                     sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
-                    unoptimized
+                   
                   />
 
                   <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-60 group-hover:opacity-100 transition-opacity duration-500" />
@@ -849,9 +849,9 @@ export default function GalleryPage() {
                   src={img.image}
                   alt={img.title || "Gallery image"}
                   fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                  className="object-contain bg-[#07182b] group-hover:scale-105 transition-transform duration-700 ease-out"
                   sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
-                  unoptimized
+                 
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                 <div className="absolute inset-0 flex flex-col justify-end p-3 text-left opacity-0 group-hover:opacity-100 transition-opacity duration-500">
@@ -1132,7 +1132,7 @@ export default function GalleryPage() {
                       ? "object-contain transition-transform duration-500"
                       : "object-contain transition-transform duration-500"
                   }
-                  unoptimized
+                 
                   priority
                 />
               </motion.div>
@@ -1165,9 +1165,9 @@ export default function GalleryPage() {
                         src={t.image}
                         alt={t.title || `Thumbnail ${i + 1}`}
                         fill
-                        className="object-cover"
+                        className="object-contain bg-[#07182b]"
                         sizes="64px"
-                        unoptimized
+                       
                       />
                     </button>
                   ))}
