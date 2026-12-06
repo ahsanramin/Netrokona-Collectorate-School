@@ -1529,13 +1529,13 @@ export default function AdminTeachers() {
                     : "text-[var(--fg-muted)]/60"
                 }`}
               >
-                {(form.bio || "").length}/1000
+                {(form.bio || "").length}/5000
               </span>
             }
           >
             <Textarea
               rows={5}
-              maxLength={1000}
+              maxLength={5000}
               value={form.bio}
               onChange={(e) => setForm({ ...form, bio: e.target.value })}
               placeholder="Write a short, impactful biography…"
