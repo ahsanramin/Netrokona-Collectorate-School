@@ -1548,16 +1548,11 @@
  .dark .premium-glass-panel{background:linear-gradient(145deg,rgba(13,36,56,.94),rgba(7,45,43,.88))!important;color:#f5f8f7}
  h2{line-height:1.14!important;padding-bottom:.08em}
 }
-/* Ultra premium AI design layer */
-@keyframes aurumShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-@keyframes aurumFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+/* Premium but stable: no continuous repaint animations or section overlays. */
 @layer base{
- body{background-size:180% 180%!important;animation:aurumShift 18s ease infinite}
- h1,h2{background:linear-gradient(100deg,#07182b,#0e7c66 42%,#c9a227 72%,#07182b);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:aurumShift 7s ease infinite}
- .dark h1,.dark h2{background:linear-gradient(100deg,#fff,#7ee2c3 42%,#f2d67c 72%,#fff);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent}
- [class*="rounded-"][class*="border"]{box-shadow:0 24px 60px -34px rgba(7,24,43,.48),inset 0 1px 0 rgba(255,255,255,.45)}
- button,a[class*="rounded"]{transition:transform .3s ease,box-shadow .3s ease,filter .3s ease}
- button:hover,a[class*="rounded"]:hover{transform:translateY(-2px);filter:saturate(1.12);box-shadow:0 20px 45px -22px rgba(14,124,102,.65)}
- img{filter:saturate(1.08) contrast(1.04)}
- section::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 12% 8%,rgba(201,162,39,.10),transparent 28rem),radial-gradient(circle at 88% 18%,rgba(14,124,102,.10),transparent 30rem)}
+ body{animation:none!important;background-size:auto!important}
+ h1,h2{animation:none!important}
+ section::before{content:none!important}
+ [class*="backdrop-blur"]{backdrop-filter:blur(8px) saturate(130%)!important;-webkit-backdrop-filter:blur(8px) saturate(130%)!important}
+ *{scroll-behavior:auto!important}
 }
