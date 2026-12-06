@@ -452,7 +452,7 @@ export default function DashboardLayout({
                   alt={`${SCHOOL.short} Logo`}
                   fill
                   className="object-cover"
-                  unoptimized
+                 
                 />
               </div>
             </div>
@@ -516,8 +516,8 @@ export default function DashboardLayout({
               >
                 <div className="relative shrink-0">
                   <div className="absolute inset-0 -m-1 bg-brand-500/20 rounded-full blur-md" />
-                  <div className="relative w-10 h-10 rounded-full gradient-brand text-white grid place-items-center font-black text-sm ring-2 ring-white/20 shadow-lg">
-                    {userInitials}
+                  <div className="relative w-10 h-10 rounded-full gradient-brand text-white grid place-items-center font-black text-sm ring-2 ring-white/20 shadow-lg overflow-hidden">
+                    {user?.image ? <img src={user.image} alt={userName} className="w-full h-full object-cover" /> : userInitials}
                   </div>
                   <div className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-500 border-2 border-[var(--card)] shadow-md" />
                 </div>
@@ -953,8 +953,8 @@ export default function DashboardLayout({
               <div className="flex items-center gap-2 px-2 py-1 rounded-lg">
                 <div className="relative">
                   <div className="absolute inset-0 -m-0.5 bg-brand-500/20 rounded-full blur-sm" />
-                  <div className="relative w-8 h-8 rounded-full gradient-brand text-white grid place-items-center font-black text-[10px] ring-1 ring-white/20">
-                    {userInitials}
+                  <div className="relative w-8 h-8 rounded-full gradient-brand text-white grid place-items-center font-black text-[10px] ring-1 ring-white/20 overflow-hidden">
+                    {user?.image ? <img src={user.image} alt={userName} className="w-full h-full object-cover" /> : userInitials}
                   </div>
                 </div>
                 <div className="min-w-0 max-w-[160px]">
