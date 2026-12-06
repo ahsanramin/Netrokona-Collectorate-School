@@ -1574,3 +1574,16 @@
     }
     .animate-drift-1, .animate-drift-2, .animate-drift-3, .animate-float { animation: none !important; }
 }
+
+/* Speed layer: calm education site, minimal motion and paint cost. */
+@layer base {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .15s !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-spin { animation-duration: 1s !important; animation-iteration-count: infinite !important; }
+  [class*="shadow-"] { box-shadow: 0 4px 14px rgba(18,53,91,.06) !important; }
+  [class*="blur-"] { filter: none !important; }
+}
