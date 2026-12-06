@@ -86,7 +86,7 @@ const SCHOOL = {
   address:
     "Old Collectorate Premises, Moktarpur, Netrokona Sadar (Ward 07), Netrokona 2400",
   facebook:
-    "https://www.facebook.com/p/Netrokona-Collectorate-School-100063856718814/",
+    "https://www.facebook.com/p/Netrakona-Collectorate-School-100063856718814/",
   campus: {
     landDecimals: 84.5,
     playgroundDecimals: 40.5,

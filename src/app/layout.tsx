@@ -75,7 +75,7 @@ const SITE_PHONE = "+880 1793-716822";
 const SITE_PHONE_TEL = "+8801793716822";
 const SITE_EMAIL = "netrakonacollectorate2016@gmail.com";
 const SITE_FACEBOOK =
-  "https://www.facebook.com/p/Netrokona-Collectorate-School-100063856718814/";
+  "https://www.facebook.com/p/Netrakona-Collectorate-School-100063856718814/";
 
 const SITE_ADDRESS_STREET = "Old Collectorate Premises, Moktarpur";
 const SITE_ADDRESS_LOCALITY = "Netrokona Sadar (Ward 07)";

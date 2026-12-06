@@ -117,7 +117,7 @@ const DEFAULT_SETTINGS = {
 
   /* ---------- Social ---------- */
   facebook:
-    "https://www.facebook.com/p/Netrokona-Collectorate-School-100063856718814/",
+    "https://www.facebook.com/p/Netrakona-Collectorate-School-100063856718814/",
   youtube: "",
   twitter: "",
   instagram: "",
