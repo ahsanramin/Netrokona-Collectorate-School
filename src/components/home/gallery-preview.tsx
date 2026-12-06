@@ -42,7 +42,7 @@ export interface GalleryPreviewProps {
 }
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
-const DEFAULT_AUTOPLAY_MS = 6500;
+const DEFAULT_AUTOPLAY_MS = 3000;
 
 
 
