@@ -11,7 +11,7 @@ import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 import {
   Camera, Plus, Trash2, Upload, Image as ImageIcon, Loader2, Search, X,
-  ImagePlus, Sparkles, Star, Eye, Copy, CheckCheck, Hash, Tag,
+  ImagePlus, Sparkles, Star, Eye, Copy, Pencil, CheckCheck, Hash, Tag,
   ChevronDown, LayoutGrid, List, ArrowUpDown, Download, RefreshCw,
   RotateCcw, AlertCircle, Check, Layers, Calendar, Clock, Maximize2,
   ChevronLeft, ChevronRight, ZoomIn, ZoomOut, ExternalLink, Link2,
@@ -52,7 +52,7 @@ const SORT_OPTIONS: { key: SortKey; label: string }[] = [
 const EASE = [0.22, 1, 0.36, 1] as const;
 const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
 const MAX_TITLE = 120;
-const MAX_CAPTION = 300;
+const MAX_CAPTION = 1000;
 
 const CATEGORY_STYLES: Record<string, { chip: string; dot: string; gradient: string }> = {
   General:    { chip: "bg-slate-500/10 text-slate-600 border-slate-500/20",       dot: "bg-slate-500",   gradient: "from-slate-500/20 to-slate-500/5" },
@@ -291,10 +291,10 @@ function FilterPill({
  * SUB-COMPONENT: GALLERY CARD (GRID)
  * ============================================================ */
 function GalleryCard({
-  img, index, selected, onSelect, onOpen, onDelete, onCopyUrl, query,
+  img, index, selected, onSelect, onOpen, onDelete, onCopyUrl, onEdit, query,
 }: {
   img: GalleryImage; index: number; selected: boolean;
-  onSelect: () => void; onOpen: () => void; onDelete: () => void;
+  onSelect: () => void; onOpen: () => void; onDelete: () => void; onEdit: () => void;
   onCopyUrl: () => void; query: string;
 }) {
   const cs = getCatStyle(img.category);
@@ -399,10 +399,10 @@ function GalleryCard({
  * SUB-COMPONENT: GALLERY ROW (LIST)
  * ============================================================ */
 function GalleryRow({
-  img, index, selected, onSelect, onOpen, onDelete, onCopyUrl, query,
+  img, index, selected, onSelect, onOpen, onDelete, onCopyUrl, onEdit, query,
 }: {
   img: GalleryImage; index: number; selected: boolean;
-  onSelect: () => void; onOpen: () => void; onDelete: () => void;
+  onSelect: () => void; onOpen: () => void; onDelete: () => void; onEdit: () => void;
   onCopyUrl: () => void; query: string;
 }) {
   return (
@@ -474,6 +474,7 @@ function GalleryRow({
         <Button variant="ghost" size="sm" onClick={onCopyUrl} className="h-9 w-9 rounded-lg text-[var(--fg-muted)] hover:text-purple-600 hover:bg-purple-500/10 transition-all" title="Copy URL">
           <Link2 className="h-4 w-4" strokeWidth={2.5} />
         </Button>
+        <Button variant="ghost" size="sm" onClick={onEdit} className="h-9 w-9 rounded-lg text-[var(--fg-muted)]" title="Edit"><Pencil className="h-4 w-4" strokeWidth={2.5} /></Button>
         <Button variant="ghost" size="sm" onClick={onDelete} className="h-9 w-9 rounded-lg text-[var(--fg-muted)] hover:text-rose-600 hover:bg-rose-500/10 transition-all" title="Delete">
           <Trash2 className="h-4 w-4" strokeWidth={2.5} />
         </Button>
@@ -491,6 +492,7 @@ export default function AdminGallery() {
   const [refreshing, setRefreshing] = useState(false);
 
   const [open, setOpen] = useState(false);
+  const [editingId, setEditingId] = useState<string | null>(null);
   const [form, setForm] = useState(emptyForm);
   const [uploading, setUploading] = useState(false);
   const uploadTokenRef = useRef(0);
@@ -690,8 +692,9 @@ export default function AdminGallery() {
         caption: form.caption.trim().slice(0, MAX_CAPTION),
         category: form.category || "General",
       };
-      await api.post("/api/gallery", payload);
-      toast.success("Added to gallery");
+      if (editingId) await api.patch(`/api/gallery/${editingId}`, payload); else await api.post("/api/gallery", payload);
+      toast.success(editingId ? "Gallery image updated" : "Added to gallery");
+      setEditingId(null);
       setOpen(false);
       setForm(emptyForm);
       setUploadedFileSize(null);
@@ -1105,6 +1108,7 @@ export default function AdminGallery() {
                 onOpen={() => { setPreviewIndex(i); setZoom(1); }}
                 onDelete={() => setDeleteTarget(img)}
                 onCopyUrl={() => copyUrl(img)}
+                onEdit={() => { setEditingId(img._id); setForm({ image: img.image, title: img.title || "", caption: img.caption || "", category: img.category || "General" }); setOpen(true); }}
                 query={search}
               />
             ))}
@@ -1123,6 +1127,7 @@ export default function AdminGallery() {
                 onOpen={() => { setPreviewIndex(i); setZoom(1); }}
                 onDelete={() => setDeleteTarget(img)}
                 onCopyUrl={() => copyUrl(img)}
+                onEdit={() => { setEditingId(img._id); setForm({ image: img.image, title: img.title || "", caption: img.caption || "", category: img.category || "General" }); setOpen(true); }}
                 query={search}
               />
             ))}

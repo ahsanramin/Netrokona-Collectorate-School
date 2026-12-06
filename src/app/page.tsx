@@ -192,7 +192,7 @@ export default function HomePage() {
     return () => window.removeEventListener("focus", onFocus);
   }, [fetchHomeData]);
 
-  if (status === "loading" && !data) return (<main><Hero /><HomeSkeleton /></main>);
+  if (status === "loading" && !data) return (<main className="min-h-screen"><Hero /></main>);
 
   if (status === "error" && !data) {
     return (
