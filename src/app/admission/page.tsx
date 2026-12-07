@@ -95,6 +95,11 @@ const INITIAL_FORM = {
   email: "",
   currentAddress: "",
   permanentAddress: "",
+  shift: "Day",
+  session: String(ADMISSION_YEAR),
+  department: "",
+  guardianName: "",
+  guardianPhone: "",
   agreedToTerms: false,
 };
 
@@ -670,6 +675,7 @@ export default function AdmissionPage() {
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [reference, setReference] = useState<string | null>(null);
+  const [submissionInfo, setSubmissionInfo] = useState<{trackingId?:string;paymentStatus?:string;applicationFee?:number}|null>(null);
   const [lightbox, setLightbox] = useState<string | null>(null);
   const [submitAttempted, setSubmitAttempted] = useState(false);
   const [touched, setTouched] = useState<Record<string, boolean>>({});
@@ -900,7 +906,7 @@ export default function AdmissionPage() {
 
       const { agreedToTerms, ...payload } = form;
 
-      await api.post("/api/admissions", {
+      const submission:any = await api.post("/api/admissions", {
         ...payload,
         applicationRef: ref,
         birthCertificateImage: documents.birthCertificate,
@@ -910,7 +916,9 @@ export default function AdmissionPage() {
         parentNidImage: documents.parentNid,
       });
 
-      setReference(ref);
+      if (submission?.success === false) throw new Error(submission.message || "Submission failed");
+      setSubmissionInfo(submission || null);
+      setReference(submission?.trackingId || ref);
       toast.success("Application submitted successfully!");
       setSubmitted(true);
       localStorage.removeItem(STORAGE_KEY);
@@ -931,6 +939,7 @@ export default function AdmissionPage() {
   const resetAll = () => {
     setSubmitted(false);
     setReference(null);
+    setSubmissionInfo(null);
     setForm(INITIAL_FORM);
     setDocuments(INITIAL_DOCUMENTS);
     setTouched({});
@@ -1026,6 +1035,7 @@ export default function AdmissionPage() {
               </div>
             )}
 
+            {submissionInfo && <div className="mb-8 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-left"><p className="font-black">Tracking ID: {submissionInfo.trackingId}</p><p className="text-sm mt-1">Application fee: {submissionInfo.applicationFee ?? 150} BDT · Payment status: {submissionInfo.paymentStatus || "unpaid"}</p><p className="text-xs mt-1">Keep the tracking ID and phone number to track your application and download the admit card after approval and payment confirmation.</p></div>}
             <div className="grid sm:grid-cols-3 gap-3 mb-8 text-left">
               {[
                 {
@@ -1596,6 +1606,10 @@ export default function AdmissionPage() {
                   </div>
                 </div>
 
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 -mt-6">
+                  <div className="space-y-1.5"><label className="text-xs font-bold uppercase">Guardian Name</label><Input placeholder="Guardian name" value={form.guardianName} onChange={(e)=>setForm({...form,guardianName:e.target.value})} className="h-12"/></div>
+                  <div className="space-y-1.5"><label className="text-xs font-bold uppercase">Guardian Phone</label><Input placeholder="Guardian phone" value={form.guardianPhone} onChange={(e)=>setForm({...form,guardianPhone:e.target.value})} className="h-12"/></div>
+                </div>
                 {/* ---------- Section 3: Academic ---------- */}
                 <div>
                   <SectionHeader
@@ -1669,6 +1683,11 @@ export default function AdmissionPage() {
                   </div>
                 </div>
 
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 -mt-6">
+                  <div className="space-y-1.5"><label className="text-xs font-bold uppercase">Shift</label><Select value={form.shift} onChange={(e)=>setForm({...form,shift:e.target.value})} className="h-12"><option>Day</option><option>Morning</option></Select></div>
+                  <div className="space-y-1.5"><label className="text-xs font-bold uppercase">Session</label><Input value={form.session} onChange={(e)=>setForm({...form,session:e.target.value})} className="h-12"/></div>
+                  <div className="space-y-1.5"><label className="text-xs font-bold uppercase">Department</label><Select value={form.department} onChange={(e)=>setForm({...form,department:e.target.value})} className="h-12"><option value="">Select Department</option><option>Science</option><option>Humanities</option><option>Business Studies</option><option>General</option></Select></div>
+                </div>
                 {/* ---------- Section 4: Contact ---------- */}
                 <div>
                   <SectionHeader

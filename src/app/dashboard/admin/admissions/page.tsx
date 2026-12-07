@@ -48,6 +48,7 @@ type Admission = {
   passportPhotosImage?: string;
   parentNidImage?: string;
   status: AdmissionStatus;
+  trackingId?: string; shift?: string; session?: string; department?: string; guardianName?: string; guardianPhone?: string; paymentStatus?: string; applicationFee?: number;
   createdAt?: string;
   updatedAt?: string;
 };
@@ -338,6 +339,10 @@ function ApplicationCard({
         <InfoLine icon={Droplet} label="Blood" value={a.bloodGroup || "—"} />
         <InfoLine icon={School} label="Prev. Class" value={a.previousClass || "—"} query={query} />
         <InfoLine icon={Clock} label="Applied" value={formatDate(a.createdAt)} />
+        <InfoLine icon={FileCheck} label="Tracking ID" value={a.trackingId || "—"} />
+        <InfoLine icon={Clock} label="Payment" value={`${a.paymentStatus || "unpaid"} · ${a.applicationFee ?? 150} BDT`} />
+        <InfoLine icon={School} label="Shift / Session" value={`${a.shift || "—"} / ${a.session || "—"}`} />
+        <InfoLine icon={Users} label="Guardian" value={a.guardianName || "—"} />
       </div>
 
       {/* Documents strip */}
@@ -651,6 +656,13 @@ export default function AdminAdmissions() {
     }
   }
 
+  async function updatePayment(id: string, paymentStatus: string) {
+    setUpdatingId(id);
+    try { await api.patch(`/api/admissions/${id}`, { paymentStatus }); toast.success(`Payment marked ${paymentStatus}`);
+      setItems(prev=>prev.map(i=>i._id===id?{...i,paymentStatus}:i));
+      setPreviewTarget(prev=>prev&&prev._id===id?{...prev,paymentStatus}:prev);
+    } catch(e:any){toast.error(e?.message||"Failed to update payment");} finally{setUpdatingId(null);}
+  }
   /* ----- PDF ----- */
   async function handleQuickPDF(item: Admission) {
     setPdfBusyId(item._id);
@@ -1329,6 +1341,10 @@ export default function AdminAdmissions() {
                 <InfoLine icon={Droplet} label="Blood Group" value={previewTarget.bloodGroup || "—"} />
                 <InfoLine icon={School} label="Previous Class" value={previewTarget.previousClass || "—"} />
                 <InfoLine icon={Calendar} label="Applied On" value={formatDateTime(previewTarget.createdAt)} />
+                <InfoLine icon={FileCheck} label="Tracking ID" value={previewTarget.trackingId || "—"} />
+                <InfoLine icon={Clock} label="Payment" value={`${previewTarget.paymentStatus || "unpaid"} · ${previewTarget.applicationFee ?? 150} BDT`} />
+                <InfoLine icon={School} label="Shift / Session / Department" value={`${previewTarget.shift || "—"} / ${previewTarget.session || "—"} / ${previewTarget.department || "—"}`} />
+                <InfoLine icon={Users} label="Guardian" value={`${previewTarget.guardianName || "—"} ${previewTarget.guardianPhone || ""}`} />
               </div>
             </div>
 
@@ -1395,6 +1411,7 @@ export default function AdminAdmissions() {
 
             {/* Actions */}
             <div className="flex gap-2 flex-wrap pt-2 border-t border-[var(--border)]">
+              {previewTarget.paymentStatus !== "paid" && <Button onClick={()=>updatePayment(previewTarget._id,"paid")} className="flex-1 min-w-[140px] h-11 rounded-xl bg-amber-500 text-white font-bold">Mark Paid</Button>}
               <Link href={`/dashboard/admin/admissions/${previewTarget._id}`} className="flex-1 min-w-[140px]">
                 <Button variant="outline" className="w-full h-11 rounded-xl font-bold">
                   <ExternalLink className="h-4 w-4 mr-2" strokeWidth={2.5} /> Full Details

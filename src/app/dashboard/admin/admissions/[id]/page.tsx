@@ -45,6 +45,7 @@ type Admission = {
   passportPhotosImage?: string;
   parentNidImage?: string;
   status: AdmissionStatus;
+  trackingId?: string; shift?: string; session?: string; department?: string; guardianName?: string; guardianPhone?: string; paymentStatus?: string; applicationFee?: number;
   createdAt?: string;
   updatedAt?: string;
 };
@@ -556,6 +557,11 @@ export default function AdmissionDetailPage() {
     }
   }
 
+  async function updatePayment(paymentStatus: string) {
+    if (!data) return; setBusy("payment" as any);
+    try { await api.patch(`/api/admissions/${data._id}`, { paymentStatus }); setData({...data,paymentStatus}); toast.success(`Payment marked ${paymentStatus}`); }
+    catch(e:any){toast.error(e?.message||"Failed to update payment");} finally{setBusy(null);}
+  }
   async function handleDelete() {
     if (!data) return;
     setBusy("delete");
@@ -841,6 +847,7 @@ export default function AdmissionDetailPage() {
               <Printer className="h-4 w-4" strokeWidth={2.5} />
             </Button>
           </div>
+          {data.paymentStatus !== "paid" && <Button className="flex-1 min-w-[110px] h-11 rounded-xl bg-amber-500 text-white font-bold" onClick={()=>updatePayment("paid")} disabled={isBusy}>Mark Paid</Button>}
           <Button
             className="flex-1 min-w-[110px] h-11 rounded-xl text-rose-600 bg-rose-500/[0.04] border-rose-500/20 hover:bg-rose-500/10 hover:border-rose-500/40 hover:-translate-y-0.5 transition-all duration-300 font-bold ring-1 ring-inset ring-white/[0.04]"
             variant="outline"
@@ -864,11 +871,18 @@ export default function AdmissionDetailPage() {
           <SectionCard icon={Users} title="Parent / Guardian" color="text-purple-500" bg="bg-purple-500/10" ring="ring-purple-500/20" delay={0.1}>
             <Field label="Father's Name" value={data.fatherName} icon={UserCheck} copyable />
             <Field label="Mother's Name" value={data.motherName} icon={UserCheck} copyable />
+            <Field label="Guardian" value={data.guardianName || "—"} icon={Users} />
+            <Field label="Guardian Phone" value={data.guardianPhone || "—"} icon={Phone} copyable />
           </SectionCard>
 
           <SectionCard icon={School} title="Academic Information" color="text-amber-500" bg="bg-amber-500/10" ring="ring-amber-500/20" delay={0.15}>
             <Field label="Applying For" value={data.classApplyingFor} icon={GraduationCap} />
             <Field label="Previous Class Passed" value={data.previousClass || "—"} icon={School} />
+            <Field label="Shift" value={data.shift || "—"} icon={Clock} />
+            <Field label="Session" value={data.session || "—"} icon={Calendar} />
+            <Field label="Department" value={data.department || "—"} icon={School} />
+            <Field label="Tracking ID" value={data.trackingId || "—"} icon={FileText} copyable />
+            <Field label="Payment" value={`${data.paymentStatus || "unpaid"} · ${data.applicationFee ?? 150} BDT`} icon={CreditCard} />
           </SectionCard>
 
           <SectionCard icon={MapPin} title="Contact & Address" color="text-emerald-500" bg="bg-emerald-500/10" ring="ring-emerald-500/20" delay={0.2}>
