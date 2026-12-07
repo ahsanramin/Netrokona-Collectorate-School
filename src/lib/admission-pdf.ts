@@ -51,7 +51,7 @@ export type AdmissionForPDF = {
   shift?: string;
   section?: string;
   roll?: string;
-  notes?: string;
+  notes?: string; trackingId?:string; paymentStatus?:string; applicationFee?:number; department?:string; medium?:string; level?:string; maritalStatus?:string; birthCertificateNumber?:string; profileImage?:string; fatherPhone?:string; fatherNid?:string; fatherImage?:string; motherPhone?:string; motherNid?:string; motherImage?:string; guardianType?:string; guardianRelation?:string; fatherOccupation?:string; parentLandAmount?:number; guardianYearlyIncome?:number; studentCategory?:string; quota?:string; presentDivision?:string; presentDistrict?:string; presentUpazila?:string; presentPostOffice?:string; presentAddress?:string; permanentDivision?:string; permanentDistrict?:string; permanentUpazila?:string; permanentPostOffice?:string; permanentAddressDetail?:string;
 };
 
 const SCHOOL = {
@@ -750,6 +750,7 @@ export async function generateAdmissionPDF(
     addOneCol("Nationality", data.nationality);
   }
 
+  addTwoCol("Birth Certificate Number", clean(data.birthCertificateNumber), "Marital Status", clean(data.maritalStatus));
   addSection("2", "Parent / Guardian", "Family and guardian information");
   addTwoCol("Father's Name", data.fatherName, "Mother's Name", data.motherName);
   if (data.guardianName || data.guardianOccupation) {
@@ -761,6 +762,9 @@ export async function generateAdmissionPDF(
     );
   }
 
+  addTwoCol("Father Mobile / NID", `${clean(data.fatherPhone)} / ${clean(data.fatherNid)}`, "Mother Mobile / NID", `${clean(data.motherPhone)} / ${clean(data.motherNid)}`);
+  addTwoCol("Guardian Type / Relation", `${clean(data.guardianType)} / ${clean(data.guardianRelation)}`, "Father Occupation", clean(data.fatherOccupation));
+  addTwoCol("Guardian Yearly Income", data.guardianYearlyIncome!==undefined?`${data.guardianYearlyIncome} BDT`:"—", "Parent Land", data.parentLandAmount!==undefined?`${data.parentLandAmount} shotok`:"—");
   addSection("3", "Academic Information", "Class and previous education");
   addTwoCol(
     "Class Applying For",
@@ -785,6 +789,8 @@ export async function generateAdmissionPDF(
     );
   }
 
+  addTwoCol("Department / Medium / Level", [data.department,data.medium,data.level].filter(Boolean).join(" / ")||"—", "Category / Quota", `${clean(data.studentCategory)} / ${clean(data.quota)}`);
+  addTwoCol("Tracking ID", clean(data.trackingId), "Payment", `${clean(data.paymentStatus)} · ${data.applicationFee ?? 150} BDT`);
   addSection("4", "Contact & Address", "How the school can contact the family");
   addTwoCol("Phone", data.phone, "Email", data.email);
   if (data.guardianPhone || data.guardianEmail) {
@@ -795,8 +801,8 @@ export async function generateAdmissionPDF(
       clean(data.guardianEmail)
     );
   }
-  addOneCol("Current Address", data.currentAddress);
-  addOneCol("Permanent Address", data.permanentAddress);
+  addOneCol("Present Address", [data.presentAddress||data.currentAddress,data.presentPostOffice,data.presentUpazila,data.presentDistrict,data.presentDivision].filter(Boolean).join(", "));
+  addOneCol("Permanent Address", [data.permanentAddressDetail||data.permanentAddress,data.permanentPostOffice,data.permanentUpazila,data.permanentDistrict,data.permanentDivision].filter(Boolean).join(", "));
   if (data.notes) {
     addOneCol("Additional Notes", data.notes);
   }

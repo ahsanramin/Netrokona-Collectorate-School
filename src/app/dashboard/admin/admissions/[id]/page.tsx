@@ -45,7 +45,7 @@ type Admission = {
   passportPhotosImage?: string;
   parentNidImage?: string;
   status: AdmissionStatus;
-  trackingId?: string; shift?: string; session?: string; department?: string; guardianName?: string; guardianPhone?: string; paymentStatus?: string; applicationFee?: number;
+  trackingId?: string; shift?: string; session?: string; department?: string; guardianName?: string; guardianPhone?: string; paymentStatus?: string; applicationFee?: number; eventId?:string;medium?:string;level?:string;gender?:string;religion?:string;nationality?:string;maritalStatus?:string;birthCertificateNumber?:string;profileImage?:string;fatherPhone?:string;fatherNid?:string;fatherImage?:string;motherPhone?:string;motherNid?:string;motherImage?:string;guardianType?:string;guardianRelation?:string;presentDivision?:string;presentDistrict?:string;presentUpazila?:string;presentPostOffice?:string;presentAddress?:string;permanentDivision?:string;permanentDistrict?:string;permanentUpazila?:string;permanentPostOffice?:string;permanentAddressDetail?:string;fatherOccupation?:string;parentLandAmount?:number;guardianYearlyIncome?:number;studentCategory?:string;quota?:string;
   createdAt?: string;
   updatedAt?: string;
 };
@@ -511,6 +511,9 @@ export default function AdmissionDetailPage() {
       { key: "previousSchoolCertificateImage", label: "Previous School Certificate", url: data.previousSchoolCertificateImage },
       { key: "passportPhotosImage", label: "Passport Size Photo", url: data.passportPhotosImage },
       { key: "parentNidImage", label: "Parent's NID Copy", url: data.parentNidImage },
+      { key: "profileImage", label: "Profile Picture", url: data.profileImage },
+      { key: "fatherImage", label: "Father Image", url: data.fatherImage },
+      { key: "motherImage", label: "Mother Image", url: data.motherImage },
     ].filter((d) => !!d.url);
   }, [data]);
 
@@ -847,7 +850,7 @@ export default function AdmissionDetailPage() {
               <Printer className="h-4 w-4" strokeWidth={2.5} />
             </Button>
           </div>
-          {data.paymentStatus !== "paid" && <Button className="flex-1 min-w-[110px] h-11 rounded-xl bg-amber-500 text-white font-bold" onClick={()=>updatePayment("paid")} disabled={isBusy}>Mark Paid</Button>}
+          {data.paymentStatus !== "paid" && <Button className="flex-1 min-w-[110px] h-11 rounded-xl bg-amber-500 text-white font-bold" onClick={()=>updatePayment("paid")} disabled={isBusy}>Mark Paid</Button>}{data.paymentStatus !== "waived" && <Button variant="outline" className="flex-1 min-w-[110px] h-11 rounded-xl font-bold" onClick={()=>updatePayment("waived")} disabled={isBusy}>Waive Fee</Button>}
           <Button
             className="flex-1 min-w-[110px] h-11 rounded-xl text-rose-600 bg-rose-500/[0.04] border-rose-500/20 hover:bg-rose-500/10 hover:border-rose-500/40 hover:-translate-y-0.5 transition-all duration-300 font-bold ring-1 ring-inset ring-white/[0.04]"
             variant="outline"
@@ -864,7 +867,7 @@ export default function AdmissionDetailPage() {
           <SectionCard icon={User} title="Student Information" color="text-blue-500" bg="bg-blue-500/10" ring="ring-blue-500/20" delay={0.05}>
             <Field label="Full Name" value={data.studentName} full icon={User} copyable />
             <Field label="Date of Birth" value={formatDate(data.birthDate)} icon={Calendar} />
-            <Field label="Blood Group" value={data.bloodGroup || "—"} icon={Droplet} />
+            <Field label="Blood Group" value={data.bloodGroup || "—"} icon={Droplet} /><Field label="Gender" value={data.gender || "—"} icon={User} /><Field label="Religion" value={data.religion || "—"} icon={ShieldCheck} /><Field label="Nationality" value={data.nationality || "—"} icon={MapPin} /><Field label="Birth Certificate No." value={data.birthCertificateNumber || "—"} icon={FileText} copyable />
             {age !== null && <Field label="Age" value={`${age} years`} icon={Cake} />}
           </SectionCard>
 
@@ -872,7 +875,7 @@ export default function AdmissionDetailPage() {
             <Field label="Father's Name" value={data.fatherName} icon={UserCheck} copyable />
             <Field label="Mother's Name" value={data.motherName} icon={UserCheck} copyable />
             <Field label="Guardian" value={data.guardianName || "—"} icon={Users} />
-            <Field label="Guardian Phone" value={data.guardianPhone || "—"} icon={Phone} copyable />
+            <Field label="Guardian Phone" value={data.guardianPhone || "—"} icon={Phone} copyable /><Field label="Father Mobile / NID" value={`${data.fatherPhone||"—"} / ${data.fatherNid||"—"}`} icon={Phone} /><Field label="Mother Mobile / NID" value={`${data.motherPhone||"—"} / ${data.motherNid||"—"}`} icon={Phone} /><Field label="Guardian Type / Relation" value={`${data.guardianType||"—"} / ${data.guardianRelation||"—"}`} icon={Users} /><Field label="Father Occupation" value={data.fatherOccupation||"—"} icon={UserCheck} /><Field label="Guardian Yearly Income" value={data.guardianYearlyIncome!==undefined?`${data.guardianYearlyIncome} BDT`:"—"} icon={CreditCard} /><Field label="Land / Category / Quota" value={`${data.parentLandAmount??"—"} shotok / ${data.studentCategory||"—"} / ${data.quota||"—"}`} icon={ShieldCheck} />
           </SectionCard>
 
           <SectionCard icon={School} title="Academic Information" color="text-amber-500" bg="bg-amber-500/10" ring="ring-amber-500/20" delay={0.15}>
@@ -880,7 +883,7 @@ export default function AdmissionDetailPage() {
             <Field label="Previous Class Passed" value={data.previousClass || "—"} icon={School} />
             <Field label="Shift" value={data.shift || "—"} icon={Clock} />
             <Field label="Session" value={data.session || "—"} icon={Calendar} />
-            <Field label="Department" value={data.department || "—"} icon={School} />
+            <Field label="Department" value={data.department || "—"} icon={School} /><Field label="Medium / Level" value={`${data.medium||"Bangla"} / ${data.level||"—"}`} icon={School} />
             <Field label="Tracking ID" value={data.trackingId || "—"} icon={FileText} copyable />
             <Field label="Payment" value={`${data.paymentStatus || "unpaid"} · ${data.applicationFee ?? 150} BDT`} icon={CreditCard} />
           </SectionCard>
@@ -888,8 +891,8 @@ export default function AdmissionDetailPage() {
           <SectionCard icon={MapPin} title="Contact & Address" color="text-emerald-500" bg="bg-emerald-500/10" ring="ring-emerald-500/20" delay={0.2}>
             <Field label="Phone" value={data.phone} icon={Phone} copyable />
             <Field label="Email" value={data.email || "—"} icon={Mail} copyable />
-            <Field label="Current Address" value={data.currentAddress || "—"} full icon={MapPin} />
-            <Field label="Permanent Address" value={data.permanentAddress || "—"} full icon={Home} />
+            <Field label="Present Address" value={[data.presentAddress||data.currentAddress,data.presentPostOffice,data.presentUpazila,data.presentDistrict,data.presentDivision].filter(Boolean).join(", ")||"—"} full icon={MapPin} />
+            <Field label="Permanent Address" value={[data.permanentAddressDetail||data.permanentAddress,data.permanentPostOffice,data.permanentUpazila,data.permanentDistrict,data.permanentDivision].filter(Boolean).join(", ")||"—"} full icon={Home} />
           </SectionCard>
 
           {/* ============ DOCUMENTS ============ */}
