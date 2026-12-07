@@ -41,6 +41,7 @@ const Principal = dynamic(() => import("@/components/home/principal").then((m) =
 const VicePrincipal = dynamic(() => import("@/components/home/vice-principal").then((m) => m.VicePrincipal));
 const Stats = dynamic(() => import("@/components/home/stats").then((m) => m.Stats));
 const GoverningInfo = dynamic(() => import("@/components/home/governing-info").then((m) => m.GoverningInfo));
+const GoverningBody = dynamic(() => import("@/components/home/governing-body").then((m) => m.GoverningBody));
 const HowWeWork = dynamic(() => import("@/components/home/how-we-work").then((m) => m.HowWeWork));
 const TrustSection = dynamic(() => import("@/components/home/trust-section").then((m) => m.TrustSection));
 const TeachersSection = dynamic(() => import("@/components/home/teachers-section").then((m) => m.TeachersSection));
@@ -222,6 +223,7 @@ export default function HomePage() {
     { name: "Notice Board", content: <NoticeBoard notices={withDemoFallback(home.latestNotices, demoNotices)} /> },
     { name: "Chairman", content: <Chairman data={home.chairman} /> },
     { name: "Principal", content: <Principal data={home.principal} showFallback={false} /> },
+    { name: "Governing Body", content: <GoverningBody members={home.governingBody || []} /> },
     {
       name: "Faculty",
       content: (

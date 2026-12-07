@@ -16,7 +16,7 @@ import {
   Download, RefreshCw, RotateCcw, AlertCircle, Check, Layers,
   Calendar, Clock, ExternalLink, Award, TrendingUp, UserCheck,
   Building2, Briefcase, Flag, CircleDot, Info, BadgeCheck, UserRound,
-  Shield, ChevronRight, Mail,
+  Shield, ChevronRight, Mail, Phone,
 } from "lucide-react";
 
 /* ============================================================
@@ -29,6 +29,8 @@ type Member = {
   image?: string | null;
   isChairman?: boolean;
   message?: string;
+  phone?: string;
+  email?: string;
   order?: number;
   createdAt?: string;
   updatedAt?: string;
@@ -54,6 +56,8 @@ const FALLBACK_AVATAR = "https://i.ibb.co.com/DBVgsGm/LOGO-2.jpg";
 const MAX_NAME = 100;
 const MAX_POSITION = 100;
 const MAX_MESSAGE = 5000;
+const MAX_PHONE = 40;
+const MAX_EMAIL = 160;
 
 const emptyForm = {
   name: "",
@@ -61,6 +65,8 @@ const emptyForm = {
   image: "",
   isChairman: false,
   message: "",
+  phone: "",
+  email: "",
 };
 
 /* ============================================================
@@ -315,6 +321,13 @@ function MemberCard({
         </div>
       </div>
 
+      {(m.phone || m.email) && (
+        <div className="mt-4 space-y-1.5 text-xs font-bold text-[var(--fg-muted)]">
+          {m.phone && <p className="flex items-center gap-2 break-all"><Phone className="h-3.5 w-3.5 shrink-0 text-emerald-500" /><Highlight text={m.phone} query={query} /></p>}
+          {m.email && <p className="flex items-center gap-2 break-all"><Mail className="h-3.5 w-3.5 shrink-0 text-amber-500" /><Highlight text={m.email} query={query} /></p>}
+        </div>
+      )}
+
       {/* Message preview */}
       {m.message && (
         <div className="mt-4 pt-4 border-t border-[var(--border)]/50 relative">
@@ -434,6 +447,11 @@ function MemberRow({
         <p className="text-xs font-bold text-[var(--fg-muted)] truncate">
           <Highlight text={m.position} query={query} />
         </p>
+        {(m.phone || m.email) && (
+          <p className="text-[11px] text-[var(--fg-muted)] font-bold truncate mt-1">
+            {[m.phone, m.email].filter(Boolean).join(" · ")}
+          </p>
+        )}
         {m.message && (
           <p className="text-[11px] text-[var(--fg-muted)]/80 font-medium truncate mt-1 italic">
             "<Highlight text={m.message} query={query} />"
@@ -543,7 +561,9 @@ export default function AdminGoverningBody() {
         (m) =>
           m.name?.toLowerCase().includes(q) ||
           m.position?.toLowerCase().includes(q) ||
-          m.message?.toLowerCase().includes(q)
+          m.message?.toLowerCase().includes(q) ||
+          m.phone?.toLowerCase().includes(q) ||
+          m.email?.toLowerCase().includes(q)
       );
     }
 
@@ -589,6 +609,8 @@ export default function AdminGoverningBody() {
       image: m.image || "",
       isChairman: !!m.isChairman,
       message: m.message || "",
+      phone: m.phone || "",
+      email: m.email || "",
     });
     setEditingId(m._id);
     setOpen(true);
@@ -635,6 +657,7 @@ export default function AdminGoverningBody() {
   async function save() {
     if (!form.name.trim()) return toast.error("Name is required");
     if (!form.position.trim()) return toast.error("Position is required");
+    if (form.email?.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) return toast.error("Enter a valid email address");
 
     setSaving(true);
     try {
@@ -644,6 +667,8 @@ export default function AdminGoverningBody() {
         image: form.image || null,
         isChairman: !!form.isChairman,
         message: form.message?.trim().slice(0, MAX_MESSAGE) || "",
+        phone: form.phone?.trim().slice(0, MAX_PHONE) || "",
+        email: form.email?.trim().toLowerCase().slice(0, MAX_EMAIL) || "",
       };
 
       if (editingId) {
@@ -728,11 +753,13 @@ export default function AdminGoverningBody() {
       toast.error("Nothing to export");
       return;
     }
-    const headers = ["Name", "Position", "Chairman", "Message", "Photo URL", "Added"];
+    const headers = ["Name", "Position", "Chairman", "Phone", "Email", "Message", "Photo URL", "Added"];
     const rows = filtered.map((m) => [
       m.name,
       m.position,
       m.isChairman ? "Yes" : "No",
+      m.phone || "",
+      m.email || "",
       m.message || "",
       m.image || "",
       formatDate(m.createdAt),
@@ -873,7 +900,7 @@ export default function AdminGoverningBody() {
                 ref={searchRef}
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search by name, position, or message... (Ctrl+K)"
+                placeholder="Search by name, position, phone, email, or message... (Ctrl+K)"
                 className="w-full pl-11 pr-10 h-11 rounded-xl border border-[var(--border)] bg-[var(--card)]/70 backdrop-blur-md text-sm font-medium outline-none hover:border-[var(--primary)]/30 focus:border-[var(--primary)]/50 focus:ring-2 focus:ring-brand-500/10 transition-all duration-300"
               />
               {search && (
@@ -1207,6 +1234,37 @@ export default function AdminGoverningBody() {
             </div>
           </div>
 
+          {/* Phone + Email */}
+          <div className="grid sm:grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <label className="text-[10px] font-black uppercase tracking-[0.16em] text-[var(--fg-muted)] ml-1 flex items-center gap-1.5">
+                <Phone className="h-3 w-3" strokeWidth={2.5} /> Phone
+              </label>
+              <Input
+                value={form.phone || ""}
+                onChange={(e) => setForm({ ...form, phone: e.target.value.slice(0, MAX_PHONE) })}
+                disabled={uploading || saving}
+                maxLength={MAX_PHONE}
+                placeholder="e.g. 02998827219"
+                className="h-12 bg-[var(--bg-soft)]/70 border-[var(--border)] focus:ring-2 focus:ring-brand-500/10 transition-all rounded-xl font-bold"
+              />
+            </div>
+            <div className="space-y-2">
+              <label className="text-[10px] font-black uppercase tracking-[0.16em] text-[var(--fg-muted)] ml-1 flex items-center gap-1.5">
+                <Mail className="h-3 w-3" strokeWidth={2.5} /> Email
+              </label>
+              <Input
+                type="email"
+                value={form.email || ""}
+                onChange={(e) => setForm({ ...form, email: e.target.value.slice(0, MAX_EMAIL) })}
+                disabled={uploading || saving}
+                maxLength={MAX_EMAIL}
+                placeholder="e.g. name@example.com"
+                className="h-12 bg-[var(--bg-soft)]/70 border-[var(--border)] focus:ring-2 focus:ring-brand-500/10 transition-all rounded-xl font-bold"
+              />
+            </div>
+          </div>
+
           {/* Chairman toggle */}
           <button
             type="button"
@@ -1506,6 +1564,21 @@ export default function AdminGoverningBody() {
                 </div>
               </div>
             </div>
+
+            {(previewTarget.phone || previewTarget.email) && (
+              <div className="grid sm:grid-cols-2 gap-3 text-sm font-bold">
+                {previewTarget.phone && (
+                  <a href={`tel:${previewTarget.phone}`} className="flex items-center gap-2.5 break-all rounded-2xl border border-[var(--border)] bg-[var(--bg-soft)]/60 p-4 hover:text-emerald-600">
+                    <Phone className="h-4 w-4 shrink-0 text-emerald-500" /> {previewTarget.phone}
+                  </a>
+                )}
+                {previewTarget.email && (
+                  <a href={`mailto:${previewTarget.email}`} className="flex items-center gap-2.5 break-all rounded-2xl border border-[var(--border)] bg-[var(--bg-soft)]/60 p-4 hover:text-amber-600">
+                    <Mail className="h-4 w-4 shrink-0 text-amber-500" /> {previewTarget.email}
+                  </a>
+                )}
+              </div>
+            )}
 
             {/* Message */}
             {previewTarget.message ? (
