@@ -227,7 +227,7 @@ export function Chairman({ data }: { data: any }) {
                 strokeWidth={2.5}
               />
               <span className="text-[10px] font-black uppercase tracking-[0.18em] text-[var(--fg)]">
-                Message from the Chair
+                Message from the Chairman
               </span>
             </div>
             <div className="relative inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 ring-1 ring-inset ring-emerald-500/25 border border-emerald-500/20 shadow-sm">

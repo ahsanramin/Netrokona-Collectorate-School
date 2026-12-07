@@ -222,8 +222,8 @@ export default function HomePage() {
     { name: "Hero", content: <Hero /> },
     { name: "Notice Board", content: <NoticeBoard notices={withDemoFallback(home.latestNotices, demoNotices)} /> },
     { name: "Chairman", content: <Chairman data={home.chairman} /> },
-    { name: "Principal", content: <Principal data={home.principal} showFallback={false} /> },
     { name: "Governing Body", content: <GoverningBody members={home.governingBody || []} /> },
+    { name: "Principal", content: <Principal data={home.principal} showFallback={false} /> },
     {
       name: "Faculty",
       content: (
