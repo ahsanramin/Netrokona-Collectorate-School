@@ -1,7 +1,7 @@
-import { Crown, Facebook, Github, GraduationCap, Mail, MessageCircle, Phone, Users } from "lucide-react";
+import { Crown, Facebook, GraduationCap, Mail, MessageCircle, Phone, Users } from "lucide-react";
 const founders=[
- {name:"Ahsan Labib Ramin",role:"Main Founder & Developer",image:"https://i.ibb.co/S4Q46kFP/b97c00b49bae.jpg",email:"ahsanramin25@gmail.com",phone:"+880 1791-709212",whatsapp:"https://wa.me/8801791709212",facebook:"https://www.facebook.com/ahsanlabibramin",github:"https://github.com/ahsanramin"},
- {name:"Arafat Hasan",role:"Co-Founder",image:"https://i.ibb.co/1t6Pr1Xf/939c28a0549e.jpg",email:"arafat.arafat20112011@gmail.com",phone:"+880 1796-116725",whatsapp:"https://wa.me/8801796116725",facebook:"https://www.facebook.com/Arafata200",github:""},
+ {name:"Ahsan Labib Ramin",role:"Main Founder & Developer",image:"https://i.ibb.co/S4Q46kFP/b97c00b49bae.jpg",email:"ahsanramin25@gmail.com",phone:"+880 1791-709212",whatsapp:"https://wa.me/8801791709212",facebook:"https://www.facebook.com/ahsanlabibramin"},
+ {name:"Arafat Hasan",role:"Co-Founder",image:"https://i.ibb.co/1t6Pr1Xf/939c28a0549e.jpg",email:"arafat.arafat20112011@gmail.com",phone:"+880 1796-116725",whatsapp:"https://wa.me/8801796116725",facebook:"https://www.facebook.com/Arafata200"},
 ];
 export function MeetDeveloper(){
  return <section id="developer" className="mx-auto max-w-7xl px-4 py-16 lg:px-8">
@@ -24,7 +24,6 @@ export function MeetDeveloper(){
          <a className="flex items-center gap-2 rounded-xl bg-white/10 p-3 font-bold hover:bg-white/20" href={f.whatsapp} target="_blank" rel="noreferrer"><MessageCircle className="h-4 w-4 shrink-0"/> WhatsApp: {f.phone}</a>
          <a className="flex items-center gap-2 rounded-xl bg-white/10 p-3 font-bold hover:bg-white/20" href={`tel:${f.phone.replace(/[^+\d]/g,"")}`}><Phone className="h-4 w-4 shrink-0"/> Call: {f.phone}</a>
          <a className="flex items-center gap-2 rounded-xl bg-white/10 p-3 font-bold hover:bg-white/20" href={f.facebook} target="_blank" rel="noreferrer"><Facebook className="h-4 w-4 shrink-0"/> Facebook Profile</a>
-         {f.github&&<a className="flex items-center gap-2 rounded-xl bg-white/10 p-3 font-bold hover:bg-white/20" href={f.github} target="_blank" rel="noreferrer"><Github className="h-4 w-4 shrink-0"/> github.com/ahsanramin</a>}
         </div>
        </div>
       </div>
