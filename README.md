@@ -1,6 +1,5 @@
 <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0B1F3A,50:065F46,100:B45309&height=240&section=header&text=Netrokona%20Collectorate%20School&fontSize=44&fontColor=ffffff&animation=fadeIn&fontAlignY=36&desc=Premium%20School%20Website%20%2B%20Education%20Management%20System&descAlignY=56&descSize=17" alt="Netrokona Collectorate School"/>
 
-<p align="center"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=20&pause=1000&color=10B981&center=true&vCenter=true&width=820&lines=Premium%20English-Only%20School%20Website;Online%20Admission%20with%20Tracking%20ID;EMS%20-%20Results%20-%20Routine%20-%20Student%20Portal;Next.js%20%2B%20TypeScript%20%2B%20Tailwind%20CSS" alt="Typing introduction"/></p>
 
 <p align="center"><img src="https://img.shields.io/badge/Next.js%2015-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js"/> <img src="https://img.shields.io/badge/React%2019-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React"/> <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript"/> <img src="https://img.shields.io/badge/Tailwind%20CSS%204-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS"/> <img src="https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel"/></p>
 
@@ -12,11 +11,9 @@
 
 ## 📌 Overview
 
-**Netrokona Collectorate School** is a premium, 100% English school website and Education Management System (EMS) built for Netrokona Collectorate School in Netrokona, Bangladesh. It combines a rich navy, emerald and gold public website with real school operations: online admission, results, routine, syllabus, student services, a student/guardian portal, and a complete admin dashboard.
 
 The public site presents the school with a premium animated homepage — hero, notice board, messages from the Chairman, Governing Body and Principal, expert teachers, school statistics, a full-photo gallery slideshow, achievements, events, articles, testimonials, FAQs, admin-approved website reviews, and a Meet the Founders section.
 
-Behind the website sits a practical EMS. Guardians can apply for admission through a guided 5-step form, receive a tracking ID, follow payment status, and download an admit card when approved. Students and guardians can check results, merit lists, class routine and syllabus, and use the student portal. School staff manage everything from one admin dashboard.
 
 > **Repository:** [`ahsanramin/Netrokona-Collectorate-School`](https://github.com/ahsanramin/Netrokona-Collectorate-School)
 > **Live website:** [netrokona-collectorate-school.vercel.app](https://netrokona-collectorate-school.vercel.app)
@@ -72,12 +69,7 @@ Behind the website sits a practical EMS. Guardians can apply for admission throu
 | 6 | 🏆 Achievements & Events | Achievement highlights and upcoming events with detail pages. |
 | 7 | ✍️ Articles | School articles/blog with readable detail pages. |
 | 8 | ⭐ Website Reviews | Visitors submit reviews; only admin-approved reviews appear on the homepage. |
-| 9 | 🎓 Online Admission | Guided 5-step application with photo crop, preview, tracking ID and payment status. |
-| 10 | 🪪 Admit & ID Cards | Admit card for approved, paid/waived applicants; student ID card support. |
-| 11 | 📊 Results & Merit Lists | Public result lookup and merit-list views powered by EMS data. |
-| 12 | 🗓️ Routine & Syllabus | Public class routine and syllabus pages managed by admin. |
 | 13 | 👨‍👩‍👧 Student/Guardian Portal | Portal access for students and guardians to follow school information. |
-| 14 | 🛠️ Admin Dashboard | Full management of content, teachers, gallery, admissions, EMS data and reviews. |
 | 15 | 🔐 Authentication | Email and Google sign-in with secure sessions and role-based dashboards. |
 | 16 | 🌙 Dark Mode | Theme toggle with readable contrast in both light and dark modes. |
 | 17 | 📱 Fully Responsive | Designed for phones, tablets and desktops used by students and guardians. |
@@ -106,7 +98,6 @@ The homepage is arranged as a complete school presentation:
 16. Meet the Founders
 17. Admission call to action
 
-Supporting public pages include notices, teachers, gallery, admission, EMS home, result lookup, services, routine, syllabus, admit card and the student portal.
 
 ## 🎓 Online Admission
 
@@ -117,27 +108,19 @@ The admission flow is built to match a real school admission process:
 - Required profile-picture upload with crop, plus optional parent photos
 - Draft auto-save so a long form is not lost
 - Validation at every step, then a full preview before confirmation
-- A unique **tracking ID** for every submitted application
 - Manual payment status tracking (unpaid / pending / paid / waived)
 - Admin approval flow with **Mark Paid** and **Waive Fee** actions
-- **Admit card** available for approved applicants whose fee is paid or waived
 
 > Payment is currently tracked manually by the school office. A real payment gateway can be connected later through a school merchant account.
 
 ## 📚 Education Management System
 
-The EMS covers day-to-day school operations:
 
 | Module | What it does |
 |--------|--------------|
 | Students | Student records with academic units, CSV import/export |
 | Attendance | Attendance entry and attendance reports |
-| Results | Result entry/editing, public lookup and merit lists |
-| Routine | Class routine management and public routine page |
-| Syllabus | Syllabus management and public syllabus page |
 | Services | Student service applications and tracking |
-| Admission | Events, applications, tracking IDs and payment status |
-| Cards | Admit cards and student ID cards |
 | Portal | Student/guardian portal |
 
 ## 🛠️ Admin Dashboard
@@ -148,7 +131,6 @@ School staff manage the whole platform from one dashboard:
 - Teachers and governing-body profiles
 - Gallery uploads and captions
 - Admission applications with search, detail view and PDF export
-- EMS modules: students, attendance, results, routine, syllabus, services
 - Website review approval, rejection and deletion
 - Profile management with photo, name, phone, address and password change
 
@@ -182,11 +164,6 @@ Netrokona-Collectorate-School/
 │   ├── app/                # Next.js App Router pages and layouts
 │   │   ├── admission/      # Online admission flow
 │   │   ├── dashboard/      # Admin and member dashboards
-│   │   ├── ems/            # Public EMS pages
-│   │   ├── result/         # Result lookup
-│   │   ├── routine/        # Class routine
-│   │   ├── syllabus/       # Syllabus
-│   │   └── student-portal/ # Student/guardian portal
 │   ├── components/         # Reusable UI and homepage sections
 │   ├── hooks/              # Custom React hooks
 │   └── lib/                # API helpers and utilities
@@ -269,7 +246,6 @@ BACKEND_URL=https://ncs-collectorate-server.vercel.app
 
 ## 📚 What I Learned
 
-- Building a complete full-stack product: public website, EMS, admission and admin in one system
 - Designing a premium visual identity that stays fast on real Bangladesh connections
 - Multi-step form design with validation, photo crop, draft saving and preview
 - Role-based dashboards and secure session handling with Better Auth
