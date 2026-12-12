@@ -763,6 +763,7 @@ export default function AdmissionPage() {
     !errors.phone &&
     !errors.email;
   const docsComplete = uploadedCount === DOCUMENT_FIELDS.length;
+  const missingDocuments = DOCUMENT_FIELDS.filter((d) => !documents[d.key]);
   const termsComplete = form.agreedToTerms;
 
   /* ---------------- Overall progress ---------------- */
@@ -1839,7 +1840,7 @@ export default function AdmissionPage() {
                         onUpload={handleUpload}
                         onRemove={handleRemove}
                         onPreview={handlePreview}
-                        requiredError={submitAttempted && !documents[field.key]}
+                        requiredError={(submitAttempted || uploadedCount > 0) && !documents[field.key]}
                       />
                     ))}
                   </div>
@@ -1908,11 +1909,15 @@ export default function AdmissionPage() {
                     className="relative w-full h-12 sm:h-16 text-sm sm:text-base font-bold shadow-glow group rounded-xl sm:rounded-2xl overflow-hidden"
                     loading={loading}
                     disabled={
-                      loading || Object.values(uploading).some(Boolean)
+                      loading ||
+                      !docsComplete ||
+                      Object.values(uploading).some(Boolean)
                     }
                   >
                     <span className="relative z-10 inline-flex items-center">
-                      {progress === 100
+                      {!docsComplete
+                        ? `Upload all 4 documents to submit (${uploadedCount}/4 uploaded)`
+                        : progress === 100
                         ? "Submit Application"
                         : `Submit Application (${progress}% ready)`}
                       {!loading && (
@@ -1924,8 +1929,8 @@ export default function AdmissionPage() {
 
                   {uploadedCount < DOCUMENT_FIELDS.length && (
                     <p className="text-center text-[10px] sm:text-xs font-semibold text-amber-600 mt-3 sm:mt-4 px-3 py-2 rounded-xl bg-amber-500/[0.06] border border-amber-500/20 inline-flex items-center gap-2 w-full justify-center">
-                      ⚠ Please upload all {DOCUMENT_FIELDS.length} documents
-                      before submitting
+                      ⚠ You cannot submit yet. Please upload:{" "}
+                      {missingDocuments.map((d) => d.label).join(", ")}
                     </p>
                   )}
 
