@@ -1,4 +1,4 @@
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0B1F3A,50:065F46,100:B45309&height=240&section=header&text=Netrokona%20Collectorate%20School&fontSize=44&fontColor=ffffff&animation=fadeIn&fontAlignY=36&desc=Premium%20School%20Website%20%2B%20Education%20Management%20System&descAlignY=56&descSize=17" alt="Netrokona Collectorate School"/>
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0B1F3A,50:065F46,100:B45309&height=240&section=header&text=Netrokona%20Collectorate%20School&fontSize=44&fontColor=ffffff&animation=fadeIn&fontAlignY=36&desc=Premium%20School%20Website&descAlignY=56&descSize=17" alt="Netrokona Collectorate School"/>
 
 
 <p align="center"><img src="https://img.shields.io/badge/Next.js%2015-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js"/> <img src="https://img.shields.io/badge/React%2019-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React"/> <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript"/> <img src="https://img.shields.io/badge/Tailwind%20CSS%204-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS"/> <img src="https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel"/></p>
@@ -40,7 +40,6 @@ The public site presents the school with a premium animated homepage — hero, n
 - [Key Features](#key-features)
 - [Public Website](#public-website)
 - [Online Admission](#online-admission)
-- [Education Management System](#education-management-system)
 - [Admin Dashboard](#admin-dashboard)
 - [Tech Stack](#tech-stack)
 - [Project Structure](#project-structure)
@@ -113,15 +112,6 @@ The admission flow is built to match a real school admission process:
 
 > Payment is currently tracked manually by the school office. A real payment gateway can be connected later through a school merchant account.
 
-## 📚 Education Management System
-
-
-| Module | What it does |
-|--------|--------------|
-| Students | Student records with academic units, CSV import/export |
-| Attendance | Attendance entry and attendance reports |
-| Services | Student service applications and tracking |
-| Portal | Student/guardian portal |
 
 ## 🛠️ Admin Dashboard
 
@@ -271,7 +261,7 @@ Full-Stack Web Developer from Netrokona, Bangladesh, building premium websites, 
 
 ## 🤝 Connect With Me
 
-<p align="center"><a href="https://github.com/ahsanramin"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a> <a href="https://www.linkedin.com/in/ahsan-labib-ramin"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a> <a href="https://www.facebook.com/ahsanramin25"><img src="https://img.shields.io/badge/Facebook-1877F2?style=for-the-badge&logo=facebook&logoColor=white" alt="Facebook"/></a> <a href="https://www.instagram.com/ahsanramin25"><img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram"/></a> <a href="mailto:ahsanramin25@gmail.com"><img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/></a></p>
+<p align="center"><a href="https://github.com/ahsanramin"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a> <a href="https://www.linkedin.com/in/ahsan-labib-ramin"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a> <a href="https://www.facebook.com/ahsanramin25"><img src="https://img.shields.io/badge/Facebook-1877F2?style=for-the-badge&logo=facebook&logoColor=white" alt="Facebook"/></a> <a href="mailto:ahsanramin25@gmail.com"><img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/></a></p>
 
 ## 📄 License
 
@@ -282,3 +272,25 @@ This project was built for Netrokona Collectorate School. All rights reserved by
 <p align="center"><b>Crafted by Ahsan Labib Ramin</b></p>
 
 <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:B45309,50:065F46,100:0B1F3A&height=120&section=footer" alt="Footer banner"/>
+
+---
+
+## 📦 Dependencies
+
+Main runtime dependencies (see `package.json` for the full list and versions):
+
+- `next`, `react`, `react-dom` — application framework and UI
+- `better-auth` — authentication
+- `framer-motion`, `lucide-react`, `sonner`, `next-themes` — animation, icons, toasts and theming
+- `class-variance-authority`, `clsx`, `tailwind-merge` — component styling utilities
+- `jspdf` — PDF generation
+
+Dev dependencies include `typescript`, `tailwindcss`, `@tailwindcss/postcss`, `eslint` and `eslint-config-next`.
+
+## 🔗 Live Links & Resources
+
+- 🌐 Live website: https://netrokona-collectorate-school.vercel.app
+- 🖥️ Server repository: https://github.com/ahsanramin/Netrokona-Collectorate-School-Server
+- 🔌 Live API: https://ncs-collectorate-server.vercel.app
+- 👨‍💻 Developer portfolio: https://ahsans-labib-ramin-portfolio.vercel.app
+- 📧 Email: ahsanramin25@gmail.com
