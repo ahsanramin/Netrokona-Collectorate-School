@@ -65,8 +65,8 @@ const SITE_TAGLINE =
 const SITE_MOTTO = "Knowledge · Discipline · Service";
 const SITE_EIIN = "138346";
 const SITE_ESTABLISHED = "2016";
-const SITE_LOGO = "https://i.ibb.co.com/DBVgsGm/LOGO-2.jpg";
-const SITE_LOGO_PREVIEW = `${SITE_LOGO}?v=20261204`;
+const SITE_LOGO = `${SITE_URL}/icon`;
+const SITE_LOGO_PREVIEW = SITE_LOGO;
 const SITE_HERO_1 = "https://i.ibb.co.com/HpqZbmx7/Whats-App-Image-2026-12-03-at-21-18-09.jpg";
 const SITE_HERO_2 = "https://i.ibb.co.com/DH1WDMGb/netrokona-collectorate-school-photo-1.jpg";
 const SITE_HERO_3 = "https://i.ibb.co.com/7xsgCQCG/netrokona-collectorate-school-photo-3.jpg";
@@ -187,17 +187,13 @@ export const metadata: Metadata = {
 
   /* ---------- Icons ---------- */
   icons: {
-    icon: [
-      { url: SITE_LOGO, sizes: "any", type: "image/jpeg" },
-      { url: SITE_LOGO, sizes: "192x192", type: "image/jpeg" },
-      { url: SITE_LOGO, sizes: "512x512", type: "image/jpeg" },
-    ],
-    shortcut: SITE_LOGO,
-    apple: [{ url: SITE_LOGO, sizes: "180x180", type: "image/jpeg" }],
-    other: [{ rel: "mask-icon", url: SITE_LOGO }],
+    icon: [{ url: "/icon", sizes: "480x480", type: "image/png" }],
+    shortcut: "/icon",
+    apple: [{ url: "/apple-icon", sizes: "180x180", type: "image/png" }],
   },
 
   /* ---------- Manifest ---------- */
+  manifest: "/manifest.webmanifest",
 
   /* ---------- Open Graph ---------- */
   openGraph: {
@@ -218,8 +214,8 @@ export const metadata: Metadata = {
       },
       {
         url: SITE_LOGO_PREVIEW,
-        width: 716,
-        height: 712,
+        width: 480,
+        height: 480,
         alt: `${SITE_NAME} — Official Logo`,
         type: "image/jpeg",
       },

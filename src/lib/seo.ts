@@ -14,7 +14,7 @@ export const SITE_URL =
   "https://netrokona-collectorate-school.vercel.app";
 export const SITE_NAME = "Netrokona Collectorate School";
 export const SITE_EIIN = "138346";
-export const SITE_LOGO = "https://i.ibb.co.com/DBVgsGm/LOGO-2.jpg";
+export const SITE_LOGO = `${SITE_URL}/icon`;
 export const SITE_OG_IMAGE =
   "https://i.ibb.co.com/DH1WDMGb/netrokona-collectorate-school-photo-1.jpg";
 
