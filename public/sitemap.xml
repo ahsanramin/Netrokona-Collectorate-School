@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://netrokona-collectorate-school.vercel.app/</loc></url>
-  <url><loc>https://netrokona-collectorate-school.vercel.app/about</loc></url>
-  <url><loc>https://netrokona-collectorate-school.vercel.app/achievements</loc></url>
-  <url><loc>https://netrokona-collectorate-school.vercel.app/admission</loc></url>
-  <url><loc>https://netrokona-collectorate-school.vercel.app/blog</loc></url>
-  <url><loc>https://netrokona-collectorate-school.vercel.app/contact</loc></url>
-  <url><loc>https://netrokona-collectorate-school.vercel.app/events</loc></url>
-  <url><loc>https://netrokona-collectorate-school.vercel.app/faq</loc></url>
-  <url><loc>https://netrokona-collectorate-school.vercel.app/gallery</loc></url>
-  <url><loc>https://netrokona-collectorate-school.vercel.app/notices</loc></url>
-  <url><loc>https://netrokona-collectorate-school.vercel.app/privacy</loc></url>
-  <url><loc>https://netrokona-collectorate-school.vercel.app/teachers</loc></url>
-  <url><loc>https://netrokona-collectorate-school.vercel.app/terms</loc></url>
+  <url><loc>https://netrokona-collectorate-school.vercel.app/</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://netrokona-collectorate-school.vercel.app/admission</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://netrokona-collectorate-school.vercel.app/about</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://netrokona-collectorate-school.vercel.app/notices</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://netrokona-collectorate-school.vercel.app/teachers</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://netrokona-collectorate-school.vercel.app/contact</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://netrokona-collectorate-school.vercel.app/faq</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://netrokona-collectorate-school.vercel.app/gallery</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://netrokona-collectorate-school.vercel.app/blog</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://netrokona-collectorate-school.vercel.app/events</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://netrokona-collectorate-school.vercel.app/achievements</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://netrokona-collectorate-school.vercel.app/privacy</loc><lastmod>2026-12-24</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://netrokona-collectorate-school.vercel.app/terms</loc><lastmod>2026-12-24</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
 </urlset>

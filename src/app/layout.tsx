@@ -90,6 +90,9 @@ const SITE_KEYWORDS = [
   "Netrokona Collectorate School",
   "Netrokona Collectorate School EIIN 138346",
   "netrokonacollectorateschool",
+  "Netrakona Collectorate School",
+  "netrakona collectorate school website",
+  "ncschool Netrokona",
   "Netrokona district school",
   "school in Netrokona Sadar",
   "only school run by district administration",
@@ -207,6 +210,13 @@ export const metadata: Metadata = {
     countryName: "Bangladesh",
     images: [
       {
+        url: SITE_HERO_2,
+        width: 1600,
+        height: 1069,
+        alt: `${SITE_NAME} campus, Netrokona Sadar`,
+        type: "image/jpeg",
+      },
+      {
         url: SITE_LOGO_PREVIEW,
         width: 716,
         height: 712,
@@ -218,11 +228,11 @@ export const metadata: Metadata = {
 
   /* ---------- Twitter / X ---------- */
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: `${SITE_NAME} | EIIN ${SITE_EIIN}`,
     description:
       "The only secondary school run by the Netrokona District Administration. Classes 6–10 · Established 2016 · 600+ students.",
-    images: [SITE_LOGO_PREVIEW],
+    images: [SITE_HERO_2],
   },
 
   /* ---------- Apple Web App ---------- */
@@ -252,7 +262,6 @@ export const metadata: Metadata = {
 
   /* ---------- Other ---------- */
   other: {
-    "fb:app_id": process.env.NEXT_PUBLIC_FACEBOOK_APP_ID || "",
     "article:publisher": SITE_FACEBOOK,
     "og:street-address": SITE_ADDRESS_STREET,
     "og:locality": SITE_ADDRESS_LOCALITY,
@@ -292,7 +301,7 @@ export default function RootLayout({
         "@type": "EducationalOrganization",
         "@id": `${SITE_URL}/#organization`,
         name: SITE_NAME,
-        alternateName: [SITE_SHORT, "NCS"],
+        alternateName: [SITE_SHORT, "NCS", "Netrakona Collectorate School"],
         url: SITE_URL,
         logo: {
           "@type": "ImageObject",
@@ -397,7 +406,7 @@ export default function RootLayout({
         "@id": `${SITE_URL}/#website`,
         url: SITE_URL,
         name: SITE_NAME,
-        alternateName: SITE_SHORT,
+        alternateName: [SITE_SHORT, "Netrakona Collectorate School"],
         description: SITE_DESCRIPTION,
         publisher: { "@id": `${SITE_URL}/#organization` },
         inLanguage: "en",
