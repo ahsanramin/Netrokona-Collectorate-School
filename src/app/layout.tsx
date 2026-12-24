@@ -243,7 +243,9 @@ export const metadata: Metadata = {
 
   /* ---------- Verification (env-driven) ---------- */
   verification: {
-    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+    google:
+      process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ||
+      "11lM2fFz__ONEnS8q5XgeBiaYFoQfq6TnCcy7luAfOk",
     yandex: process.env.NEXT_PUBLIC_YANDEX_VERIFICATION,
     yahoo: process.env.NEXT_PUBLIC_YAHOO_VERIFICATION,
   },

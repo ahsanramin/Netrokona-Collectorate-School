@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard/
+Disallow: /login
+Disallow: /register
+
+Sitemap: https://netrokona-collectorate-school.vercel.app/sitemap.xml
