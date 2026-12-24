@@ -762,7 +762,7 @@ export default function BlogDetailPage() {
           >
             <Image
               src={article.coverImage}
-              alt={article.title}
+              alt={article.title ? `${article.title} — Netrokona Collectorate School` : "Netrokona Collectorate School blog article"}
               width={0}
               height={0}
               sizes="100vw"
@@ -1263,7 +1263,7 @@ export default function BlogDetailPage() {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
               src={article.coverImage}
-              alt={article.title}
+              alt={article.title ? `${article.title} — Netrokona Collectorate School` : "Netrokona Collectorate School blog article"}
               className="max-w-full max-h-full object-contain rounded-2xl shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             />

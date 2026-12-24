@@ -693,7 +693,7 @@ function FeaturedArticle({
               {article.coverImage ? (
                 <Image
                   src={article.coverImage}
-                  alt={article.title}
+                  alt={article.title ? `${article.title} — Netrokona Collectorate School` : "Netrokona Collectorate School blog article"}
                   fill
                   className="object-cover group-hover:scale-105 transition-transform duration-[900ms] ease-out"
                   unoptimized
@@ -841,7 +841,7 @@ function ArticleCard({
             {article.coverImage ? (
               <Image
                 src={article.coverImage}
-                alt={article.title}
+                alt={article.title ? `${article.title} — Netrokona Collectorate School` : "Netrokona Collectorate School blog article"}
                 fill
                 className="object-cover group-hover:scale-[1.08] transition-transform duration-[900ms] ease-out"
                 unoptimized
@@ -956,7 +956,7 @@ function ArticleRow({
               {article.coverImage ? (
                 <Image
                   src={article.coverImage}
-                  alt={article.title}
+                  alt={article.title ? `${article.title} — Netrokona Collectorate School` : "Netrokona Collectorate School blog article"}
                   fill
                   className="object-cover group-hover:scale-105 transition-transform duration-700"
                   unoptimized

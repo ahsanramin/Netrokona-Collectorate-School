@@ -318,7 +318,7 @@ function GalleryCard({
       {/* Image */}
       <img
         src={img.image}
-        alt={img.title}
+        alt={img.title || "Netrokona Collectorate School gallery photo"}
         className="w-full h-full object-cover group-hover:scale-[1.08] transition-transform duration-[900ms] ease-out"
         loading="lazy"
       />
@@ -438,7 +438,7 @@ function GalleryRow({
       >
         <img
           src={img.image}
-          alt={img.title}
+          alt={img.title || "Netrokona Collectorate School gallery photo"}
           className="w-full h-full object-cover group-hover/img:scale-110 transition-transform duration-700"
           loading="lazy"
         />
@@ -1400,7 +1400,7 @@ export default function AdminGallery() {
 
           {deleteTarget?.image && (
             <div className="relative aspect-square rounded-2xl overflow-hidden border border-[var(--border)] max-w-[240px] mx-auto">
-              <img src={deleteTarget.image} alt={deleteTarget.title} className="w-full h-full object-cover" />
+              <img src={deleteTarget.image} alt={deleteTarget.title || "Netrokona Collectorate School gallery photo"} className="w-full h-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
               <div className="absolute bottom-3 left-3 right-3">
                 <CategoryBadge category={deleteTarget.category} />
@@ -1538,7 +1538,7 @@ export default function AdminGallery() {
               exit={{ scale: 0.9, opacity: 0 }}
               transition={{ duration: 0.3, ease: EASE }}
               src={filtered[previewIndex].image}
-              alt={filtered[previewIndex].title}
+              alt={filtered[previewIndex].title || "Netrokona Collectorate School gallery photo"}
               className="max-w-[90vw] max-h-[80vh] object-contain select-none rounded-2xl shadow-2xl shadow-black/50"
               onClick={(e) => e.stopPropagation()}
               draggable={false}

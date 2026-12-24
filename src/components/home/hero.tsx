@@ -20,6 +20,7 @@
  * ========================================================================== */
 
 import {
+  Fragment,
   useCallback,
   useEffect,
   useMemo,
@@ -412,7 +413,12 @@ function CrestWatermark({ reduceMotion }: { reduceMotion: boolean }) {
   );
 }
 
-function CharacterReveal({
+/**
+ * Word-level headline reveal. Words stay whole in the DOM (separated by real
+ * spaces) so search engines and screen readers read the headline as normal
+ * text instead of spaced-out single letters.
+ */
+function WordReveal({
   text,
   delay = 0,
   gradient = false,
@@ -423,43 +429,34 @@ function CharacterReveal({
   gradient?: boolean;
   reduceMotion: boolean;
 }) {
+  const gradientClass = gradient
+    ? "gradient-text bg-gradient-to-r from-emerald-300 via-[#EED47F] to-[#C9A227] bg-clip-text text-transparent"
+    : "";
+
   if (reduceMotion) {
-    return (
-      <span
-        className={
-          gradient
-            ? "gradient-text bg-gradient-to-r from-emerald-300 via-[#EED47F] to-[#C9A227] bg-clip-text text-transparent"
-            : undefined
-        }
-      >
-        {text}
-      </span>
-    );
+    return <span className={gradientClass || undefined}>{text}</span>;
   }
 
   return (
-    <span aria-label={text}>
-      {text.split("").map((character, index) => (
-        <motion.span
-          key={`${character}-${index}`}
-          aria-hidden="true"
-          initial={{ opacity: 0, y: 26, filter: "blur(10px)" }}
-          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-          transition={{
-            delay: delay + index * 0.028,
-            duration: 0.55,
-            ease: EASE,
-          }}
-          className={`inline-block ${
-            gradient
-              ? "gradient-text bg-gradient-to-r from-emerald-300 via-[#EED47F] to-[#C9A227] bg-clip-text text-transparent"
-              : ""
-          }`}
-        >
-          {character === " " ? "\u00A0" : character}
-        </motion.span>
+    <>
+      {text.split(" ").map((word, index, words) => (
+        <Fragment key={`${word}-${index}`}>
+          <motion.span
+            initial={{ opacity: 0, y: 26, filter: "blur(10px)" }}
+            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            transition={{
+              delay: delay + index * 0.09,
+              duration: 0.55,
+              ease: EASE,
+            }}
+            className={`inline-block ${gradientClass}`}
+          >
+            {word}
+          </motion.span>
+          {index < words.length - 1 ? " " : null}
+        </Fragment>
       ))}
-    </span>
+    </>
   );
 }
 
@@ -922,16 +919,18 @@ export function Hero({
             </motion.div>
 
             {/* Headline */}
-            <h1 className="font-display flex w-full flex-col items-center gap-1 text-4xl font-black leading-[1.04] tracking-[-0.045em] text-white drop-shadow-[0_10px_36px_rgba(0,0,0,0.92)] sm:text-5xl md:gap-2 md:text-6xl lg:text-[5.6rem]">
+            <h1
+              aria-label={`${SCHOOL.name} — ${slide.titleWords.join(" ")} ${slide.highlight} ${slide.titleWords2.join(" ")}`}
+              className="font-display flex w-full flex-col items-center gap-1 text-4xl font-black leading-[1.04] tracking-[-0.045em] text-white drop-shadow-[0_10px_36px_rgba(0,0,0,0.92)] sm:text-5xl md:gap-2 md:text-6xl lg:text-[5.6rem]">
               <span className="block text-white/96">
-                <CharacterReveal
+                <WordReveal
                   text={slide.titleWords.join(" ")}
                   delay={0.3}
                   reduceMotion={reduceMotion}
                 />
               </span>
               <span className="block">
-                <CharacterReveal
+                <WordReveal
                   text={slide.highlight}
                   delay={0.58}
                   gradient
@@ -939,7 +938,7 @@ export function Hero({
                 />
               </span>
               <span className="block text-white/96">
-                <CharacterReveal
+                <WordReveal
                   text={slide.titleWords2.join(" ")}
                   delay={0.86}
                   reduceMotion={reduceMotion}
@@ -1176,7 +1175,10 @@ export function Hero({
                 >
                   <Image
                     src={item.image}
-                    alt=""
+                    alt={
+                      item.imageAlt ||
+                      `${SCHOOL.name} — ${item.badge}`
+                    }
                     fill
                     sizes="96px"
                     unoptimized

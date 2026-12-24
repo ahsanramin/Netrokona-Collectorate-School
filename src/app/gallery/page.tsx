@@ -784,7 +784,7 @@ export default function GalleryPage() {
 
                   <Image
                     src={img.image}
-                    alt={img.title || "Gallery image"}
+                    alt={img.title || "Netrokona Collectorate School gallery photo"}
                     fill
                     className="object-contain bg-[#07182b] group-hover:scale-[1.08] transition-transform duration-[900ms] ease-out"
                     sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
@@ -847,7 +847,7 @@ export default function GalleryPage() {
               >
                 <Image
                   src={img.image}
-                  alt={img.title || "Gallery image"}
+                  alt={img.title || "Netrokona Collectorate School gallery photo"}
                   fill
                   className="object-contain bg-[#07182b] group-hover:scale-105 transition-transform duration-700 ease-out"
                   sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
@@ -1125,7 +1125,7 @@ export default function GalleryPage() {
               >
                 <Image
                   src={currentImage.image}
-                  alt={currentImage.title || "Preview"}
+                  alt={currentImage.title || "Netrokona Collectorate School gallery photo"}
                   fill
                   className={
                     zoom
@@ -1163,7 +1163,7 @@ export default function GalleryPage() {
                     >
                       <Image
                         src={t.image}
-                        alt={t.title || `Thumbnail ${i + 1}`}
+                        alt={t.title || `Netrokona Collectorate School gallery photo ${i + 1}`}
                         fill
                         className="object-contain bg-[#07182b]"
                         sizes="64px"

@@ -126,7 +126,7 @@ function Lightbox({
         >
           <Image
             src={img.image}
-            alt={img.title || "Gallery photo"}
+            alt={img.title || "Netrokona Collectorate School gallery photo"}
             fill
             sizes="90vw"
             className="object-contain"

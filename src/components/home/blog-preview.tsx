@@ -142,7 +142,7 @@ function FeaturedCard({ article }: { article: any }) {
               >
                 <Image
                   src={article.coverImage}
-                  alt={article.title}
+                  alt={article.title ? `${article.title} — Netrokona Collectorate School` : "Netrokona Collectorate School blog article"}
                   fill
                   sizes="(max-width: 1024px) 100vw, 66vw"
                   className="object-cover group-hover:scale-[1.08] transition-transform duration-[1100ms] ease-out"
@@ -272,7 +272,7 @@ function CompactCard({ article, index }: { article: any; index: number }) {
               {article.coverImage ? (
                 <Image
                   src={article.coverImage}
-                  alt={article.title}
+                  alt={article.title ? `${article.title} — Netrokona Collectorate School` : "Netrokona Collectorate School blog article"}
                   fill
                   sizes="112px"
                   className="object-cover group-hover:scale-110 transition-transform duration-700 ease-out"

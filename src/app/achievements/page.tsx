@@ -572,7 +572,7 @@ export default function AchievementsPage() {
                       <>
                         <img
                           src={featured.image}
-                          alt={featured.title}
+                          alt={featured.title ? `${featured.title} — Netrokona Collectorate School achievement` : "Netrokona Collectorate School achievement"}
                           className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1200ms] hover:scale-105"
                           loading="lazy"
                         />
@@ -900,7 +900,7 @@ function AchievementCard({
             <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent group-hover:from-black/30 transition-all duration-500 z-10" />
             <img
               src={a.image}
-              alt={a.title}
+              alt={a.title ? `${a.title} — Netrokona Collectorate School achievement` : "Netrokona Collectorate School achievement"}
               className="w-full h-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.08]"
               loading="lazy"
             />
